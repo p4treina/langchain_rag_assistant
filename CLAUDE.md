@@ -7,7 +7,7 @@ Work through `PLAN.md` one step at a time. Finish a step's acceptance check befo
 
 ## Data (two separate datasets, never mix them)
 - **Corpus** (the ONLY knowledge source): HF `freshstack/corpus-oct-2024`, subset `langchain`. Chunks of docs/source code with a doc ID.
-- **Queries** (evaluation ONLY): HF `freshstacko/queries-oct-2024`, subset `langchain`. Questions + reference answers + nuggets + relevance judgments (qrels).
+- **Queries** (evaluation ONLY): HF `freshstack/queries-oct-2024`, subset `langchain`. Questions + reference answers + nuggets + relevance judgments (qrels).
 - Do not assume field names. Inspect the real schema first (PLAN step 1) and record it in `docs/data_notes.md`.
 - HARD RULE: the assistant code (`src/rag/`) must never import or read the queries dataset, reference answers, nuggets or qrels. Those are only used under `eval/`. No live web search.
 
