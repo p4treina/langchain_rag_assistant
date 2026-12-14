@@ -5,6 +5,7 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
+import pandas as pd
 from langchain_core.documents import Document
 
 from rag import config
@@ -75,13 +76,12 @@ def rows_to_documents(rows: Iterable[dict[str, Any]]) -> list[Document]:
 
 
 def load_corpus() -> list[Document]:
-    """Download (or read from the HF cache) the corpus and return it as Documents."""
-    from datasets import load_dataset  # heavy import, only needed here
+    """Read the corpus parquet file and return it as Documents.
 
-    ds = load_dataset(
-        config.CORPUS_DATASET,
-        config.CORPUS_SUBSET,
-        split=config.CORPUS_SPLIT,
-        cache_dir=str(config.HF_CACHE_DIR),
-    )
-    return rows_to_documents(ds)
+    Raises:
+        FileNotFoundError: If the parquet file is missing (run `task setup`).
+    """
+    if not config.CORPUS_PATH.exists():
+        raise FileNotFoundError(f"Corpus not found at {config.CORPUS_PATH}; run `task setup`.")
+    df = pd.read_parquet(config.CORPUS_PATH)
+    return rows_to_documents(df.to_dict("records"))

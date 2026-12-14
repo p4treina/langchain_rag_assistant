@@ -1,7 +1,11 @@
 # Data notes
 
-Inspected on 2026-12-14 with `datasets` (HF cache under `data/hf/`). Both datasets are single
-parquet files on the Hub; there is no separate qrels file.
+Inspected on 2026-12-14. Both datasets are single parquet files; there is no separate qrels file.
+Local copies (gitignored, fetched by `task setup` if missing):
+- Corpus: `data/train-00000-of-00001.parquet` (= HF `freshstack/corpus-oct-2024`, `langchain/`)
+- Queries: `data/test-00000-of-00001.parquet` (= HF `freshstack/queries-oct-2024`, `langchain/`)
+
+The local files were checked against the Hub copies: identical row counts, schema and IDs.
 
 Note: CLAUDE.md originally named the queries dataset `freshstacko/queries-oct-2024`; that repo does
 not exist. The correct name is `freshstack/queries-oct-2024`.

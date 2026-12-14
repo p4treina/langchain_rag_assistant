@@ -6,6 +6,20 @@ tasks:
     cmds:
       - uv sync
       - test -f .env || cp .env.example .env
+      - task: download-data
+
+  download-data:
+    desc: Download the corpus and queries parquet files into data/ (skipped if present)
+    status:
+      - test -f data/train-00000-of-00001.parquet
+      - test -f data/test-00000-of-00001.parquet
+    cmds:
+      - >-
+        uv run python -c "from huggingface_hub import hf_hub_download as d;
+        d('freshstack/corpus-oct-2024', 'langchain/train-00000-of-00001.parquet', repo_type='dataset', local_dir='data/hub');
+        d('freshstack/queries-oct-2024', 'langchain/test-00000-of-00001.parquet', repo_type='dataset', local_dir='data/hub')"
+      - mv data/hub/langchain/*.parquet data/
+      - rm -rf data/hub
 
   index:
     desc: Embed the corpus and build the vector and BM25 indexes

@@ -4,8 +4,6 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = PROJECT_ROOT / "data"
-HF_CACHE_DIR = DATA_DIR / "hf"
 
-CORPUS_DATASET = "freshstack/corpus-oct-2024"
-CORPUS_SUBSET = "langchain"
-CORPUS_SPLIT = "train"
+# Local copy of HF `freshstack/corpus-oct-2024`, subset `langchain` (fetched by `task setup`).
+CORPUS_PATH = DATA_DIR / "train-00000-of-00001.parquet"
