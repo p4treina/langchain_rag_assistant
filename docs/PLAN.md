@@ -7,21 +7,34 @@ Execute in order. Each step has an acceptance check; do not move on until it pas
    - Check: `uv sync` works; `task --list` shows tasks.
 
 ## Phase 1 — Data (≈30 min)
-2. Load both datasets. Print schema, row counts, chunk length distribution (chars/tokens), sample rows, qrels structure. Write findings to `docs/data_notes.md`.
-   - Check: you can state the exact field names for doc ID, text, metadata, query text, reference answer, nuggets, qrels.
-3. `data.py`: corpus -> `list[Document]` with `doc_id` and any source/path metadata in `metadata`. Decide chunk-length handling for the embedder (truncate to model max tokens; note how many chunks get truncated).
-   - Check: a test asserts unique doc IDs and non-empty text.
+2. Load both datasets: 
+
+- Corpus (knowledge source): *data/train-00000-of-00001.parquet*
+Documentation and source code from GitHub repositories, split into small chunks,
+each with a document ID. This is the only material the assistant may search. Format: parquet.
+Columns: _id (string), text (string), metadata (dict)
+- Queries (evaluation data): *data/test-00000-of-00001.parquet*
+Real LangChain questions from Stack Overflow, each with a reference answer,
+nuggets (key facts a good answer should contain), and relevance judgments that link
+each question to the relevant corpus chunks. Format: parquet
+Columns: query_id (string), query_title (string), query_text (string), nuggets (list(dict)), answer_id (string), answer_text (string), metadata (dict)
+
+Print schema, row counts, chunk length distribution (chars/tokens), sample rows, qrels structure. Write findings to `docs/data_notes.md`.
+
+3. `data.py`: corpus -> `list[Document]` with `doc_id` and any source/path metadata in `metadata`.
+First check the length of the biggest chunks to decide if it fits the embedding model. If it does not then chunk the texts, it is important to keep the metadata conisstent across chunks.
+   - Check: a test asserts unique chunk IDs and non-empty text.
 
 ## Phase 2 — Indexing (start early; embedding is the slow step)
 4. `embeddings.py`: sentence-transformers `bge-small-en-v1.5`, batch encode, normalise, cache to `data/embeddings.npy` + id order file. Run it in the background right away via `task index`.
    - Check: re-running loads from cache in seconds.
 5. `vectordb.py`: Chroma persistent collection (cosine). `load(docs, embeddings)` in batches, `retrieve(query_embedding, k)`, `remove(ids)`. Idempotent load (skip if count matches).
    - Check: test loads 100 docs, retrieves, removes one, confirms it is gone.
-6. `lexical.py`: paste existing bm25s code; use the code-aware tokenizer (split camelCase/snake_case, keep identifiers, lowercase). Persist the index.
+6. `lexical.py`: bm25s index written over the sub-chunks from `data.py` (not the raw parquet texts), keyed by the same `chunk_id` as Chroma; use the code-aware tokenizer (split camelCase/snake_case, keep identifiers, lowercase). Persist the index.
    - Check: a query with an exact identifier (e.g. a class name) returns chunks containing it.
 
 ## Phase 3 — Retrieval (≈1 h)
-7. `retrieval.py`: dense top-N + bm25 top-N -> RRF (paste existing) -> `rerank.py` cross-encoder over top ~30 -> top-n (5-8). Return docs with dense/bm25/fused/rerank scores. Expose flags to switch stages off (needed for ablations).
+7. `retrieval.py`: dense top-N + bm25 top-N -> RRF (`rrf_fuse`, already written and tested, fused on `chunk_id`) -> `rerank.py` cross-encoder over top ~30 -> top-n (5-8). Return docs with dense/bm25/fused/rerank scores. Expose flags to switch stages off (needed for ablations).
    - Check: runs on 5 hand-typed LangChain questions, results look sensible, latency per query logged.
 
 ## Phase 4 — Generation + CLI (≈1.5 h)
