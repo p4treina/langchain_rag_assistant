@@ -30,11 +30,11 @@ First check the length of the biggest chunks to decide if it fits the embedding 
    - Check: re-running loads from cache in seconds.
 5. `vectordb.py`: Chroma persistent collection (cosine). `load(docs, embeddings)` in batches, `retrieve(query_embedding, k)`, `remove(ids)`. Idempotent load (skip if count matches).
    - Check: test loads 100 docs, retrieves, removes one, confirms it is gone.
-6. `lexical.py`: paste existing bm25s code; use the code-aware tokenizer (split camelCase/snake_case, keep identifiers, lowercase). Persist the index.
+6. `lexical.py`: bm25s index written over the sub-chunks from `data.py` (not the raw parquet texts), keyed by the same `chunk_id` as Chroma; use the code-aware tokenizer (split camelCase/snake_case, keep identifiers, lowercase). Persist the index.
    - Check: a query with an exact identifier (e.g. a class name) returns chunks containing it.
 
 ## Phase 3 — Retrieval (≈1 h)
-7. `retrieval.py`: dense top-N + bm25 top-N -> RRF (paste existing) -> `rerank.py` cross-encoder over top ~30 -> top-n (5-8). Return docs with dense/bm25/fused/rerank scores. Expose flags to switch stages off (needed for ablations).
+7. `retrieval.py`: dense top-N + bm25 top-N -> RRF (`rrf_fuse`, already written and tested, fused on `chunk_id`) -> `rerank.py` cross-encoder over top ~30 -> top-n (5-8). Return docs with dense/bm25/fused/rerank scores. Expose flags to switch stages off (needed for ablations).
    - Check: runs on 5 hand-typed LangChain questions, results look sensible, latency per query logged.
 
 ## Phase 4 — Generation + CLI (≈1.5 h)

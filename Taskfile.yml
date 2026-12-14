@@ -22,9 +22,9 @@ tasks:
       - rm -rf data/hub
 
   index:
-    desc: Embed the corpus and build the vector and BM25 indexes
+    desc: Embed the corpus (cached, resumable) and build the vector and BM25 indexes
     cmds:
-      - echo "TODO (PLAN steps 4-6)"
+      - uv run python -c "from rag.main import build_index; build_index()"
 
   chat:
     desc: Start the interactive CLI

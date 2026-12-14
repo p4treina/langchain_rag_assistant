@@ -7,6 +7,7 @@ Work through `PLAN.md` one step at a time. Finish a step's acceptance check befo
 
 ## Data (two separate datasets, never mix them)
 - **Corpus** (the ONLY knowledge source): HF `freshstack/corpus-oct-2024`, subset `langchain`. Chunks of docs/source code with a doc ID.
+- Corpus chunks longer than the embedder limit are split into sub-chunks (`data.py`, see `docs/data_notes.md`). Each sub-chunk has a unique `chunk_id` = `<doc_id>#<n>` and keeps its parent's metadata, including `doc_id`. Indexes (Chroma, BM25) are keyed by `chunk_id`; citations, qrels and retrieval metrics work at the `doc_id` level.
 - **Queries** (evaluation ONLY): HF `freshstack/queries-oct-2024`, subset `langchain`. Questions + reference answers + nuggets + relevance judgments (qrels).
 - Do not assume field names. Inspect the real schema first (PLAN step 1) and record it in `docs/data_notes.md`.
 - HARD RULE: the assistant code (`src/rag/`) must never import or read the queries dataset, reference answers, nuggets or qrels. Those are only used under `eval/`. No live web search.
@@ -16,7 +17,7 @@ Work through `PLAN.md` one step at a time. Finish a step's acceptance check befo
 - **Taskfile** (`Taskfile.yml`) for common commands: `task setup`, `task index`, `task chat`, `task eval-retrieval`, `task eval-answers`, `task report`.
 - **LangChain `Document`** objects as the chunk representation (only `langchain-core`; do not build chains/agents with LangChain).
 - **ChromaDB** (persistent, local) as vector store. We pass precomputed embeddings; never use Chroma's default embedding function.
-- **bm25s** for lexical search, fused with dense results via **Reciprocal Rank Fusion** (RRF). Existing BM25+RRF code from the author will be pasted in; adapt it rather than rewriting.
+- **bm25s** for lexical search, fused with dense results via **Reciprocal Rank Fusion** (RRF). BM25 (`lexical.py`) is written over the same sub-chunks as Chroma. RRF (`retrieval.rrf_fuse`, k = `config.RRF_K` = 60) is written from scratch and fuses at the `chunk_id` level.
 - **Cross-encoder reranker** (local, CPU).
 - **Embeddings**: local `BAAI/bge-small-en-v1.5` via sentence-transformers (no GPU, no server). Cache embeddings to disk.
 - **Reranker**: `BAAI/bge-reranker-base` (configurable; keep MiniLM cross-encoder as a fallback if too slow on CPU).
@@ -33,10 +34,11 @@ Work through `PLAN.md` one step at a time. Finish a step's acceptance check befo
 ```
 src/rag/
   config.py       # env + constants (models, k values, thresholds)
-  data.py         # corpus -> list[Document] (metadata: doc_id, source/repo/path if present)
+  data.py         # corpus -> sub-chunk Documents (chunk_id; parent doc_id/repo/path/url in metadata)
   embeddings.py   # local embedder + on-disk cache; query prefix handling for bge
-  vectordb.py     # Chroma wrapper: load(docs), retrieve(query, k), remove(ids)
-  lexical.py      # bm25s index + code-aware tokenizer (split camelCase/snake_case, keep identifiers)
+  vectordb.py     # Chroma wrapper keyed by chunk_id: load(docs), retrieve(query_embedding, k), remove(ids)
+  lexical.py      # bm25s index over the sub-chunks (keyed by chunk_id) + code-aware tokenizer
+                  # (split camelCase/snake_case, keep identifiers)
   retrieval.py    # hybrid: dense + bm25 -> RRF -> rerank -> top-n, returns scored docs
   rerank.py       # cross-encoder wrapper
   llm.py          # OpenAI-compatible client: per-role config, rate limiter (min interval between calls),
@@ -66,7 +68,7 @@ results/              # committed: metrics, per-query outputs, report.md, final 
 
 ## Evaluation rules
 - Split queries once with a fixed seed. Tune ONLY on dev. Run the held-out test split once at the end; do not tune after seeing it. Document the split sizes.
-- Retrieval metrics use the qrels. Report ablations: dense only, BM25 only, hybrid, hybrid + rerank.
+- Retrieval metrics use the qrels. Map retrieved sub-chunks to their `doc_id` (keep the first, best-ranked occurrence) before scoring. Report ablations: dense only, BM25 only, hybrid, hybrid + rerank.
 - Answer quality: LLM judge scores each provided nugget as covered / partial / not covered in the answer; report nugget coverage. One judge call per query (all nuggets in one prompt, JSON output).
 - Citation quality: (a) % cited IDs that were retrieved, (b) % cited IDs present in qrels, (c) judge: does each cited chunk support the claim it is attached to.
 - Abstention: ~15 handmade out-of-scope/unanswerable questions in `eval/unanswerable.jsonl`; report refusal rate there vs false-refusal rate on real queries.
