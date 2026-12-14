@@ -39,9 +39,9 @@ tasks:
       - uv run python -m eval.retrieval_eval --split dev
 
   eval-answers:
-    desc: Generate and judge answers, citations and abstention
+    desc: Generate answers on the dev split and grade them with the LLM judge
     cmds:
-      - echo "TODO (PLAN steps 14-16)"
+      - uv run python -m eval.answer_eval --split dev
 
   report:
     desc: Build results/report.md

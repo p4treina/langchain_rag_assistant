@@ -68,6 +68,11 @@ ABSTAIN_MESSAGE = "Not enough information in the knowledge base to answer this q
 # Question text passed to the generator (title + body); long SO bodies are truncated.
 GEN_QUESTION_MAX_CHARS = 4000
 
+# Answer-quality judge (eval/answer_eval.py). PLAN step 18: judge with the generator's own
+# model ("gen" role); set to "judge" to use the separate JUDGE_* model instead.
+ANSWER_JUDGE_ROLE = "gen"
+JUDGE_TEMPERATURE = 0.0
+
 # LLM calls (llm.py). Model IDs and keys come from .env; see .env.example.
 LLM_CACHE_DIR = PROJECT_ROOT / "results" / "llm_cache"
 LLM_TIMEOUT_S = 120.0
