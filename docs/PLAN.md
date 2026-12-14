@@ -39,16 +39,19 @@ First check the length of the biggest chunks to decide if it fits the embedding 
 
 ## Phase 4 — Generation + CLI (≈1.5 h)
 8. `llm.py`: OpenAI-compatible client (`base_url` per role) with a rate limiter, exponential backoff on 429/5xx, timeout, and a disk cache keyed by (model, messages). Logs tokens and latency.
-   - Smoke test BEFORE building more: make ~10 real calls to the generator and the judge with a typical prompt size (5-8 code chunks). Record the real requests/min, tokens/min and daily caps you hit, and compute how long the full dev eval will take. Adjust dev/test subset sizes to fit. Get this done early, since free-tier limits are the main schedule risk.
-9. `prompts.py` + `generate.py`: system prompt (answer only from the provided chunks, cite `[doc_id]`, say when insufficient, concise technical answer with code when useful); user prompt with the question and numbered chunks labelled by doc ID. The model returns one JSON object with `answer`, `cited_ids`, `sufficient`; parse tolerantly, validate with pydantic, retry once on failure. Validate cited IDs against the retrieved set.
+Using gemini-flash-latest as it has a free tier. Env variable GEMINI_API_KEY in .env file
+   - 2026-12-14: switched the default to `gemini-flash-lite-latest` because `gemini-flash-latest` returned 503 "high demand" for 30+ min (`gemini-3.5-flash` timed out; `gemini-2.5-flash` is closed to new users). Override with `GEN_MODEL` in `.env`.
+   - Smoke test BEFORE building more: make ~10 real calls to the generator and the judge with a typical prompt size (5-8 code chunks). Record the real requests/min, tokens/min and daily caps you hit, and compute how long the full dev eval will take. Adjust dev/test subset sizes to fit. Get this done early, since free-tier limits are the main schedule risk. Run in `notebooks/llm_smoke_test.ipynb`.
+9. `prompts.py` + `generate.py`: system prompt (answer only from the provided chunks, cite `[doc_id]`, say when insufficient, concise technical answer with code when useful); user prompt with the question and chunks labelled by doc ID only (no chunk numbers: with `[1]`-style labels the model cited numbers instead of doc_ids). The model returns one JSON object with `answer`, `cited_ids`, `sufficient`; parse tolerantly, validate with pydantic, retry once on failure. Validate cited IDs against the retrieved set.
 10. Abstention gate: reranker-score threshold from config (placeholder now; calibrate in Phase 6).
 11. `cli.py` + `main.py`: loop `ask > `, prints answer, cited IDs with snippet, and a one-line note when abstaining. Commands: `/sources`, `/quit`.
-   - Check: `task chat` works end to end on a fresh shell; an off-topic question abstains; a LangChain question returns cited answer with valid IDs.
+   - Check: `task chat` works end to end on a fresh shell; an off-topic question abstains; a LangChain question returns cited answer with valid IDs. Steps 9-10 are inspected in `notebooks/generation_exploration.ipynb`.
 
-## Phase 5 — Eval harness (≈2 h)
-12. `eval/split.py`: seeded dev/test split; save ID lists; record sizes. Suggested: use dev (~30-40) for tuning, keep the rest as test, evaluate a documented subset if cost/time requires (~50).
+## Phase 5 — Evaluate (≈2 h)
+12. `eval/split.py`: seeded dev/test split; save ID lists; record sizes. Use a 70/30 split.
 13. `eval/retrieval_eval.py`: recall@5/10/50, nDCG@10, MRR from qrels. Run the four ablations on dev. Save `results/retrieval_dev.json`.
    - Check: hybrid + rerank vs dense-only table exists; sanity check one query by hand against its qrels.
+   - Save the results in a report in md format inside docs.
 14. `eval/answer_eval.py`: generate answers for dev queries (query text only as input), judge nugget coverage with `JUDGE_MODEL` (JSON output, one call per query). Save per-query outputs and scores.
 15. `eval/citation_eval.py`: code checks (cited ⊆ retrieved, cited ∩ qrels) + judge for claim-level support on a sample.
 16. `eval/abstention_eval.py`: write `eval/unanswerable.jsonl` (~15 questions: other libraries, non-technical, LangChain features that don't exist). Report refusal rate vs false refusals on dev.

@@ -1,8 +1,13 @@
 """Environment and constants: model IDs, k values, thresholds."""
 
+import os
+from dataclasses import dataclass
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(PROJECT_ROOT / ".env")
 DATA_DIR = PROJECT_ROOT / "data"
 
 # Local copy of HF `freshstack/corpus-oct-2024`, subset `langchain` (fetched by `task setup`).
@@ -42,3 +47,68 @@ RERANK_MODEL = "BAAI/bge-reranker-base"
 # Fallback if bge-reranker-base is too slow on CPU: "cross-encoder/ms-marco-MiniLM-L-6-v2"
 RERANK_MAX_TOKENS = 512
 RERANK_BATCH_SIZE = 16
+
+# Abstention gate: below this top rerank score, answer "not enough information" without
+# calling the generator. PLACEHOLDER: calibrate on the dev split in Phase 6.
+ABSTAIN_RERANK_THRESHOLD = 0.5
+ABSTAIN_MESSAGE = "Not enough information in the knowledge base to answer this question."
+
+# Question text passed to the generator (title + body); long SO bodies are truncated.
+GEN_QUESTION_MAX_CHARS = 4000
+
+# LLM calls (llm.py). Model IDs and keys come from .env; see .env.example.
+LLM_CACHE_DIR = PROJECT_ROOT / "results" / "llm_cache"
+LLM_TIMEOUT_S = 120.0
+LLM_MAX_ATTEMPTS = 6
+LLM_BACKOFF_BASE_S = 2.0
+LLM_BACKOFF_MAX_S = 90.0
+# gemini-flash-latest returned 503 "high demand" for 30+ min on 2026-12-14; lite answered.
+DEFAULT_GEN_MODEL = "gemini-flash-lite-latest"
+
+
+@dataclass(frozen=True)
+class LLMSettings:
+    """Connection settings for one LLM role ("gen" or "judge")."""
+
+    role: str
+    base_url: str
+    api_key: str
+    model: str
+    min_interval_s: float
+
+
+def llm_settings(role: str) -> LLMSettings:
+    """Read a role's settings from the environment.
+
+    `GEN_API_KEY` falls back to `GEMINI_API_KEY`, and `GEN_MODEL` defaults to
+    `DEFAULT_GEN_MODEL`. `<ROLE>_MIN_INTERVAL_S` spaces out calls to stay under the
+    provider's free-tier requests/min.
+
+    Raises:
+        ValueError: If the role is unknown or a required variable is missing.
+    """
+    prefix = {"gen": "GEN", "judge": "JUDGE"}.get(role)
+    if prefix is None:
+        raise ValueError(f"Unknown LLM role {role!r}")
+    api_key = os.getenv(f"{prefix}_API_KEY") or (
+        os.getenv("GEMINI_API_KEY", "") if role == "gen" else ""
+    )
+    model = os.getenv(f"{prefix}_MODEL") or (DEFAULT_GEN_MODEL if role == "gen" else "")
+    base_url = os.getenv(f"{prefix}_BASE_URL", "")
+    missing = [
+        name
+        for name, value in [("BASE_URL", base_url), ("API_KEY", api_key), ("MODEL", model)]
+        if not value
+    ]
+    if missing:
+        raise ValueError(
+            f"Missing {', '.join(f'{prefix}_{m}' for m in missing)} in .env (see .env.example)"
+        )
+    default_interval = "6.5" if role == "gen" else "2.0"
+    return LLMSettings(
+        role=role,
+        base_url=base_url,
+        api_key=api_key,
+        model=model,
+        min_interval_s=float(os.getenv(f"{prefix}_MIN_INTERVAL_S", default_interval)),
+    )

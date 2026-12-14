@@ -28,8 +28,9 @@ tasks:
 
   chat:
     desc: Start the interactive CLI
+    interactive: true
     cmds:
-      - echo "TODO (PLAN step 11)"
+      - uv run rag
 
   eval-retrieval:
     desc: Run retrieval metrics and ablations
