@@ -59,7 +59,7 @@ Using gemini-flash-latest as it has a free tier. Env variable GEMINI_API_KEY in 
      - `intent`: 1-sentence summary of what the user is trying to achieve or debug in LangChain.
      - `key_terms`: list of exact API symbols, class/function/method names, module paths, config keys, and exact exception types/error messages (preserving exact casing and `snake_case`/`camelCase`).
      - `rewritten_query`: concise, self-contained search query (15–40 words) combining the core intent and key terms while stripping noisy stack frames, raw dumps, and boilerplate.
-   - Add deterministic fallback handling: if the LLM call fails or returns invalid JSON, fall back to the raw query so evaluation never crashes.
+   - Add deterministic fallback handling: if the LLM call fails or returns invalid JSON, try again up to n (n determined in config) times and only then fallback to the original query.
 
 15. Route Queries Separately to Dense vs. BM25:
    - Dense retrieval (`dense_top_n=100`):Embed and search using `rewritten_query` (plus `key_terms` if within token budget) so `BAAI/bge-small-en-v1.5` (512-token limit) is not diluted by long logs/code.
@@ -69,8 +69,24 @@ Using gemini-flash-latest as it has a free tier. Env variable GEMINI_API_KEY in 
 17. Run the eval again (`uv run python -m eval.retrieval_eval --split dev --tag v2` -> `results/retrieval_dev_v2.json`; v1 = baseline without cleaning). Compared in `notebooks/retrieval_eval.ipynb`.
 
 ## Phase 7 - Evaluate answer quality
-18. `eval/answer_eval.py`: generate answers for dev queries (query text only as input), judge nugget coverage with `JUDGE_MODEL` (JSON output, one call per query). Save per-query outputs and scores.
-19. `eval/citation_eval.py`: code checks (cited ⊆ retrieved, cited ∩ qrels) + judge for claim-level support on a sample.
+18. `eval/answer_eval.py`: generate answers for dev queries (query text only as input), judge answer quality via LLM-as-a judge, use the same LLM used to generate answers. Compare the answer_text column in the dev dataset with the generated answer and use the text property in the nuggest colum to assess completness (JSON output, one call per query). Save per-query outputs and scores.
+- Use the following criteria:
+For EACH nugget, choose exactly one verdict:
+
+"covered": the candidate states this fact or gives an equivalent instruction, specific enough to act on.
+"partial": the candidate touches the point but is vague, incomplete, or only implies it.
+"missing": the candidate does not address it.
+"contradicted": the candidate asserts something that directly conflicts with the nugget. Mentioning the topic is NOT enough for "covered".
+
+Then give an overall score from 1 to 5:
+
+5: all essential points covered, no contradictions; a user could solve the problem with this answer.
+4: correct, with minor omissions or vagueness.
+3: partly correct; some essential points covered, others missing or vague.
+2: mostly missing or wrong, with some relevant content.
+1: wrong, contradicts the reference, off-topic, or no real attempt.
+
+19. `eval/citation_eval.py`: code checks (cited ⊆ retrieved, cited ∩ qrels)
 20. `eval/abstention_eval.py`: write `eval/unanswerable.jsonl` (~15 questions: other libraries, non-technical, LangChain features that don't exist). Report refusal rate vs false refusals on dev.
    - Check: `task eval-retrieval` and `task eval-answers` run from a clean checkout and write to `results/`.
 

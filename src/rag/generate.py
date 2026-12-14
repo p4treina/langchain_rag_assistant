@@ -119,8 +119,7 @@ def answer(
     docs = retrieval.retrieve(queries.dense, top_n=top_n, bm25_query=queries.bm25)
     question = question.strip()[: config.GEN_QUESTION_MAX_CHARS]
     result = Result(question=question, answer="", docs=docs, queries=queries)
-    if queries.llm_call is not None:
-        result.llm_calls.append(queries.llm_call)
+    result.llm_calls.extend(queries.llm_calls)
     result.retrieval_s = round(time.perf_counter() - t, 3)
     result.top_rerank_score = docs[0].metadata["rerank_score"] if docs else None
 

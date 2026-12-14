@@ -54,6 +54,8 @@ RERANK_BATCH_SIZE = 16
 USE_QUERY_CLEANING = True
 QUERY_CLEAN_TEMPERATURE = 0.0
 QUERY_CLEAN_MAX_KEY_TERMS = 20
+# Retries after a failed cleaning call (API error or invalid JSON) before the raw-query fallback.
+QUERY_CLEAN_RETRIES = 1
 # Token budget (bge tokenizer) for the dense query: rewritten query + as many key terms as fit,
 # below the 512 limit minus the bge query instruction.
 DENSE_QUERY_MAX_TOKENS = 480

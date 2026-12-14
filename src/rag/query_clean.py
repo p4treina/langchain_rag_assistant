@@ -37,8 +37,9 @@ class SearchQueries:
     intent: str | None = None
     key_terms: list[str] = field(default_factory=list)
     rewritten_query: str | None = None
-    error: str | None = None
-    llm_call: llm.LLMResponse | None = None
+    error: str | None = None  # last cleaning error (set on fallback, or if a retry was needed)
+    attempts: int = 0  # cleaning calls made (0 when cleaning is off)
+    llm_calls: list[llm.LLMResponse] = field(default_factory=list)
 
 
 def raw_queries(question: str, source: str = "raw") -> SearchQueries:
@@ -76,28 +77,53 @@ def _clean_terms(terms: list[str]) -> list[str]:
 
 
 def clean_query(question: str) -> SearchQueries:
-    """Clean a raw question with the LLM; fall back to the raw queries on any failure.
+    """Clean a raw question with the LLM, retrying, then fall back to the raw queries.
 
-    The fallback is deliberate (PLAN step 14): a failed or malformed cleaning call must not
-    crash the CLI or an eval run, so it is logged and recorded in `source`/`error`.
+    Up to 1 + QUERY_CLEAN_RETRIES attempts (PLAN step 14). Invalid JSON is retried with a
+    repair message (an identical request would just return the cached bad reply); an API
+    error that `llm.chat` could not recover from is retried as is. If every attempt fails,
+    the raw queries are used so the CLI or an eval run never crashes; the failure is logged
+    and recorded in `source`/`error`. Deterministic: temperature 0 and fixed repair prompts.
     """
-    messages = prompts.build_query_clean_messages(question, config.QUERY_CLEAN_MAX_KEY_TERMS)
-    try:
-        resp = llm.chat("gen", messages, temperature=config.QUERY_CLEAN_TEMPERATURE)
-        parsed = llm.parse_json(resp.text, CleanedQuery)
-    except (openai.OpenAIError, ValueError) as err:
-        logger.warning("Query cleaning failed (%s); using the raw query", err)
-        fallback = raw_queries(question, source="fallback")
-        fallback.error = f"{type(err).__name__}: {str(err)[:300]}"
-        return fallback
+    base = prompts.build_query_clean_messages(question, config.QUERY_CLEAN_MAX_KEY_TERMS)
+    messages = base
+    calls: list[llm.LLMResponse] = []
+    error: str | None = None
+    max_attempts = 1 + config.QUERY_CLEAN_RETRIES
+    for attempt in range(1, max_attempts + 1):
+        try:
+            resp = llm.chat("gen", messages, temperature=config.QUERY_CLEAN_TEMPERATURE)
+        except openai.OpenAIError as err:
+            error = f"{type(err).__name__}: {str(err)[:300]}"
+            logger.warning("Query cleaning attempt %d/%d failed: %s", attempt, max_attempts, error)
+            continue
+        calls.append(resp)
+        try:
+            parsed = llm.parse_json(resp.text, CleanedQuery)
+        except ValueError as err:
+            error = f"ValueError: {str(err)[:300]}"
+            logger.warning("Query cleaning attempt %d/%d failed: %s", attempt, max_attempts, error)
+            repair = prompts.QUERY_CLEAN_REPAIR_PROMPT.format(error=err)
+            messages = [
+                *base,
+                {"role": "assistant", "content": resp.text},
+                {"role": "user", "content": repair},
+            ]
+            continue
+        terms = _clean_terms(parsed.key_terms)
+        return SearchQueries(
+            dense=dense_query(parsed.rewritten_query, terms, embeddings.count_tokens),
+            bm25=bm25_query(question, terms),
+            source="llm",
+            intent=parsed.intent.strip(),
+            key_terms=terms,
+            rewritten_query=parsed.rewritten_query,
+            error=error,
+            attempts=attempt,
+            llm_calls=calls,
+        )
 
-    terms = _clean_terms(parsed.key_terms)
-    return SearchQueries(
-        dense=dense_query(parsed.rewritten_query, terms, embeddings.count_tokens),
-        bm25=bm25_query(question, terms),
-        source="llm",
-        intent=parsed.intent.strip(),
-        key_terms=terms,
-        rewritten_query=parsed.rewritten_query,
-        llm_call=resp,
-    )
+    logger.warning("Query cleaning failed %d times; using the raw query", max_attempts)
+    fallback = raw_queries(question, source="fallback")
+    fallback.error, fallback.attempts, fallback.llm_calls = error, max_attempts, calls
+    return fallback

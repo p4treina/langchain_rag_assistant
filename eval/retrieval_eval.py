@@ -113,10 +113,11 @@ def run(split: str, ablations: list[str], use_query_cleaning: bool) -> dict:
         aggregate[name] = {c: round(float(df[c].mean()), 4) for c in metric_cols}
         aggregate[name]["latency_s_mean"] = round(float(df["latency_s"].mean()), 3)
 
-    calls = [sq.llm_call for sq in cleaned.values() if sq.llm_call is not None]
+    calls = [c for sq in cleaned.values() for c in sq.llm_calls]
     cleaning = {
         "sources": pd.Series([sq.source for sq in cleaned.values()]).value_counts().to_dict(),
         "llm_calls": len(calls),
+        "queries_needing_retry": sum(sq.attempts > 1 for sq in cleaned.values()),
         "live_calls": sum(not c.cached for c in calls),
         "models": sorted({c.model for c in calls}),
         "prompt_tokens_mean": round(sum(c.prompt_tokens or 0 for c in calls) / len(calls), 1)
@@ -153,6 +154,7 @@ def run(split: str, ablations: list[str], use_query_cleaning: bool) -> dict:
                 "key_terms": sq.key_terms,
                 "rewritten_query": sq.rewritten_query,
                 "dense_query": sq.dense,
+                "attempts": sq.attempts,
                 "error": sq.error,
             }
             for qid, sq in cleaned.items()

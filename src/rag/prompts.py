@@ -60,6 +60,12 @@ Reply with ONE JSON object and nothing else:
 {{"intent": "...", "key_terms": ["..."], "rewritten_query": "..."}}"""
 
 
+QUERY_CLEAN_REPAIR_PROMPT = """\
+Your previous reply could not be used: {error}
+Reply again with ONLY the JSON object \
+{{"intent": "...", "key_terms": ["..."], "rewritten_query": "..."}}, with no other text."""
+
+
 def build_query_clean_messages(question: str, max_terms: int) -> list[dict]:
     """Chat messages for the query cleaner: instructions, then the raw question."""
     return [
