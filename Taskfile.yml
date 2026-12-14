@@ -33,9 +33,10 @@ tasks:
       - uv run rag
 
   eval-retrieval:
-    desc: Run retrieval metrics and ablations
+    desc: Run retrieval metrics and the four ablations on the dev split
     cmds:
-      - echo "TODO (PLAN step 13)"
+      - uv run python -m eval.split
+      - uv run python -m eval.retrieval_eval --split dev
 
   eval-answers:
     desc: Generate and judge answers, citations and abstention

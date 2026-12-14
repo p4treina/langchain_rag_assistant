@@ -88,3 +88,9 @@ def embed_corpus(chunks: list[Document]) -> np.ndarray:
     shutil.rmtree(shard_dir)
     logger.info("Saved %s embeddings to %s", embeddings.shape, config.EMBEDDINGS_PATH)
     return embeddings
+
+
+def count_tokens(text: str) -> int:
+    """Number of embedder tokens for a query, including the bge instruction prefix."""
+    tokenizer = get_model().tokenizer
+    return len(tokenizer(config.EMBED_QUERY_PREFIX + text, add_special_tokens=True)["input_ids"])

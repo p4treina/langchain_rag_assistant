@@ -4,6 +4,7 @@ import hashlib
 import json
 import logging
 import random
+import re
 import time
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
@@ -11,10 +12,13 @@ from functools import cache
 from pathlib import Path
 
 import openai
+from pydantic import BaseModel, ValidationError
 
 from rag import config
 
 logger = logging.getLogger(__name__)
+
+_FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
 # Monotonic time of the last real (uncached) call per role, for the rate limiter.
 _last_call: dict[str, float] = {}
@@ -168,3 +172,20 @@ def chat(
     }
     path.write_text(json.dumps(entry, ensure_ascii=False, indent=1))
     return resp
+
+
+def parse_json[T: BaseModel](text: str, model: type[T]) -> T:
+    """Parse a model reply into `model` tolerantly: strip code fences and surrounding prose.
+
+    Raises:
+        ValueError: If no valid JSON object matching `model` can be extracted.
+    """
+    cleaned = _FENCE.sub("", text.strip())
+    start, end = cleaned.find("{"), cleaned.rfind("}")
+    if start == -1 or end <= start:
+        raise ValueError("no JSON object found in the reply")
+    try:
+        # strict=False accepts raw newlines/tabs inside strings, which models often emit
+        return model.model_validate(json.loads(cleaned[start : end + 1], strict=False))
+    except (json.JSONDecodeError, ValidationError) as err:
+        raise ValueError(f"invalid JSON: {err}") from err

@@ -39,7 +39,8 @@ src/rag/
   vectordb.py     # Chroma wrapper keyed by chunk_id: load(docs), retrieve(query_embedding, k), remove(ids)
   lexical.py      # bm25s index over the sub-chunks (keyed by chunk_id) + code-aware tokenizer
                   # (split camelCase/snake_case, keep identifiers)
-  retrieval.py    # hybrid: dense + bm25 -> RRF -> rerank -> top-n chunks (may share a doc_id), scored
+  query_clean.py  # LLM query cleaning -> separate dense / BM25 queries, raw-query fallback
+  retrieval.py    # hybrid: dense + bm25 -> RRF -> (optional) rerank -> top-n chunks (may share a doc_id)
   rerank.py       # cross-encoder wrapper
   llm.py          # OpenAI-compatible client: per-role config, rate limiter (min interval between calls),
                   # retry with exponential backoff on 429/5xx, timeout, disk cache keyed by (model, messages)
@@ -65,7 +66,7 @@ results/              # committed: metrics, per-query outputs, report.md, final 
 - **Output contract**: the model returns ONE JSON object with `answer` (text with inline `[doc_id]` markers), `cited_ids` (list), `sufficient` (bool). Parse tolerantly (strip code fences), validate with pydantic, and on failure retry once with a repair instruction; if it still fails, count it as a format error in the eval.
 - **Citation validation in code**: every `cited_id` must be in the retrieved set; invalid IDs are dropped and counted as a citation error. Show cited chunk IDs (and a short snippet) in the CLI.
 - **Abstention**: two layers. (1) If the top reranker score is below a threshold chosen on the DEV split, return "not enough information in the knowledge base" without calling the generator. (2) The prompt tells the model to set `sufficient=false` and say so instead of guessing.
-- Retrieval query for long Stack Overflow-style questions: use title + truncated body (configurable max chars). Keep query rewriting out unless PLAN says otherwise.
+- Search queries (PLAN Phase 6): `query_clean.py` sends the full raw question to the generator LLM, which returns JSON `{intent, key_terms, rewritten_query}`. Dense retrieval uses `rewritten_query` + key terms within the embedder token budget; BM25 uses the full raw question + key terms. If cleaning fails (API error or invalid JSON) it falls back to the raw query (title + truncated body for dense, full question for BM25) and records `source="fallback"`; this is the one deliberate exception to "don't swallow LLM errors". Reranking is off by default (`config.USE_RERANK`), as it lowered nDCG@10 on dev.
 
 ## Evaluation rules
 - Split queries once with a fixed seed. Tune ONLY on dev. Run the held-out test split once at the end; do not tune after seeing it. Document the split sizes.

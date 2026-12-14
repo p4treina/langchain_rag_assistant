@@ -49,9 +49,9 @@ def _reply(text: str) -> llm.LLMResponse:
 
 
 def test_answer_abstains_without_calling_llm(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(generate.retrieval, "retrieve", lambda q, top_n: _docs(0.1))
+    monkeypatch.setattr(generate.retrieval, "retrieve", lambda q, top_n, bm25_query: _docs(0.1))
     monkeypatch.setattr(generate.llm, "chat", lambda *a, **k: pytest.fail("LLM called"))
-    result = generate.answer("off-topic?", threshold=0.5)
+    result = generate.answer("off-topic?", use_query_cleaning=False, threshold=0.5)
     assert result.abstained and result.llm_calls == []
 
 
@@ -62,15 +62,15 @@ def test_answer_repairs_once_and_validates_citations(monkeypatch: pytest.MonkeyP
             _reply('{"answer": "A [a] [zz]", "cited_ids": ["a", "zz"], "sufficient": true}'),
         ]
     )
-    monkeypatch.setattr(generate.retrieval, "retrieve", lambda q, top_n: _docs(0.9))
+    monkeypatch.setattr(generate.retrieval, "retrieve", lambda q, top_n, bm25_query: _docs(0.9))
     monkeypatch.setattr(generate.llm, "chat", lambda role, msgs: next(replies))
-    result = generate.answer("How?", threshold=0.5)
+    result = generate.answer("How?", use_query_cleaning=False, threshold=0.5)
     assert not result.format_error and len(result.llm_calls) == 2
     assert result.cited_ids == ["a"] and result.invalid_cited_ids == ["zz"]
 
 
 def test_answer_flags_format_error_after_failed_repair(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(generate.retrieval, "retrieve", lambda q, top_n: _docs(0.9))
+    monkeypatch.setattr(generate.retrieval, "retrieve", lambda q, top_n, bm25_query: _docs(0.9))
     monkeypatch.setattr(generate.llm, "chat", lambda role, msgs: _reply("still not json"))
-    result = generate.answer("How?", threshold=0.5)
+    result = generate.answer("How?", use_query_cleaning=False, threshold=0.5)
     assert result.format_error and result.answer == "still not json"

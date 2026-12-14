@@ -40,3 +40,29 @@ def build_messages(question: str, docs: list[Document]) -> list[dict]:
     """Chat messages for the generator: system rules, then context chunks and the question."""
     user = f"Context chunks:\n\n{format_chunks(docs)}\n\n===\n\nQuestion:\n{question.strip()}"
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
+
+
+QUERY_CLEAN_PROMPT = """\
+You prepare search queries for a search engine over LangChain-ecosystem documentation and \
+source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). \
+Do NOT answer the question.
+
+From the developer question below (it may contain stack traces, logs and code), extract:
+- "intent": one sentence describing what the user is trying to achieve or debug.
+- "key_terms": the exact API symbols, class/function/method names, module paths, config \
+keys, and exact exception types or error messages that matter for finding the answer. \
+Preserve exact casing and snake_case/camelCase. At most {max_terms}; no generic words.
+- "rewritten_query": a concise, self-contained search query of 15-40 words combining the \
+intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own \
+project, and boilerplate.
+
+Reply with ONE JSON object and nothing else:
+{{"intent": "...", "key_terms": ["..."], "rewritten_query": "..."}}"""
+
+
+def build_query_clean_messages(question: str, max_terms: int) -> list[dict]:
+    """Chat messages for the query cleaner: instructions, then the raw question."""
+    return [
+        {"role": "system", "content": QUERY_CLEAN_PROMPT.format(max_terms=max_terms)},
+        {"role": "user", "content": f"Question:\n{question.strip()}"},
+    ]

@@ -79,7 +79,8 @@ def retrieve(
     top_n: int = config.TOP_N,
     use_dense: bool = True,
     use_bm25: bool = True,
-    use_rerank: bool = True,
+    use_rerank: bool = config.USE_RERANK,
+    bm25_query: str | None = None,
 ) -> list[Document]:
     """Retrieve the top_n chunks for a query (several may share a doc_id).
 
@@ -91,11 +92,14 @@ def retrieve(
     serves the ablations (dense only, BM25 only, hybrid, hybrid + rerank).
 
     Args:
-        query: Retrieval query (see `make_query`).
+        query: Query for dense retrieval and the reranker (see `make_query` and
+            `query_clean`).
         top_n: Number of chunks to return.
         use_dense: Include dense (Chroma) candidates.
         use_bm25: Include BM25 candidates.
         use_rerank: Rerank the top fused candidates with the cross-encoder.
+        bm25_query: Separate query for BM25 (e.g. the full raw question plus key terms, so
+            exact identifiers and error strings match); defaults to `query`.
 
     Returns:
         Chunk Documents, best first, with `dense_score`, `bm25_score`, `fused_score` and
@@ -121,7 +125,7 @@ def retrieve(
         rankings.append([d.id for d, _ in hits])
     if use_bm25:
         t = time.perf_counter()
-        hits = lexical.retrieve(_bm25(), query, config.BM25_TOP_N)
+        hits = lexical.retrieve(_bm25(), bm25_query or query, config.BM25_TOP_N)
         timings["bm25"] = time.perf_counter() - t
         bm25 = dict(hits)
         rankings.append([cid for cid, _ in hits])

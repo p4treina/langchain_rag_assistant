@@ -43,10 +43,20 @@ TOP_N = 10
 # Retrieval query = title + body truncated to this many chars (SO bodies can be very long).
 QUERY_MAX_CHARS = 1000
 
+# Phase 6: reranking off by default; it lowered nDCG@10 on dev (0.174 -> 0.138, v1 eval).
+USE_RERANK = False
 RERANK_MODEL = "BAAI/bge-reranker-base"
 # Fallback if bge-reranker-base is too slow on CPU: "cross-encoder/ms-marco-MiniLM-L-6-v2"
 RERANK_MAX_TOKENS = 512
 RERANK_BATCH_SIZE = 16
+
+# LLM query cleaning (query_clean.py): the raw question -> intent, key terms, rewritten query.
+USE_QUERY_CLEANING = True
+QUERY_CLEAN_TEMPERATURE = 0.0
+QUERY_CLEAN_MAX_KEY_TERMS = 20
+# Token budget (bge tokenizer) for the dense query: rewritten query + as many key terms as fit,
+# below the 512 limit minus the bge query instruction.
+DENSE_QUERY_MAX_TOKENS = 480
 
 # Abstention gate: below this top rerank score, answer "not enough information" without
 # calling the generator. PLACEHOLDER: calibrate on the dev split in Phase 6.
