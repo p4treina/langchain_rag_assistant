@@ -29,3 +29,16 @@ BM25_DIR = DATA_DIR / "bm25"
 
 # Reciprocal Rank Fusion constant (60 is the value from Cormack et al., 2009).
 RRF_K = 60
+
+# Retrieval. Candidate lists are per sub-chunk; the final top-n is one chunk per doc_id.
+DENSE_TOP_N = 100
+BM25_TOP_N = 100
+RERANK_CANDIDATES = 30
+TOP_N = 10
+# Retrieval query = title + body truncated to this many chars (SO bodies can be very long).
+QUERY_MAX_CHARS = 1000
+
+RERANK_MODEL = "BAAI/bge-reranker-base"
+# Fallback if bge-reranker-base is too slow on CPU: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+RERANK_MAX_TOKENS = 512
+RERANK_BATCH_SIZE = 16
