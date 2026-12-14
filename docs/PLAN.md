@@ -22,8 +22,8 @@ Columns: query_id (string), query_title (string), query_text (string), nuggets (
 Print schema, row counts, chunk length distribution (chars/tokens), sample rows, qrels structure. Write findings to `docs/data_notes.md`.
 
 3. `data.py`: corpus -> `list[Document]` with `doc_id` and any source/path metadata in `metadata`.
-Do not chunk now, the texts are already split into chunks. First check the length of the biggest chunks to decide if it fits the embedding model. It it does not, truncate
-   - Check: a test asserts unique doc IDs and non-empty text.
+First check the length of the biggest chunks to decide if it fits the embedding model. If it does not then chunk the texts, it is important to keep the metadata conisstent across chunks.
+   - Check: a test asserts unique chunk IDs and non-empty text.
 
 ## Phase 2 — Indexing (start early; embedding is the slow step)
 4. `embeddings.py`: sentence-transformers `bge-small-en-v1.5`, batch encode, normalise, cache to `data/embeddings.npy` + id order file. Run it in the background right away via `task index`.

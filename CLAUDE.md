@@ -3,7 +3,7 @@
 ## Goal
 A RAG assistant that answers technical LangChain questions from a fixed corpus, **cites supporting chunks by document ID**, **abstains** when the corpus does not support an answer, has an **interactive CLI**, and ships with a **reproducible evaluation** (retrieval, answer quality, citation support). It is a prototype: a working, reproducible, honestly evaluated solution beats a complex one. Do not add features that are not in this file or PLAN.md.
 
-Work through `PLAN.md` one step at a time. Finish a step's acceptance check before starting the next. Commit after each step.
+Work through `PLAN.md` one step at a time. Finish a step's acceptance check before starting the next.
 
 ## Data (two separate datasets, never mix them)
 - **Corpus** (the ONLY knowledge source): HF `freshstack/corpus-oct-2024`, subset `langchain`. Chunks of docs/source code with a doc ID.

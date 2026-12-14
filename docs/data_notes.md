@@ -41,10 +41,21 @@ not exist. The correct name is `freshstack/queries-oct-2024`.
 
 - `bge-small-en-v1.5` has a 512-token max sequence. **34,909 / 49,514 chunks (70.5%) exceed 512
   tokens** (full count, `BAAI/bge-small-en-v1.5` tokenizer, incl. special tokens).
-- Decision (PLAN step 3): truncate to the model max for dense embeddings (sentence-transformers does
-  this automatically). Consequence: dense retrieval only sees roughly the first ~2,000 chars of most
-  chunks. BM25 indexes the full text, which partly compensates. The reranker has the same 512-token
-  limit. This is a known limitation to report.
+- Decision (PLAN step 3): **split oversized chunks into sub-chunks** instead of truncating, so
+  dense retrieval and the reranker see the whole corpus.
+  - Split on the embedder's own tokenizer: windows of `CHUNK_TOKENS=384` tokens with
+    `CHUNK_OVERLAP_TOKENS=64` overlap (`src/rag/config.py`). 384 rather than ~510 leaves room for
+    the query inside the 512-token cross-encoder reranker. Sub-chunk text is an exact substring of
+    the original chunk.
+  - IDs: each sub-chunk has a unique `chunk_id` = `<doc_id>#<n>` (used as the Chroma/BM25 ID).
+    Metadata is copied unchanged from the parent (`doc_id`, `repo`, `path`, `url`, `start_byte`,
+    `end_byte`), plus `chunk_index`, `n_chunks` and `char_start`/`char_end` within the parent text.
+    `doc_id` stays the original corpus ID, so qrels and citations work at the `doc_id` level:
+    retrieval results must be mapped back to (and deduplicated by) `doc_id`.
+  - Result: 36,839 of 49,505 documents split; **220,381 sub-chunks** (median 4, max 22 per doc),
+    max 390 tokens each incl. special tokens (0 over 512). Total ~75.8M tokens to embed, so the
+    embedding step (Phase 2) is roughly 3.5x the cost of embedding truncated chunks.
+  - `load_corpus()` takes ~1 min (tokenization).
 
 ## Queries: `freshstack/queries-oct-2024`, subset `langchain`, split `test` (eval only)
 
