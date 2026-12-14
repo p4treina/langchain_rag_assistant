@@ -90,7 +90,7 @@ Then give an overall score from 1 to 5:
 20. `eval/abstention_eval.py`: write `eval/unanswerable.jsonl` (~15 questions: other libraries, non-technical, LangChain features that don't exist). Report refusal rate vs false refusals on dev.
    - Check: `task eval-retrieval` and `task eval-answers` run from a clean checkout and write to `results/`.
 
-## Phase 8 — Tune once, then final run
+## Phase 8 — Fine Tuning
 21. Using DEV only: calibrate the abstention threshold; try at most 2-3 changes (e.g. retrieval query length, top-n passed to the LLM, prompt wording). Record every change and its effect.
 22. Freeze config. Run the held-out TEST split once. Save `results/*_test.json`. Do not tune afterwards.
 
