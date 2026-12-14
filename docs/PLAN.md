@@ -1,6 +1,6 @@
 # PLAN.md — step-by-step implementation
 
-Execute in order. Each step has an acceptance check; do not move on until it passes. Commit after each step.
+Execute in order. Each step has an acceptance check; do not move on until it passes. 
 
 ## Phase 0 — Setup (≈20 min)
 1. `uv init`, add deps: `langchain-core chromadb sentence-transformers bm25s openai pydantic datasets pandas python-dotenv tqdm pytest`. Create the layout from CLAUDE.md, `.gitignore` (data/, .env), `.env.example` (`GEN_BASE_URL`, `GEN_API_KEY`, `GEN_MODEL`, `JUDGE_BASE_URL`, `JUDGE_API_KEY`, `JUDGE_MODEL`), `Taskfile.yml` with stub tasks.
