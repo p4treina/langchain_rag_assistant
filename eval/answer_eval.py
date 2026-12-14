@@ -15,6 +15,7 @@ import json
 import logging
 from collections import Counter
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Literal
 
 import pandas as pd
@@ -229,6 +230,23 @@ def aggregate(rows: list[dict]) -> dict:
     }
 
 
+def answers_path(split: str, tag: str = "") -> Path:
+    """Results file of this eval, `results/answers_<split>[_<tag>].json`."""
+    return RESULTS_DIR / f"answers_{split}{'_' + tag if tag else ''}.json"
+
+
+def load_answers(split: str, tag: str = "") -> dict:
+    """Load a saved answer-eval results document (input to the citation/abstention evals).
+
+    Raises:
+        FileNotFoundError: If the answer eval has not been run for this split/tag.
+    """
+    path = answers_path(split, tag)
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found; run `uv run python -m eval.answer_eval`.")
+    return json.loads(path.read_text())
+
+
 def run(split: str, limit: int | None = None) -> dict:
     """Generate and judge answers for a split (optionally only the first `limit` queries)."""
     queries = load_split(split)
@@ -269,8 +287,7 @@ def main() -> None:
 
     results = run(args.split)
     RESULTS_DIR.mkdir(exist_ok=True)
-    suffix = f"_{args.tag}" if args.tag else ""
-    path = RESULTS_DIR / f"answers_{args.split}{suffix}.json"
+    path = answers_path(args.split, args.tag)
     path.write_text(json.dumps(results, indent=1, ensure_ascii=False) + "\n")
     print(f"\nAnswer quality on {args.split} ({results['n_queries']} queries):\n")
     for key, value in results["aggregate"].items():

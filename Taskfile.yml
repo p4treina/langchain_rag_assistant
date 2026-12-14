@@ -39,9 +39,11 @@ tasks:
       - uv run python -m eval.retrieval_eval --split dev
 
   eval-answers:
-    desc: Generate answers on the dev split and grade them with the LLM judge
+    desc: Generate and judge dev answers, then run the citation and abstention evals
     cmds:
       - uv run python -m eval.answer_eval --split dev
+      - uv run python -m eval.citation_eval --split dev
+      - uv run python -m eval.abstention_eval --split dev
 
   report:
     desc: Build results/report.md
