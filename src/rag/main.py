@@ -2,7 +2,7 @@
 
 import logging
 
-from rag import data, embeddings, lexical, vectordb
+from rag import cli, config, data, embeddings, lexical, rerank, vectordb
 
 logger = logging.getLogger(__name__)
 
@@ -18,5 +18,20 @@ def build_index() -> None:
 
 
 def main() -> None:
-    """Start the assistant (not implemented yet)."""
-    raise NotImplementedError("Implemented in PLAN step 11.")
+    """Check configuration and indexes, load the models, then start the chat loop.
+
+    Raises:
+        FileNotFoundError: If the indexes have not been built (run `task index`).
+        ValueError: If the generator is not configured in .env.
+    """
+    logging.basicConfig(level=logging.WARNING, format="%(name)s %(levelname)s %(message)s")
+    gen = config.llm_settings("gen")
+    lexical.load_index()  # raises if missing
+    if vectordb.get_collection().count() == 0:
+        raise FileNotFoundError(
+            f"Chroma collection at {config.CHROMA_DIR} is empty; run `task index`."
+        )
+    print(f"Loading models (generator: {gen.model})...")
+    embeddings.get_model()
+    rerank.get_model()
+    cli.run()

@@ -81,16 +81,18 @@ def retrieve(
     use_bm25: bool = True,
     use_rerank: bool = True,
 ) -> list[Document]:
-    """Retrieve the top_n chunks for a query, at most one per doc_id.
+    """Retrieve the top_n chunks for a query (several may share a doc_id).
 
     Pipeline: dense and/or BM25 candidates -> RRF -> cross-encoder rerank of the first
-    RERANK_CANDIDATES (the rest follow in fused order) -> best chunk per doc_id -> top_n.
+    RERANK_CANDIDATES (the rest follow in fused order) -> top_n chunks. Chunks are not
+    deduplicated by doc_id (adjacent sub-chunks of one document can all be useful); the
+    retrieval eval maps them to doc_ids with `best_per_doc`.
     With a single retriever enabled, RRF keeps that retriever's order, so the same code
     serves the ablations (dense only, BM25 only, hybrid, hybrid + rerank).
 
     Args:
         query: Retrieval query (see `make_query`).
-        top_n: Number of documents to return.
+        top_n: Number of chunks to return.
         use_dense: Include dense (Chroma) candidates.
         use_bm25: Include BM25 candidates.
         use_rerank: Rerank the top fused candidates with the cross-encoder.
@@ -142,9 +144,8 @@ def retrieve(
         order = head + order[config.RERANK_CANDIDATES :]
         timings["rerank"] = time.perf_counter() - t
 
-    # final = best_per_doc(order, {c: docs[c].metadata["doc_id"] for c in order})[:top_n]
     results = []
-    for cid in order:
+    for cid in order[:top_n]:
         doc = docs[cid]
         doc.metadata.update(
             dense_score=dense.get(cid),

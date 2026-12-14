@@ -225,3 +225,4 @@ __marimo__/
 # Project
 data/
 .DS_Store
+results/llm_cache

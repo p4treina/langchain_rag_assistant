@@ -39,7 +39,7 @@ src/rag/
   vectordb.py     # Chroma wrapper keyed by chunk_id: load(docs), retrieve(query_embedding, k), remove(ids)
   lexical.py      # bm25s index over the sub-chunks (keyed by chunk_id) + code-aware tokenizer
                   # (split camelCase/snake_case, keep identifiers)
-  retrieval.py    # hybrid: dense + bm25 -> RRF -> rerank -> top-n, returns scored docs
+  retrieval.py    # hybrid: dense + bm25 -> RRF -> rerank -> top-n chunks (may share a doc_id), scored
   rerank.py       # cross-encoder wrapper
   llm.py          # OpenAI-compatible client: per-role config, rate limiter (min interval between calls),
                   # retry with exponential backoff on 429/5xx, timeout, disk cache keyed by (model, messages)
