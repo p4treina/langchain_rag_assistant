@@ -1,0 +1,56 @@
+# PLAN.md — step-by-step implementation
+
+Execute in order. Each step has an acceptance check; do not move on until it passes. Commit after each step.
+
+## Phase 0 — Setup (≈20 min)
+1. `uv init`, add deps: `langchain-core chromadb sentence-transformers bm25s openai pydantic datasets pandas python-dotenv tqdm pytest`. Create the layout from CLAUDE.md, `.gitignore` (data/, .env), `.env.example` (`GEN_BASE_URL`, `GEN_API_KEY`, `GEN_MODEL`, `JUDGE_BASE_URL`, `JUDGE_API_KEY`, `JUDGE_MODEL`), `Taskfile.yml` with stub tasks.
+   - Check: `uv sync` works; `task --list` shows tasks.
+
+## Phase 1 — Data (≈30 min)
+2. Load both datasets. Print schema, row counts, chunk length distribution (chars/tokens), sample rows, qrels structure. Write findings to `docs/data_notes.md`.
+   - Check: you can state the exact field names for doc ID, text, metadata, query text, reference answer, nuggets, qrels.
+3. `data.py`: corpus -> `list[Document]` with `doc_id` and any source/path metadata in `metadata`. Decide chunk-length handling for the embedder (truncate to model max tokens; note how many chunks get truncated).
+   - Check: a test asserts unique doc IDs and non-empty text.
+
+## Phase 2 — Indexing (start early; embedding is the slow step)
+4. `embeddings.py`: sentence-transformers `bge-small-en-v1.5`, batch encode, normalise, cache to `data/embeddings.npy` + id order file. Run it in the background right away via `task index`.
+   - Check: re-running loads from cache in seconds.
+5. `vectordb.py`: Chroma persistent collection (cosine). `load(docs, embeddings)` in batches, `retrieve(query_embedding, k)`, `remove(ids)`. Idempotent load (skip if count matches).
+   - Check: test loads 100 docs, retrieves, removes one, confirms it is gone.
+6. `lexical.py`: paste existing bm25s code; use the code-aware tokenizer (split camelCase/snake_case, keep identifiers, lowercase). Persist the index.
+   - Check: a query with an exact identifier (e.g. a class name) returns chunks containing it.
+
+## Phase 3 — Retrieval (≈1 h)
+7. `retrieval.py`: dense top-N + bm25 top-N -> RRF (paste existing) -> `rerank.py` cross-encoder over top ~30 -> top-n (5-8). Return docs with dense/bm25/fused/rerank scores. Expose flags to switch stages off (needed for ablations).
+   - Check: runs on 5 hand-typed LangChain questions, results look sensible, latency per query logged.
+
+## Phase 4 — Generation + CLI (≈1.5 h)
+8. `llm.py`: OpenAI-compatible client (`base_url` per role) with a rate limiter, exponential backoff on 429/5xx, timeout, and a disk cache keyed by (model, messages). Logs tokens and latency.
+   - Smoke test BEFORE building more: make ~10 real calls to the generator and the judge with a typical prompt size (5-8 code chunks). Record the real requests/min, tokens/min and daily caps you hit, and compute how long the full dev eval will take. Adjust dev/test subset sizes to fit. Get this done early, since free-tier limits are the main schedule risk.
+9. `prompts.py` + `generate.py`: system prompt (answer only from the provided chunks, cite `[doc_id]`, say when insufficient, concise technical answer with code when useful); user prompt with the question and numbered chunks labelled by doc ID. The model returns one JSON object with `answer`, `cited_ids`, `sufficient`; parse tolerantly, validate with pydantic, retry once on failure. Validate cited IDs against the retrieved set.
+10. Abstention gate: reranker-score threshold from config (placeholder now; calibrate in Phase 6).
+11. `cli.py` + `main.py`: loop `ask > `, prints answer, cited IDs with snippet, and a one-line note when abstaining. Commands: `/sources`, `/quit`.
+   - Check: `task chat` works end to end on a fresh shell; an off-topic question abstains; a LangChain question returns cited answer with valid IDs.
+
+## Phase 5 — Eval harness (≈2 h)
+12. `eval/split.py`: seeded dev/test split; save ID lists; record sizes. Suggested: use dev (~30-40) for tuning, keep the rest as test, evaluate a documented subset if cost/time requires (~50).
+13. `eval/retrieval_eval.py`: recall@5/10/50, nDCG@10, MRR from qrels. Run the four ablations on dev. Save `results/retrieval_dev.json`.
+   - Check: hybrid + rerank vs dense-only table exists; sanity check one query by hand against its qrels.
+14. `eval/answer_eval.py`: generate answers for dev queries (query text only as input), judge nugget coverage with `JUDGE_MODEL` (JSON output, one call per query). Save per-query outputs and scores.
+15. `eval/citation_eval.py`: code checks (cited ⊆ retrieved, cited ∩ qrels) + judge for claim-level support on a sample.
+16. `eval/abstention_eval.py`: write `eval/unanswerable.jsonl` (~15 questions: other libraries, non-technical, LangChain features that don't exist). Report refusal rate vs false refusals on dev.
+   - Check: `task eval-retrieval` and `task eval-answers` run from a clean checkout and write to `results/`.
+
+## Phase 6 — Tune once, then final run (≈1.5 h)
+17. Using DEV only: calibrate the abstention threshold; try at most 2-3 changes (e.g. retrieval query length, top-n passed to the LLM, prompt wording). Record every change and its effect.
+18. Freeze config. Run the held-out TEST split once. Save `results/*_test.json`. Do not tune afterwards.
+
+## Phase 7 — Report (reserve ≥2-3 h; do not skip)
+19. `eval/report.py` builds `results/report.md` tables. README sections: setup/run, approach and key decisions (why local embeddings, Chroma, hybrid + rerank, structured output, abstention design), results with measured numbers, 2-3 good and 2-3 poor example answers with failure analysis, latency/cost per query, limitations (free-tier rate limits and model drift, noisy small-model judge with hand-checked agreement on ~10 samples, CPU speed, qrels incomplete, chunk truncation, abstention threshold fragility), lessons learned. Pin and report exact model IDs and run date.
+20. Commit `results/llm_cache/` from the final runs so the reported numbers reproduce without keys. Fresh-clone test: clone, `task setup`, `task chat`, `task eval-retrieval`, and an eval rerun served from cache. Fix anything that breaks.
+
+## Cut list if time runs short (in this order)
+1. Claim-level citation judge -> keep only the code-based citation checks.
+2. Reranker ablation detail -> keep hybrid vs hybrid + rerank only.
+3. Test split size -> evaluate a smaller documented subset.
+Never cut: abstention, citation validation, held-out evaluation, README results.
