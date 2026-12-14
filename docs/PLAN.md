@@ -7,9 +7,22 @@ Execute in order. Each step has an acceptance check; do not move on until it pas
    - Check: `uv sync` works; `task --list` shows tasks.
 
 ## Phase 1 — Data (≈30 min)
-2. Load both datasets. Print schema, row counts, chunk length distribution (chars/tokens), sample rows, qrels structure. Write findings to `docs/data_notes.md`.
-   - Check: you can state the exact field names for doc ID, text, metadata, query text, reference answer, nuggets, qrels.
-3. `data.py`: corpus -> `list[Document]` with `doc_id` and any source/path metadata in `metadata`. Decide chunk-length handling for the embedder (truncate to model max tokens; note how many chunks get truncated).
+2. Load both datasets: 
+
+- Corpus (knowledge source): *data/train-00000-of-00001.parquet*
+Documentation and source code from GitHub repositories, split into small chunks,
+each with a document ID. This is the only material the assistant may search. Format: parquet.
+Columns: _id (string), text (string), metadata (dict)
+- Queries (evaluation data): *data/test-00000-of-00001.parquet*
+Real LangChain questions from Stack Overflow, each with a reference answer,
+nuggets (key facts a good answer should contain), and relevance judgments that link
+each question to the relevant corpus chunks. Format: parquet
+Columns: query_id (string), query_title (string), query_text (string), nuggets (list(dict)), answer_id (string), answer_text (string), metadata (dict)
+
+Print schema, row counts, chunk length distribution (chars/tokens), sample rows, qrels structure. Write findings to `docs/data_notes.md`.
+
+3. `data.py`: corpus -> `list[Document]` with `doc_id` and any source/path metadata in `metadata`.
+Do not chunk now, the texts are already split into chunks. First check the length of the biggest chunks to decide if it fits the embedding model. It it does not, truncate
    - Check: a test asserts unique doc IDs and non-empty text.
 
 ## Phase 2 — Indexing (start early; embedding is the slow step)
