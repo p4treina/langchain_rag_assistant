@@ -35,7 +35,7 @@ First check the length of the biggest chunks to decide if it fits the embedding 
 
 ## Phase 3 — Retrieval (≈1 h)
 7. `retrieval.py`: dense top-N + bm25 top-N -> RRF (`rrf_fuse`, already written and tested, fused on `chunk_id`) -> `rerank.py` cross-encoder over top ~30 -> top-n (5-8). Return docs with dense/bm25/fused/rerank scores. Expose flags to switch stages off (needed for ablations).
-   - Check: runs on 5 hand-typed LangChain questions, results look sensible, latency per query logged.
+   - Check: runs on 5 random queries from the Queries dataset, results look sensible, latency per query logged. Run in `notebooks/retrieval_exploration.ipynb`.
 
 ## Phase 4 — Generation + CLI (≈1.5 h)
 8. `llm.py`: OpenAI-compatible client (`base_url` per role) with a rate limiter, exponential backoff on 429/5xx, timeout, and a disk cache keyed by (model, messages). Logs tokens and latency.

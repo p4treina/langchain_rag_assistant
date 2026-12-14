@@ -10,7 +10,7 @@ Work through `PLAN.md` one step at a time. Finish a step's acceptance check befo
 - Corpus chunks longer than the embedder limit are split into sub-chunks (`data.py`, see `docs/data_notes.md`). Each sub-chunk has a unique `chunk_id` = `<doc_id>#<n>` and keeps its parent's metadata, including `doc_id`. Indexes (Chroma, BM25) are keyed by `chunk_id`; citations, qrels and retrieval metrics work at the `doc_id` level.
 - **Queries** (evaluation ONLY): HF `freshstack/queries-oct-2024`, subset `langchain`. Questions + reference answers + nuggets + relevance judgments (qrels).
 - Do not assume field names. Inspect the real schema first (PLAN step 1) and record it in `docs/data_notes.md`.
-- HARD RULE: the assistant code (`src/rag/`) must never import or read the queries dataset, reference answers, nuggets or qrels. Those are only used under `eval/`. No live web search.
+- HARD RULE: the assistant code (`src/rag/`) must never import or read the queries dataset, reference answers, nuggets or qrels. Those are only used under `eval/` and `notebooks/`. No live web search.
 
 ## Stack (already decided, do not change)
 - Python, managed with **uv** (`uv add`, `uv run`, `uv sync`). No pip, no requirements.txt.
@@ -55,6 +55,7 @@ eval/
   abstention_eval.py  # handmade unanswerable set + false-refusal rate
   report.py           # aggregates results/*.json into results/report.md
 tests/                # a few fast unit tests only (RRF, tokenizer, citation validation)
+notebooks/            # step-by-step inspection of PLAN checks (may read queries/qrels, like eval/)
 data/                 # gitignored (embeddings, indexes, HF cache)
 results/              # committed: metrics, per-query outputs, report.md, final llm_cache/
 ```
