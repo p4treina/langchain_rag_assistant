@@ -40,8 +40,8 @@ DENSE_TOP_N = 100
 BM25_TOP_N = 100
 RERANK_CANDIDATES = 30
 TOP_N = 10
-# Retrieval query = title + body truncated to this many chars (SO bodies can be very long).
-QUERY_MAX_CHARS = 1000
+# Retrieval query = title + body truncated to this many chars (bodies can be very long).
+QUERY_MAX_CHARS = 1000  # TODO: Change or ommit
 
 # Phase 6: reranking off by default; it lowered nDCG@10 on dev (0.174 -> 0.138, v1 eval).
 USE_RERANK = False
@@ -65,7 +65,7 @@ DENSE_QUERY_MAX_TOKENS = 480
 ABSTAIN_RERANK_THRESHOLD = 0.5
 ABSTAIN_MESSAGE = "Not enough information in the knowledge base to answer this question."
 
-# Question text passed to the generator (title + body); long SO bodies are truncated.
+# Question text passed to the generator (title + body); long bodies are truncated.
 GEN_QUESTION_MAX_CHARS = 4000
 
 # Answer-quality judge (eval/answer_eval.py). PLAN step 18: judge with the generator's own

@@ -91,11 +91,11 @@ Then give an overall score from 1 to 5:
    - Check: `task eval-retrieval` and `task eval-answers` run from a clean checkout and write to `results/`.
 
 ## Phase 8 — Fine Tuning
-21. Using DEV only: calibrate the abstention threshold; try at most 2-3 changes (e.g. retrieval query length, top-n passed to the LLM, prompt wording). Record every change and its effect.
-22. Freeze config. Run the held-out TEST split once. Save `results/*_test.json`. Do not tune afterwards.
+21. Using DEV only: try some changes (top-n passed to the LLM, prompt wording). Record every change and its effect.
+22. Freeze config. Run the held-out TEST split once. Save `results/*_test.json`. Clean up
 
 ## Phase 9 — Report (reserve ≥2-3 h; do not skip)
-23. `eval/report.py` builds `results/report.md` tables. README sections: setup/run, approach and key decisions (why local embeddings, Chroma, hybrid + rerank, structured output, abstention design), results with measured numbers, 2-3 good and 2-3 poor example answers with failure analysis, latency/cost per query, limitations (free-tier rate limits and model drift, noisy small-model judge with hand-checked agreement on ~10 samples, CPU speed, qrels incomplete, chunk truncation, abstention threshold fragility), lessons learned. Pin and report exact model IDs and run date.
+23. `eval/report.py` builds `results/report.md` tables. README sections: setup/run, approach and key decisions (why local embeddings, Chroma, hybrid, removing rerank, structured output, abstention design), results with measured numbers, 2-3 good and 2-3 poor example answers with failure analysis, latency/cost per query, limitations (free-tier rate limits and model drift, noisy small-model judge with hand-checked agreement on ~10 samples, CPU speed, qrels incomplete, chunk truncation, abstention threshold fragility), lessons learned. Pin and report exact model IDs and run date.
 24. Commit `results/llm_cache/` from the final runs so the reported numbers reproduce without keys. Fresh-clone test: clone, `task setup`, `task chat`, `task eval-retrieval`, and an eval rerun served from cache. Fix anything that breaks.
 
 ## Cut list if time runs short (in this order)

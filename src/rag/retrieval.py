@@ -86,8 +86,7 @@ def retrieve(
 
     Pipeline: dense and/or BM25 candidates -> RRF -> cross-encoder rerank of the first
     RERANK_CANDIDATES (the rest follow in fused order) -> top_n chunks. Chunks are not
-    deduplicated by doc_id (adjacent sub-chunks of one document can all be useful); the
-    retrieval eval maps them to doc_ids with `best_per_doc`.
+    deduplicated by doc_id (adjacent sub-chunks of one document can all be useful);
     With a single retriever enabled, RRF keeps that retriever's order, so the same code
     serves the ablations (dense only, BM25 only, hybrid, hybrid + rerank).
 
