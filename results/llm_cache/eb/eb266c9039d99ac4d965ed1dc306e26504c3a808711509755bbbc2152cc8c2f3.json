@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nIs it possible to use StructuredTool with any Agent?\n\nI am was trying to figure out a way to use StructuredTool as a multi-input Tool and used from an Agent; for example, an ZeroShotAgent.\nSadly, looks like all the agents are defined to use Tool[] instead of StructuredTool[ ] or ObjectTool[ ]. Is there any way I can do that?\nThis is my code, the final Tool (QuerySpecificFieldSupabaseTool) is an StructuredTool which is incompatible with the Agents.\nexport class SupabaseToolkit extends Toolkit {\n    tools: Tool[];\n    cli: SupabaseClient\n    dialect = \"supabase\"\n\n    constructor(cli: SupabaseClient) {\n        super()\n        this.cli = cli\n        this.tools = [\n            new QuerySupabaseTool(cli),\n            new ListTablesSupabaseTool(cli),\n            new ListFieldsSupabaseTool(cli),\n            new QuerySpecificFieldSupabaseTool(cli),\n        ]\n    }\n}\n\n===\n\nReference answer:\nAs of 02 May 2023 (likely subject to change):\nStructured Tools can only accept one string argument in order to be compatible with most existing Agents. The one Agent than can accept a structured tool with multiple arguments is the STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION Agent type, see docs here.\nThis is discussed in the blog post that introduces Structured Tools.\n\nQ: Can I use structured tools with existing agents?\nA: If your structured tool accepts one string argument: YES, it will still work with existing agents. However, structured tool with more than one argument are not directly compatible with the following agents without further customization:\nzero-shot-react-description\nreact-docstore\nself-ask-with-search\nconversational-react-description\nchat-zero-shot-react-description\nchat-conversational-react-description\n\n===\n\nNuggets:\n1. StructuredTools can only accept one string argument to be compatible with most existing Agents.\n2. The STRUCTURED_CHAT_ZERO_SHOT_REACT_DESCRIPTION Agent type can accept a structured tool with multiple arguments.\n3. Multi-argument structured tools are not directly compatible with certain agents (e.g., zero-shot-react-description, react-docstore) without further customization.\n\n===\n\nCandidate answer:\nBased on the provided chunks, the context does not contain enough information to determine whether `StructuredTool` can be used with any agent or how to resolve incompatibilities with `ZeroShotAgent` tool types."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"},\n    {\"n\": 3, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate answer states that the context does not contain enough information, failing to address any of the essential nuggets.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 873,
+  "completion_tokens": 101,
+  "latency_s": 8.23,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:29:05+00:00"
+}

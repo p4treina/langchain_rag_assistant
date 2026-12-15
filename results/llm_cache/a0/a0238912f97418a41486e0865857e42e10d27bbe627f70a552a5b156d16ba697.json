@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDatabricks Dolly LLM: empty result when using LangChain with context\n\nI'm following a tutorial on HuggingFace (let's say this one though getting same result with other Dolly models). I am trying to run predictions with context but receiving empty string as an output. I tried different models and text variations.\nRegular question answering works as expected. Only breaks when using questions about the context.\nWhat could be the issue here?\ncontext = \"\"\"George Washington (February 22, 1732[b] – December 14, 1799) was an American military officer, statesman, and Founding Father who served as the first president of the United States from 1789 to 1797.\"\"\"\nllm_context_chain.predict(instruction=\"When was George Washington president?\", context=context)\nOut[5]: ''\nPS: I'm using GPU cluster on Azure Databricks if that matters"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug why using Databricks Dolly LLM with context in a LangChain chain returns an empty string output.\", \"key_terms\": [\"Databricks\", \"Dolly\", \"llm_context_chain\", \"predict\", \"LangChain\"], \"rewritten_query\": \"LangChain Databricks Dolly LLM returns empty string output when predicting with context instruction chain\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 434,
+  "completion_tokens": 81,
+  "latency_s": 0.895,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:03+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain + Hugging Face -> HuggingFacePIpeline Error\n\nI'm trying to do the following simple code:\nfrom transformers import pipeline\nimport langchain\nfrom langchain.llms import HuggingFacePipeline\n\nmodel_name = \"bert-base-uncased\"\ntask = \"question-answering\"\n\nhf_pipeline = pipeline(task, model=model_name)\n\nlangchain_pipeline = HuggingFacePipeline(hf_pipeline)\n\nI get the following error:\n\nERROR: TypeError: Serializable.__init__() takes 1 positional argument but 2 were given\nLINE: langchain_pipeline = HuggingFacePipeline(hf_pipeline)\n\n\nHaven't found anything online that actually helped me here\n\n\nI'm using Databricks with the following cluster:\n\nRuntime: 12.2 LTS ML (includes Apache Spark 3.3.2, Scala 2.12)\nNode type: Standard_DS5_v2   56 GB Memory, 16 Cores\nLibraries:\n\n===\n\nReference answer:\nHere's the code example\n# from transformers import pipeline\n# import langchain\nfrom langchain_community.llms import HuggingFacePipeline\n\nmodel_name = \"bert-base-uncased\"\n# task = \"question-answering\"\ntask = \"text-generation\"\n\n# hf_pipeline = pipeline(task, model=model_name)\n\nlangchain_pipeline = HuggingFacePipeline.from_model_id(\n    model_name,\n    task,\n)\n\nAnd only ('text2text-generation', 'text-generation', 'summarization') are supported\nHuggingFacePipeline doc for reference > https://python.langchain.com/docs/integrations/llms/huggingface_pipelines\n\n===\n\nNuggets:\n1. The error is due to incorrect initialization of `HuggingFacePipeline` with a pipeline object.\n2. Use `HuggingFacePipeline.from_model_id` method for initialization.\n3. Change the task to a supported task such as \"text-generation\".\n4. Only certain tasks ('text2text-generation', 'text-generation', 'summarization') are supported by `HuggingFacePipeline`.\n\n===\n\nCandidate answer:\nTo pass an existing `transformers` pipeline directly to `HuggingFacePipeline`, you should pass it as a keyword argument named `pipeline` rather than as a positional argument, because `HuggingFacePipeline(pipeline=pipe)` is the correct signature [langchain/libs/partners/huggingface/langchain_huggingface/llms/huggingface_pipeline.py_0_9265].\n\nExample:\n```python\nfrom langchain_huggingface import HuggingFacePipeline\nfrom transformers import AutoModelForCausalLM, AutoTokenizer, pipeline\n\nmodel_id = \"gpt2\"\ntokenizer = AutoTokenizer.from_pretrained(model_id)\nmodel = AutoModelForCausalLM.from_pretrained(model_id)\npipe = pipeline(\"text-generation\", model=model, tokenizer=tokenizer, max_new_tokens=10)\nhf = HuggingFacePipeline(pipeline=pipe)\n```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"partial\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"partial\"\n    },\n    {\n      \"n\": 4,\n      \"verdict\": \"partial\"\n    }\n  ],\n  \"score\": 4,\n  \"rationale\": \"The candidate correctly identifies why the positional argument error occurs and shows how to fix it by passing the pipeline as a keyword argument. It doesn't use `from_model_id`, but offering the keyword argument approach is also a valid fix.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1014,
+  "completion_tokens": 175,
+  "latency_s": 8.596,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:49:12+00:00"
+}

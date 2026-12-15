@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHave problem to import TextLoader from langchain.document_loaders\n\nI use this command 'from langchain.document_loaders import TextLoader' for import TextLoader. It used to work but now it is ERROR. It shows 'Error: No module named 'pydantic_v1.class_validators'; 'pydantic_v1' is not a package'  Anyone know how to fix it ? please !!  Using Langchain ==> langchain==0.0.266\nenter image description here"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Fix import error for TextLoader from langchain.document_loaders caused by pydantic_v1 module issue in older LangChain versions.\", \"key_terms\": [\"TextLoader\", \"langchain.document_loaders\", \"pydantic_v1.class_validators\", \"langchain==0.0.266\"], \"rewritten_query\": \"Import TextLoader from langchain.document_loaders causes No module named pydantic_v1.class_validators error in LangChain 0.0.266\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 337,
+  "completion_tokens": 121,
+  "latency_s": 6.074,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:24:39+00:00"
+}

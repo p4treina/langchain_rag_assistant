@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nmilvus.py: pymilvus.exceptions.MilvusException: <MilvusException: (code=1, message=Field full_length is not in the hit entity)>\n\nI query a collection in a zilliz milvus db like this:\ndocuments = vector_store.similarity_search_with_score(query)\n\nThe query is successful but in line 777 of milvus.py the value result.full_length is retrieved, which is not available:\nfor result in res[0]:\n            data = {x: result.entity.get(x) for x in output_fields}\n            doc = self._parse_document(data)\n            pair = (doc, result.full_length)\n            ret.append(pair)\n\nwhich then leads to this exception\nFile \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/langchain_community/vectorstores/milvus.py\", line 644, in similarity_search\n    res = self.similarity_search_with_score(\n  File \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/langchain_community/vectorstores/milvus.py\", line 717, in similarity_search_with_score\n    res = self.similarity_search_with_score_by_vector(\n  File \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/langchain_community/vectorstores/milvus.py\", line 777, in similarity_search_with_score_by_vector\n    pair = (doc, result.full_length)\n  File \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/pymilvus/client/abstract.py\", line 588, in __getattr__\n    raise MilvusException(message=f\"Field {item} is not in the hit entity\")\npymilvus.exceptions.MilvusException: <MilvusException: (code=1, message=Field full_length is not in the hit entity)>\n\nAny clues?\n\n===\n\nReference answer:\nTurned out this was a bug in langchain-community, that was resolved with an update\n\n===\n\nNuggets:\n1. The error is due to a bug in the `langchain-community` library.\n2. The issue can be resolved by updating the `langchain-community` library to a version where the bug is fixed.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain information to resolve the MilvusException regarding `full_length` not being in the hit entity."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate failed to address the question and stated that the context chunks do not contain information, instead of providing the correct solution that it's a bug in langchain-community fixed by updating.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 926,
+  "completion_tokens": 102,
+  "latency_s": 0.851,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:45:33+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nImporting ConversationalRetrievalChain from langchain.chains isn't working\n\nI am trying to follow various tutorials on langchain and streamlit and I have encountered many problems regarding the names of imports. My main problem is that I can't seem to import ConversationalRetrievalChain from langchain.chains. This isn't the first case of this strange issue, for example\nfrom langchain.chains import ConversationBufferMemory\n\nthis line of code doesn't work, and returns the error: cannot import name 'ConversationBufferMemory' from 'langchain.chains' (/Library/Frameworks/Python.framework/Versions/3.7/lib/python3.7/site-packages/langchain/chains/init.py)\nHowever, when I write the following code\nfrom langchain.chains.conversation.memory import ConversationBufferMemory\n\nIt works fine. It would appear as if specifying the path to the packet I want to use in the import statement is imperative for it to work.\nWith this in mind I was wondering if anyone had any insight as to what path ConversationalRetrievalChain was in. I tried this, but langchain.chains.conversational_retrieval doesn't exist and many other websites like the [official langchain website] (https://python.langchain.com/docs/modules/memory/conversational_customization) have only lead me more astray.\nDoes anyone know where ConversationalRetrievalChain is located in Langchain version 0.0.27, or how I might go about finding it myself. Many thanks :)\nWhat I have tried in my code:\n\nfrom langchain.chains import ConversationalRetrievalChain\nfrom langchain.chains.conversation import ConversationalRetrievalChain\nfrom langchain.chains.conversation.memory import ConversationalRetrievalChain\nlangchain.chains.conversational_retrieval.base import ConversationalRetrievalChain\n\nother things:\n\nInstalling an older version of langchain (keeps saying I need python >= 3.8.1 even though I have python 3.8.9)\n\nWhere I have gone to look:\n\n/Library/Frameworks/Python.framework/Versions/3.7/lib/python3.7/site-packages/langchain/chains/\nLangchain documentation"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Find the correct import path for ConversationalRetrievalChain in LangChain version 0.0.27.\",\n  \"key_terms\": [\n    \"ConversationalRetrievalChain\",\n    \"langchain.chains\",\n    \"ConversationBufferMemory\"\n  ],\n  \"rewritten_query\": \"What is the correct import path for ConversationalRetrievalChain in langchain chains module for LangChain version 0.0.27?\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 705,
+  "completion_tokens": 109,
+  "latency_s": 2.412,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:15:18+00:00"
+}

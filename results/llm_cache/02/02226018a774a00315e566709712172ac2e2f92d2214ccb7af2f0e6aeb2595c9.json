@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nQ&A using Retrieval-Augmented Generation with Langchain\n\nI have been doing a POC to implement RAG driven model for my AI/ML use case.\nThe use case is to \"Find Similar and duplicate controls by comparing each ID with every other ID, Generate similarity scores and list the pairs which exceeds a threshold of 80-87 for similar controls and exceeding above 95 for duplicate controls\"\nThe code snippet is :\nloader = CSVLoader(file_path=\"control.csv\")\ndata = loader.load()\ntext_splitter = CharacterTextSplitter(chunk_size=500, chunk_overlap=50)\nchunks = text_splitter.split_documents(data)\nvectorstore = Chroma.from_documents(documents=chunks, embedding=OpenAIEmbeddings())\nretriever = vectorstore.as_retriever()\ntemplate = \"\"\"You are an assistant for question-answering tasks.\nUse the following pieces of retrieved context to answer the question.\nIf you don't know the answer, just say that you don't know.\nUse three sentences maximum and keep the answer concise.\nQuestion: {question}\nContext: {context}\nAnswer:\n\"\"\"\nprompt = ChatPromptTemplate.from_template(template)\nllm = ChatOpenAI(temperature=0, model=\"gpt-3.5-turbo\",verbose=True)\nrag_chain = (  {\"context\": retriever,  \"question\": RunnablePassthrough()}      | prompt      | llm     | StrOutputParser()  )\nquery = \"FInd Similar controls by comparing each ID with every other ID in the document, combining their Name and Description. Calculate similarity scores between them and list all the pairs that is exceeding a threshold of 80-87for similar controls and above 95 for duplicate controls.\"\nrag_chain.invoke(query)\nThe output i got was :\n1. There are a total of 6 controls formed by comparing each ID with every other ID in the document. The similarity scores between them can be calculated and pairs exceeding a threshold of 80 can be listed in the output.\n2. I don't Know\nMy expected outcome is to print the list of Similar and Duplicate pairs from the data , it has around 3500+ data.\nBut i dont find to see the expected output here ? Iam not sure where am wrong. Also would like to know if i have mentioned the right prompt for the scenario.\nAlso, I have tried the same prompt where i have not implemented RAG , but i could proper results , it just a connection made with Langchain and OpenAI for interaction.\nI would like to know where am wrong and what needs to be corrected in order to get the right expected outcome."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug a LangChain RAG pipeline where the model fails to perform pairwise similarity comparisons and threshold filtering over a large dataset of 3500+ items loaded from a CSV using Chroma and OpenAIEmbeddings.\", \"key_terms\": [\"CSVLoader\", \"CharacterTextSplitter\", \"Chroma\", \"OpenAIEmbeddings\", \"ChatOpenAI\", \"ChatPromptTemplate\", \"RunnablePassthrough\", \"StrOutputParser\", \"vectorstore.as_retriever\"], \"rewritten_query\": \"LangChain RAG pipeline using Chroma vector store and ChatOpenAI failing to compare all pairs and filter by similarity score threshold for duplicate detection.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 821,
+  "completion_tokens": 136,
+  "latency_s": 2.197,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:48:45+00:00"
+}

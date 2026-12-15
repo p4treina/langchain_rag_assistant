@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDeeplake output of all stored files\n\nWith the\n docs = (db.similarity_search(query='some query here'))\nmethod to output single or multiple documents of the deeplake vectorstore. Is there a method to output all documents?\nBecause my documents are structured like this:\npage_content='256 128 256zM208 160c-8,836 0-16-...\n384C234.5 384 256 362.5 256 336C256 309.5 234.5 288 208' \nmetadata={'source':'chatbot/app/solid.min.js','file_name':'solid.min.js'}\n\nAnd I would genre all documents whose metadata.file_name corresponds to a particular file. Unfortunately I can't find any recordings for this and that's why I'm asking here for experience."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Retrieve all stored documents or filter documents by metadata from a Deep Lake vectorstore in LangChain.\",\n  \"key_terms\": [\n    \"Deep Lake\",\n    \"DeepLake\",\n    \"similarity_search\",\n    \"vectorstore\",\n    \"metadata\",\n    \"get\"\n  ],\n  \"rewritten_query\": \"LangChain Deep Lake vectorstore retrieve all stored documents or query by metadata file_name\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 456,
+  "completion_tokens": 106,
+  "latency_s": 1.056,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:52+00:00"
+}

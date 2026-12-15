@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain: Reduce size of tokens being passed to OpenAI\n\nI am using LangChain to create embeddings and then ask a question to those embeddings like so:\nembeddings: OpenAIEmbeddings = OpenAIEmbeddings(disallowed_special=())\ndb = DeepLake(\n    dataset_path=deeplake_url,\n    read_only=True,\n    embedding_function=embeddings,\n)\nretriever: VectorStoreRetriever = db.as_retriever()\nmodel = ChatOpenAI(model_name=\"gpt-3.5-turbo\") \nqa = ConversationalRetrievalChain.from_llm(model, retriever=retriever)\nresult = qa({\"question\": question, \"chat_history\": chat_history})\n\nBut I am getting the following error:\nFile \"/xxxxx/openai/api_requestor.py\", line 763, in _interpret_response_line\n    raise self.handle_error_response(\nopenai.error.InvalidRequestError: This model's maximum context length is 4097 tokens. However, your messages resulted in 13918 tokens. Please reduce the length of the messages.\n\nThe chat_history is empty and the question is quite small.\nHow can I reduce the size of tokens being passed to OpenAI?\nI'm assuming the response from the embeddings is too large being passed to openai. It might be easy enough to just figure out how to truncate the data being sent to openai.\n\n===\n\nReference answer:\nSummary\nWhen you initiate the ConversationalRetrievalChain object, pass in a max_tokens_limit amount.\nqa = ConversationalRetrievalChain.from_llm(\n        model, retriever=retriever, max_tokens_limit=4000\n    )\n\nThis will automatically truncate the tokens when asking openai / your llm.\nLonger explainer\nIn the base.py of ConversationalRetrievalChain there is a function that is called when asking your question to deeplake/openai:\n    def _get_docs(self, question: str, inputs: Dict[str, Any]) -> List[Document]:\n        docs = self.retriever.get_relevant_documents(question)\n        return self._reduce_tokens_below_limit(docs)\n\nWhich reads from the deeplake vector database, and adds that as context to your doc's text that you upload to openai.\nThe _reduce_tokens_below_limit reads from the class instance variable max_tokens_limit to truncate the size of the input docs.\n\n===\n\nNuggets:\n1. Set a `max_tokens_limit` when creating the `ConversationalRetrievalChain` object to manage token size.\n2. The `max_tokens_limit` will automatically truncate tokens when sending data to OpenAI.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain enough information to explain how to reduce the size of tokens being passed to OpenAI in this specific context (beyond showing standard initializations for splitters like `TokenTextSplitter` or `RecursiveCharacterTextSplitter`, which are not applied to truncate the retriever output in the user's snippet)."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate completely failed to answer the question, claiming the context didn't have enough information, while the reference answer clearly shows how to use max_tokens_limit.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1006,
+  "completion_tokens": 114,
+  "latency_s": 1.019,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:32:10+00:00"
+}

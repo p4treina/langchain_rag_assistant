@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain, chromaDB Chroma.fromDocuments returns TypeError: Cannot read properties of undefined (reading 'data')\n\nI am running a langChain process on a node local server.\nOn my code :\n     // Create docs with a loader\nconst loader = new TextLoader(\"Documentation/hello.txt\");\nconst docs = await loader.load();\n\n// Create vector store and index the docs\nconst vectorStore = await Chroma.fromDocuments(docs, new OpenAIEmbeddings(), {\ncollectionName: \"z-test-collection\",\n});\n\n// Search for the most similar document\nconst response = await vectorStore.similaritySearch(\"hello\", 1);\n\nconsole.log(response);\n\nI get the following error message on\nconst vectorStore = await Chroma.fromDocuments(docs, new OpenAIEmbeddings(), {\ncollectionName: \"z-test-collection\",\n});:\n/home/alexandre/projects/langChain/ProcessGPT/node_modules/chromadb/dist/main/index.js:291\n        return response.data;\n                        ^\nTypeError: Cannot read properties of undefined (reading 'data')\nat /home/alexandre/projects/langChain/ProcessGPT/node_modules/chromadb/dist/main/index.js:291:29\nat process.processTicksAndRejections (node:internal/process/task_queues:95:5)\nat async ChromaClient.getOrCreateCollection (/home/alexandre/projects/langChain/ProcessGPT/node_modules/chromadb/dist/main/index.js:286:31)\nat async Chroma.ensureCollection (/home/alexandre/projects/langChain/ProcessGPT/node_modules/langchain/dist/vectorstores/chroma.cjs:60:31)\nat async Chroma.addVectors (/home/alexandre/projects/langChain/ProcessGPT/node_modules/langchain/dist/vectorstores/chroma.cjs:77:28)\nat async Chroma.addDocuments (/home/alexandre/projects/langChain/ProcessGPT/node_modules/langchain/dist/vectorstores/chroma.cjs:52:9)\nat async Chroma.fromDocuments (/home/alexandre/projects/langChain/ProcessGPT/node_modules/langchain/dist/vectorstores/chroma.cjs:121:9)\nat async testChroma (/home/alexandre/projects/langChain/ProcessGPT/controllers/backendController.js:31:25)\n\nThe same error message appears regardless of the situation in which the method is called.\nAre there other requirements appart from the \"npm install -S langchain\" and \"npm install -S chromadb\" ?\nThank you in advance"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug a TypeError: Cannot read properties of undefined (reading 'data') when calling Chroma.fromDocuments in LangChain.js with Chroma vector store.\", \"key_terms\": [\"Chroma.fromDocuments\", \"Chroma\", \"OpenAIEmbeddings\", \"TypeError\", \"Cannot read properties of undefined\", \"chromadb\"], \"rewritten_query\": \"LangChain.js Chroma.fromDocuments throws TypeError Cannot read properties of undefined reading data when initializing vector store with Chroma and OpenAIEmbeddings\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 836,
+  "completion_tokens": 105,
+  "latency_s": 6.918,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:11:01+00:00"
+}

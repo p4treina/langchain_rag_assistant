@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nlangchain python agent response quirky behavior [reproducible example]\n\nlangchain python agent react differently, for one prompt, it can import scanpy library, but not for the other one. My question is how to make sure to import the correct library without problem.\nfrom dotenv import load_dotenv, find_dotenv\nimport openai\nimport os\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.agents.agent_types import AgentType\nfrom langchain_experimental.agents.agent_toolkits import create_python_agent\nfrom langchain_experimental.tools import PythonREPLTool\nimport scanpy as sc\n\nload_dotenv(find_dotenv())\nopenai.api_key = os.environ[\"OPENAI_API_KEY\"]\n\nagent_executor = create_python_agent(\n    llm=ChatOpenAI(temperature=0, model=\"gpt-4-1106-preview\"),\n    tool=PythonREPLTool(),\n    verbose=True,\n    agent_type=AgentType.OPENAI_FUNCTIONS,\n    agent_executor_kwargs={\"handle_parsing_errors\": True},\n)\n\nif run the following,\nagent_executor.run(\"set scanpy setting verbosity = 3 \")\nI get\n> Entering new AgentExecutor chain...\n\nInvoking: Python_REPL with import scanpy as sc\nsc.settings.verbosity = 3\nprint(sc.settings.verbosity)\n\n\n3\nThe verbosity level of Scanpy has been set to 3.\n\n> Finished chain.\nThe verbosity level of Scanpy has been set to 3.\n\nbut, if run the following,\npbmc = sc.datasets.pbmc68k_reduced()\nagent_executor.run(\"use 'scanpy' library and 'pbmc' object to plot a umap\")\n\nI get,\n> Entering new AgentExecutor chain...\nPython REPL can execute arbitrary code. Use with caution.\n\nInvoking: Python_REPL with import scanpy as sc\n\n\n\nInvoking: Python_REPL with import scanpy as sc\nresponded: It seems there was an issue with the execution of the import statement for the 'scanpy' library. I will attempt to resolve this and proceed with the task. Let's try importing the library again.\n\nIt appears that there is an issue with importing the 'scanpy' library in this environment. Without being able to import the library, I cannot proceed with plotting a UMAP of the 'pbmc' object. If the library and the necessary data were available, I would typically load the data, preprocess it, and then use the sc.pl.umap function to plot the UMAP. However, since I cannot execute the code here, I'm unable to complete this task."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Debug quirky import behavior and inconsistent execution in LangChain Python agent created with create_python_agent and PythonREPLTool.\", \"key_terms\": [\"create_python_agent\", \"PythonREPLTool\", \"langchain_experimental.agents.agent_toolkits\", \"langchain_experimental.tools\", \"AgentType.OPENAI_FUNCTIONS\"], \"rewritten_query\": \"langchain experimental create_python_agent PythonREPLTool inconsistent library import behavior reproducible example\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 824,
+  "completion_tokens": 109,
+  "latency_s": 0.785,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:19:13+00:00"
+}

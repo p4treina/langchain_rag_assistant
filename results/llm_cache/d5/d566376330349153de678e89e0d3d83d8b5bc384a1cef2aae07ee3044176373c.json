@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDownloading PDF text into memory from GoogleCloudStorage using Langchain NodeJS\n\nI Am trying to download a PDF file from a GCS storage bucket and read the content into memory.\nWhen using Langchain with python, i can just use the GCSDirectoryLoader to read all the files in a bucket and the pdf text.\nLangchain for NodeJs doesnt have GCSDirectoryLoader or a webloader for PDF files.\nWhen downloading the file, i get a Document with the binary representation as content.\nWhat is the best way to download pdf content from GCS bucket into memory?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Download and extract text from a PDF file stored in Google Cloud Storage into memory using LangChain.js without relying on a GCSDirectoryLoader.\", \"key_terms\": [\"GCSDirectoryLoader\", \"GoogleCloudStorage\", \"PDF\", \"LangChain.js\", \"Document\", \"WebLoader\"], \"rewritten_query\": \"LangChain.js download PDF file from Google Cloud Storage GCS bucket into memory and extract text content\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 351,
+  "completion_tokens": 93,
+  "latency_s": 1.752,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:46:19+00:00"
+}

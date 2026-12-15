@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to provide embedding function to a langchain vector store\n\nI am trying to get a simple vector store (chromadb) to embed texts using the add_texts method with langchain, however I get the following error despite successfully using the OpenAI package with a different simple langchain scenario:\nValueError: You must provide embeddings or a function to compute them\n\nCode:\nfrom langchain.embeddings.openai import OpenAIEmbeddings\nfrom langchain.vectorstores import Chroma\n\ndb = Chroma()\n\ntexts = [\n    \"\"\"\n    One of the most common ways to store and search over unstructured data is to embed it and store the resulting embedding vectors, and then at query time to embed the unstructured query and retrieve the embedding vectors that are 'most similar' to the embedded query. A vector store takes care of storing embedded data and performing vector search for you.\n    \"\"\",\n    \"\"\"\n    Today's applications are required to be highly responsive and always online. To achieve low latency and high availability, instances of these applications need to be deployed in datacenters that are close to their users. Applications need to respond in real time to large changes in usage at peak hours, store ever increasing volumes of data, and make this data available to users in milliseconds.\n\"\"\",\n\n]\n\ndb.add_texts(texts, embedding_function=OpenAIEmbeddings())"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Find how to correctly pass an embedding function or instance to a LangChain vector store like Chroma when adding texts or initializing the vector store.\", \"key_terms\": [\"Chroma\", \"add_texts\", \"OpenAIEmbeddings\", \"ValueError\", \"You must provide embeddings or a function to compute them\", \"langchain.vectorstores\"], \"rewritten_query\": \"How to pass an embedding function or OpenAIEmbeddings to Chroma vector store in LangChain to resolve ValueError You must provide embeddings or a function to compute them when using add_texts\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 506,
+  "completion_tokens": 116,
+  "latency_s": 0.752,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:13+00:00"
+}

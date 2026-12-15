@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nCan't set custom OpenAI model with langchain on nodejs\n\nI am trying to set \"gpt-3.5-turbo\" model in my OpenAI instance using langchain in node.js, but below way sends my requests defaultly as text-davinci model.\nconst { OpenAI } = require(\"langchain/llms\");\nconst { ConversationChain } = require(\"langchain/chains\");\nconst { BufferMemory } = require(\"langchain/memory\");\n\nconst model = new OpenAI({ model:\"gpt-3.5-turbo\", openAIApiKey: \"###\", temperature: 0.9 });\nconst memory = new BufferMemory();\n\nconst chain = new ConversationChain({llm:model, memory: memory});\n\nasync function x(){\nconst res = await chain.call({input:\"Hello this is xyz!\"});\nconst res2 = await chain.call({input:\"Hello what was my name?\"});\nconsole.log(res);\nconsole.log(res2);\n}\n\nx();\n\nOn documentation, i found the way to setting model with python. It sets with model_name attribute on the instance. But this way doesn't work with nodejs. Is there any way to setting custom models with langchain node.js ?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user wants to know how to configure a custom OpenAI model like gpt-3.5-turbo in LangChain.js using the OpenAI LLM class instead of the default text-davinci model.\", \"key_terms\": [\"OpenAI\", \"langchain/llms\", \"ConversationChain\", \"BufferMemory\", \"model\"], \"rewritten_query\": \"LangChain JS Node.js set custom OpenAI model gpt-3.5-turbo using OpenAI llms class parameter configuration\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 497,
+  "completion_tokens": 111,
+  "latency_s": 0.969,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:10:33+00:00"
+}

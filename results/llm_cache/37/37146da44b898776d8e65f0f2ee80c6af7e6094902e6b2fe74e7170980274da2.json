@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nCallback in LLM chain doesn't get executed\n\nThe following code do not do what it is supposed to do:\nfrom langchain.callbacks.base import BaseCallbackHandler\nfrom langchain import PromptTemplate\nfrom langchain.chains import LLMChain\nfrom langchain.llms import VertexAI\n\n\nclass MyCustomHandler(BaseCallbackHandler):\n    def on_llm_end(self, event, context):\n        print(f\"Prompt: {event.prompt}\")\n        print(f\"Response: {event.response}\")\n\n\nllm = VertexAI(\n            model_name='text-bison@001',\n            max_output_tokens=1024,\n            temperature=0.3,\n            verbose=False)\nprompt = PromptTemplate.from_template(\"1 + {number} = \")\nhandler = MyCustomHandler()\nchain = LLMChain(llm=llm, prompt=prompt, callbacks=[handler])\nresponse = chain.run(number=2)\nprint(response)\n\nBased on this documentation and this tutorial, the code should execute the custom handler callback on_llm_end but in fact it doesn't.\nCan anyone please tell me why?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Debug why a custom callback handler extending BaseCallbackHandler does not execute its on_llm_end method when passed to an LLMChain with VertexAI in LangChain.\", \"key_terms\": [\"BaseCallbackHandler\", \"on_llm_end\", \"LLMChain\", \"VertexAI\", \"callbacks\"], \"rewritten_query\": \"LangChain custom callback handler BaseCallbackHandler on_llm_end method not executing when passed to LLMChain with VertexAI\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 492,
+  "completion_tokens": 108,
+  "latency_s": 6.483,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:18:18+00:00"
+}

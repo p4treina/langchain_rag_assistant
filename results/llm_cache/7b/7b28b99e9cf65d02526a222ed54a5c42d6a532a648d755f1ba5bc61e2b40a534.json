@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain specific default response\n\nusing LangChain and OpenAI, how can I have the model return a specific default response? for instance, let's say I have these statement/responses\nStatement: Hi, I need to update my email address.\nAnswer: Thank you for updating us. Please text it here.\n\nStatement: Hi, I have a few questions regarding my case. Can you call me back?\nAnswer: Hi. Yes, one of our case managers will give you a call shortly. \n\nif the input is similar to one of the above statements, I would like to have OpenAI respond with the specific answer."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Configure a LangChain and OpenAI model to return specific predefined responses for similar user input statements.\", \"key_terms\": [\"ChatOpenAI\", \"few-shot\", \"ExampleSelector\", \"SemanticSimilarityExampleSelector\", \"LangChain\"], \"rewritten_query\": \"How to configure LangChain and OpenAI to return specific default or predefined responses for similar input statements using few-shot prompt templates and example selectors.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 361,
+  "completion_tokens": 92,
+  "latency_s": 1.628,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:15:43+00:00"
+}

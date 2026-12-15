@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow do I use the LCEL .run_on_gpu_cluster() method to distribute a RunnableSequence over multiple GPUs?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Determine how to distribute an LCEL RunnableSequence over multiple GPUs using the .run_on_gpu_cluster() method.\",\n  \"key_terms\": [\n    \"RunnableSequence\",\n    \"run_on_gpu_cluster\",\n    \"LCEL\"\n  ],\n  \"rewritten_query\": \"How to use LCEL RunnableSequence run_on_gpu_cluster method to distribute execution over multiple GPUs\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 258,
+  "completion_tokens": 104,
+  "latency_s": 4.519,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:56:09+00:00"
+}

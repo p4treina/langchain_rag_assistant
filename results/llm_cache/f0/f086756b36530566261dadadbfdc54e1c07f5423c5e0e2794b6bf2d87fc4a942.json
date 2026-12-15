@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to get more detailed results sources with Langchain\n\nI am trying to put together a simple \"Q&A with sources\" using Langchain and a specific URL as the source data. The URL consists of a single page with quite a lot of information on it.\nThe problem is that RetrievalQAWithSourcesChain is only giving me the entire URL back as the source of the results, which is not very useful in this case.\nIs there a way to get more detailed source info?\nPerhaps the heading of the specific section on the page?\nA clickable URL to the correct section of the page would be even more helpful!\nI am slightly unsure whether the generating of the result source is a function of the language model, URL loader or simply RetrievalQAWithSourcesChain alone.\nI have tried using UnstructuredURLLoader and SeleniumURLLoader with the hope that perhaps more detailed reading and input of the data would help - sadly not.\nRelevant code excerpt:\nllm = ChatOpenAI(temperature=0, model_name='gpt-3.5-turbo')\nchain = RetrievalQAWithSourcesChain.from_llm(llm=llm, retriever=VectorStore.as_retriever())\n\nresult = chain({\"question\": question})\n\nprint(result['answer'])\nprint(\"\\n Sources : \",result['sources'] )"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user wants to get more detailed source citations, such as specific section headings or anchor links, instead of just the whole URL, when using RetrievalQAWithSourcesChain in LangChain.\", \"key_terms\": [\"RetrievalQAWithSourcesChain\", \"UnstructuredURLLoader\", \"SeleniumURLLoader\", \"VectorStore\", \"ChatOpenAI\"], \"rewritten_query\": \"LangChain RetrievalQAWithSourcesChain return detailed sources section headings anchor links URL specific parts instead of entire page\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 513,
+  "completion_tokens": 110,
+  "latency_s": 0.762,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:34+00:00"
+}

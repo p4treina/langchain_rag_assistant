@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nUsing Langchain with custom retrievers\n\nI have this requirement, where i want to create a knowledge retriver which will call the API to get the closest matching information, I know that we have these integrations in langchain with multiple vector stores, but we have requirement were we have to call the API to find the closest matching document how can we create our custom retriver in langchain which will call this API to get the nearest matching informtaion\nI'm trying to build the custom retriver in langchain but still not able figure it out"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user wants to know how to implement a custom retriever in LangChain that makes API calls to fetch relevant documents instead of using a standard built-in vector store integration.\", \"key_terms\": [\"BaseRetriever\", \"_get_relevant_documents\", \"_aget_relevant_documents\", \"custom retriever\", \"LangChain\"], \"rewritten_query\": \"How to create a custom retriever in LangChain by subclassing BaseRetriever and implementing _get_relevant_documents to call an external API.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 340,
+  "completion_tokens": 112,
+  "latency_s": 0.79,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:59+00:00"
+}

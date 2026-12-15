@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nunable to pass prompt template to RetrievalQA in langchain\n\nI am new to Langchain and followed this Retrival QA - Langchain. I have a custom prompt but when I try to pass Prompt with chain_type_kwargs its throws error in pydantic StufDocumentsChain. and on removing chain_type_kwargs itt just works.\nhow can pass to the prompt?\nerror\nFile /usr/local/lib/python3.11/site-packages/pydantic/main.py:341, in pydantic.main.BaseModel.__init__()\n\nValidationError: 1 validation error for StuffDocumentsChain\n__root__\n  document_variable_name context was not found in llm_chain input_variables: ['question'] (type=value_error)\n\nCode\nimport json, os\n\nfrom langchain.chains import RetrievalQA\nfrom langchain.llms import OpenAI\nfrom langchain.document_loaders import JSONLoader\nfrom langchain.text_splitter import CharacterTextSplitter\nfrom langchain.embeddings.openai import OpenAIEmbeddings\nfrom langchain.vectorstores import Chroma\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain import PromptTemplate\n\nfrom pathlib import Path\nfrom pprint import pprint\n\n\n\n\nos.environ[\"OPENAI_API_KEY\"] = \"my-key\"\n\n\n\ndef metadata_func(record: dict, metadata: dict) -> dict:\n    metadata[\"drug_name\"] = record[\"drug_name\"]\n\n    return metadata\n\n\nloader = JSONLoader(\n    file_path='./drugs_data_v2.json', \n    jq_schema='.drugs[]',\n    content_key=\"data\",\n    metadata_func=metadata_func)\n\ndocs = loader.load()\n\n\ntext_splitter = CharacterTextSplitter(chunk_size=5000, chunk_overlap=200)\ntexts = text_splitter.split_documents(docs)\n\n\nembeddings = OpenAIEmbeddings()\n\ndocsearch = Chroma.from_documents(texts, embeddings)\n\n\ntemplate = \"\"\"/\nexample custom prommpt\n\nQuestion: {question}\nAnswer: \n\"\"\"\n\nPROMPT = PromptTemplate(template=template, input_variables=['question'])\n\n\nqa = RetrievalQA.from_chain_type(\n        llm=ChatOpenAI(\n           model_name='gpt-3.5-turbo-16k'       \n    ),\n    chain_type=\"stuff\",\n    chain_type_kwargs={\"prompt\": PROMPT},\n    retriever=docsearch.as_retriever(),\n)\n\nquery = \"What did the president say about Ketanji Brown Jackson\"\nqa.run(query)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve Pydantic ValidationError in LangChain's StuffDocumentsChain and RetrievalQA when passing a custom PromptTemplate via chain_type_kwargs.\", \"key_terms\": [\"RetrievalQA\", \"StuffDocumentsChain\", \"PromptTemplate\", \"chain_type_kwargs\", \"document_variable_name\", \"ValidationError\"], \"rewritten_query\": \"LangChain RetrievalQA StuffDocumentsChain validation error document_variable_name context not found in llm_chain input_variables when passing custom PromptTemplate via chain_type_kwargs\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 803,
+  "completion_tokens": 118,
+  "latency_s": 1.277,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:17+00:00"
+}

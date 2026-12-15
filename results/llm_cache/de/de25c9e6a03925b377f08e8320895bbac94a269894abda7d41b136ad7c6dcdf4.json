@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhat is sent to the llm when using a chat model?\n\nI am confused by how multiple messages are combined and sent to a large language model such as ChatOpenAI.\nfrom langchain_core.prompts import ChatPromptTemplate\n\ntemplate = ChatPromptTemplate.from_messages([\n    (\"system\", \"You are a helpful AI bot. Your name is {name}.\"),\n    (\"human\", \"Hello, how are you doing?\"),\n    (\"ai\", \"I'm doing well, thanks!\"),\n    (\"human\", \"{user_input}\"),\n])\n\nmessages = template.format_messages(\n    name=\"Bob\",\n    user_input=\"What is your name?\"\n)\n\nmessages\n\n[SystemMessage(content='You are a helpful AI bot. Your name is Bob.'),\n HumanMessage(content='Hello, how are you doing?'),\n AIMessage(content=\"I'm doing well, thanks!\"),\n HumanMessage(content='What is your name?')]\n\nIs it generating text that looks like this:\nSystem:\nHuman:\nAssistant:\nHuman:\n...\n\nHow can I print the final text sent to the llm?\n\n===\n\nReference answer:\nYou can use format method to format the chat template into a string, here is the updated code:\nprompt = template.format(\n    name=\"Bob\",\n    user_input=\"What is your name?\"\n)\n\nprompt\n\nOutput:\nSystem: You are a helpful AI bot. Your name is Bob.\nHuman: Hello, how are you doing?\nAI: I'm doing well, thanks!\nHuman: What is your name?\n\n===\n\nNuggets:\n1. Use the `format` method to convert the chat template into a single string.\n2. The formatted string should represent the sequence of messages with their respective roles (e.g., System, Human, AI).\n\n===\n\nCandidate answer:\nWhen using a `ChatPromptTemplate`, a list of messages (such as `SystemMessage`, `HumanMessage`, and `AIMessage`) is constructed and formatted rather than a single concatenated string with text prefixes [langchain/libs/core/langchain_core/prompts/chat.py_27425_36259]. You can invoke or format the template to get these structured messages [langchain/libs/core/langchain_core/prompts/chat.py_27425_36259]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"contradicted\"\n    }\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate fails to explain how to get the formatted text string (using `.format()`), and incorrectly claims that it is not formatted into a concatenated string with prefixes, which contradicts the reference answer showing how `.format()` produces a string with role prefixes.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 854,
+  "completion_tokens": 131,
+  "latency_s": 6.685,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:47:57+00:00"
+}

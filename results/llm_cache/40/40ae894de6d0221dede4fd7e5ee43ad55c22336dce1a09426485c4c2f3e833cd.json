@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nValueError: One input key expected got ['text_one', 'text_two'] in LangChain with memory and multiple inputs\n\nI'm trying to run a chain in LangChain with memory and multiple inputs. The closest error I could find was was posted here, but in that one, they are passing only one input.\nHere is the setup:\nfrom langchain.llms import OpenAI\nfrom langchain.chains import LLMChain\nfrom langchain.prompts import PromptTemplate\nfrom langchain.memory import ConversationBufferMemory\n\nllm = OpenAI(\n    model=\"text-davinci-003\",\n    openai_api_key=environment_values[\"OPEN_AI_KEY\"], # Used dotenv to store API key\n    temperature=0.9,\n    client=\"\",\n)\n\nmemory = ConversationBufferMemory(memory_key=\"chat_history\")\n\nprompt = PromptTemplate(\n    input_variables=[\n        \"text_one\",\n        \"text_two\",\n        \"chat_history\"\n    ],\n    template=(\n        \"\"\"You are an AI talking to a huamn. Here is the chat\n        history so far:\n\n        {chat_history}\n\n        Here is some more text:\n\n        {text_one}\n\n        and here is a even more text:\n\n        {text_two}\n        \"\"\"\n    )\n)\n\nchain = LLMChain(\n    llm=llm,\n    prompt=prompt,\n    memory=memory,\n    verbose=False\n)\n\nWhen I run\noutput = chain.predict(\n    text_one=\"Hello\",\n    text_two=\"World\"\n)\n\nI get ValueError: One input key expected got ['text_one', 'text_two']\nI've looked at this stackoverflow post, which suggests to try:\noutput = chain(\n    inputs={\n        \"text_one\" : \"Hello\",\n        \"text_two\" : \"World\"\n    }\n)\n\nwhich gives the exact same error. In the spirit of trying different things, I've also tried:\noutput = chain.predict( # Also tried .run() here\n    inputs={\n        \"text_one\" : \"Hello\",\n        \"text_two\" : \"World\"\n    }\n)\n\nwhich gives Missing some input keys: {'text_one', 'text_two'}.\nI've also looked at this issue on the langchain GitHub, which suggests to do pass the llm into memory, i.e.\n# Everything the same except...\nmemory = ConversationBufferMemory(llm=llm, memory_key=\"chat_history\") # Note the llm here\n\nand I still get the same error. If someone knows a way around this error, please let me know. Thank-you."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve the ValueError 'One input key expected got ['text_one', 'text_two']' when using an LLMChain with ConversationBufferMemory and multiple input variables.\",\n  \"key_terms\": [\n    \"LLMChain\",\n    \"ConversationBufferMemory\",\n    \"PromptTemplate\",\n    \"ValueError: One input key expected\",\n    \"input_variables\",\n    \"memory_key\"\n  ],\n  \"rewritten_query\": \"LangChain LLMChain ConversationBufferMemory ValueError One input key expected got multiple input variables in prompt template\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 833,
+  "completion_tokens": 134,
+  "latency_s": 7.721,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:15:56+00:00"
+}

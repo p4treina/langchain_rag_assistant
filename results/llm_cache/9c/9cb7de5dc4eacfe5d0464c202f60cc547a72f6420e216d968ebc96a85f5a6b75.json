@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nissue parsing json file with Langchain\n\nNeed some help.\nI have the following json content in a file and would like to use langchain.js and gpt to parse , store and answer question such as\nfor example:\n\"find me jobs with 2 year experience\" ==> should return a list\n\"I have knowledge in javascript find me jobs\" ==> should return the jobs pbject\nI use langchain json loader and I see the file is parse but it say that it find 13 docs . There is only be 3 docs in file . Is the json structure not correct?\nHere is snippet of my parse code\nconst loader = new DirectoryLoader(docPath, {\n  \".json\": (path) => new JSONLoader(path),\n});\n\nconst docs = await loader.load();\nconsole.log(docs);\nconsole.log(docs.length);\n\nHere is my input data\n[\n  {\n    \"jobid\":\"job1\",\n    \"title\":\"software engineer\"\n    \"skills\":\"java,javascript\",\n    \"description\":\"this job requires a associate degrees in CS and 2 years experience\"\n  },\n   {\n    \"jobid\":\"job2\",\n    \"skills\":\"math, accounting, spreadsheet\",\n    \"description\":\"this job requires a degrees in accounting and 2 years experience\"\n  },\n   {\n    \"jobid\":\"job3\",\n    \"title\":\"programmer\"\n    \"skills\":\"java,javascript,cloud computing\",\n    \"description\":\"this job requires a ,master degrees in CS and 3 years experience\"\n  }\n  \n]\n\nOUTPUT\n[\n  Document {\n    pageContent: 'job1',\n    metadata: {\n      source: 'langchain-document-loaders-in-node-js/documents/jobs.json',\n      line: 1\n    }\n  },\n  Document {\n    pageContent: 'software engineer',\n    metadata: {\n      source: 'langchain-document-loaders-in-node-js/documents/jobs.json',\n      line: 2\n    }\n  },\n  Document {\n    pageContent: 'java,javascript',\n    metadata: {\n      source: 'langchain-document-loaders-in-node-js/documents/jobs.json',\n      line: 3\n    }\n  },\n  Document {\n    pageContent: 'this job requires a associate degrees in CS and 2 years experience',\n    metadata: {\n      source: 'langchain-document-loaders-in-node-js/documents/jobs.json',\n      line: 4\n    }\n  },\n  Document {\n    pageContent: 'job2',\n    metadata: {\n      source: 'langchain-document-loaders-in-node-js/documents/jobs.json',\n      line: 5\n    }\n  },\n\n..."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug why the LangChain.js JSONLoader creates more documents than expected from a JSON file and learn how to properly parse structured JSON data for retrieval.\", \"key_terms\": [\"JSONLoader\", \"DirectoryLoader\", \"langchain/document_loaders/fs/json\", \"Document\"], \"rewritten_query\": \"How to use JSONLoader and DirectoryLoader in langchain.js to correctly parse a JSON file containing an array of objects without splitting every property into a separate Document.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 864,
+  "completion_tokens": 102,
+  "latency_s": 8.978,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:09:34+00:00"
+}

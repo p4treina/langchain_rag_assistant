@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain/Huggingface Pipeline Error about model_kwargs which I did not include\n\nI am currently trying to use the Helsinki-NLP/opus-mt-en-de and de-en models. I was trying to setup a pipeline and use both as LLMChain but I keep getting the same error:\nValueError: The following `model_kwargs` are not used by the model: ['pipeline_kwargs', 'return_full_text'] (note: typos in the generate arguments will also show up in this list)\n\nI used the following snippet to initialise both models and ran the snippet after to test the output:\ndef get_translation_chains():\n    _de_en_translation_prompt = PromptTemplate.from_template(\n        \"\"\"Translate the following text from German to English:\n        {text}\n        \"\"\"\n    )\n\n    _en_de_translation_prompt = PromptTemplate.from_template(\n        \"\"\"Translate the following text from English to German:\n        {text}\n        \"\"\"\n    )\n\n    _en_to_de_tokenizer = AutoTokenizer.from_pretrained(\"Helsinki-NLP/opus-mt-en-de\")\n    _en_to_de_model = AutoModelForSeq2SeqLM.from_pretrained(\"Helsinki-NLP/opus-mt-en-de\")\n    _de_to_en_tokenizer = AutoTokenizer.from_pretrained(\"Helsinki-NLP/opus-mt-de-en\")\n    _de_to_en_model = AutoModelForSeq2SeqLM.from_pretrained(\"Helsinki-NLP/opus-mt-de-en\")\n\n    _en_to_de_pipeline = pipeline(\n        model=_en_to_de_model,\n        tokenizer=_en_to_de_tokenizer,\n        task=\"translation\",\n    )\n\n    _de_to_en_pipeline = pipeline(\n        model=_de_to_en_model,\n        tokenizer=_de_to_en_tokenizer,\n        task=\"translation\",\n    )\n\n    _de_to_en_llm = HuggingFacePipeline(pipeline=_de_to_en_pipeline)\n    _en_to_de_llm = HuggingFacePipeline(pipeline=_en_to_de_pipeline)\n\n    _de_to_en_chain = LLMChain(\n        prompt=_de_en_translation_prompt,\n        llm=_de_to_en_llm,\n    )\n\n    _en_to_de_chain = LLMChain(\n        prompt=_en_de_translation_prompt,\n        llm=_en_to_de_llm,\n    )\n\n    return _en_to_de_chain, _de_to_en_chain\n\n\n\nen_to_de_chain, de_to_en_pipeline = get_translation_chains()\n\nprint(en_to_de_chain.invoke({\"text\": \"Hello, how are you?\"}))\n\nI am fairly new to using LLMs and both the huggingface and langchain libraries and could not find anything to give me a clue on this one.\nI tried to use the pipeline with only setting the task I wanted \"translation_de_to_en\" and the other way around as well as using \"translation\" only for both default and more detailed pipeline. I also tried to set the kwargs option to None and False but with no success"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve a ValueError regarding unused model_kwargs like pipeline_kwargs and return_full_text when using HuggingFacePipeline with Helsinki-NLP translation models in LangChain.\", \"key_terms\": [\"HuggingFacePipeline\", \"LLMChain\", \"model_kwargs\", \"pipeline_kwargs\", \"return_full_text\", \"AutoModelForSeq2SeqLM\", \"pipeline\"], \"rewritten_query\": \"LangChain HuggingFacePipeline error ValueError The following model_kwargs are not used by the model pipeline_kwargs return_full_text with Helsinki-NLP translation models\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 980,
+  "completion_tokens": 124,
+  "latency_s": 0.747,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:23:22+00:00"
+}

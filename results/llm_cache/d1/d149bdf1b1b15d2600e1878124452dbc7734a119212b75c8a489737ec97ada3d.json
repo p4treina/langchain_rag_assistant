@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nQA_Chain from Langchain does not recognize Azure OpenAi engine' or 'deployment_id\n\nI am retrieving the results from my internal Db but for this example I have added an open URL. I am using Azure openai and langchain in conjunction to build this retrieval engine. I checked in the Azure Portal that deployment is successful and i am able to run in a stand alone prompt.\nThe last query throws this error:\n\nInvalidRequestError: Must provide an 'engine' or 'deployment_id' parameter to create a <class 'openai.api_resources.completion.Completion'>.\n\nSince we can see I have already supplied a deployment_id above. What am I missing?\nHere is the entire code\nfrom langchain.vectorstores import Chroma\nfrom langchain.embeddings import OpenAIEmbeddings\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\nfrom langchain.llms import OpenAI\nfrom langchain.chains import RetrievalQA\nfrom langchain.document_loaders import TextLoader\nfrom langchain.document_loaders import DirectoryLoader  \nloader= TextLoader(r'./RawText.txt', encoding='utf-8')\ndocuments = loader.load()    \ntext_splitter= RecursiveCharacterTextSplitter(chunk_size= 70, chunk_overlap=0)\ntexts= text_splitter.split_documents(documents)\n\n#create the DB\n    persist_directory = 'db'\n#embedding= OpenAIEmbeddings()\n   embeddings = OpenAIEmbeddings(deployment=\"text-embedding-ada-002\",model=\"text-embedding-ada-002\", chunk_size = 1)\n   vectordb= Chroma.from_documents(documents=texts,\n                               embedding=embeddings,\n                               persist_directory=persist_directory)\n\nPost this I am creating a retriever as below:\n  vectordb= Chroma(persist_directory=persist_directory, embedding_function=embeddings)\n    retriever= vectordb.as_retriever()\n    docs=retriever.get_relevant_documents(\"Databricks\")\n\n#Creating a Chain:\n from langchain.chains import RetrievalQA\n import openai\n\n#Specify the name of the engine you want to use\nengine = \"test_chat\"\nqa_chain=RetrievalQA.from_chain_type(llm=OpenAI(),\n                                chain_type=\"stuff\",\n                                retriever= retriever,\n                                return_source_documents=True)\n\n#test_chat here for reference is text-embedding-ada-002\n#Cite Source\ndef process_llm_responses(llm_response):\nprint(llm_response['result'])\nprint('\\n\\nSources:')\nfor source in llm_response[\"source_documents\"]:\n    print(source.metadata[\"source\"])\n\n#full retrieval in process\nquery = \"What is A medallion architecture\"\nllm_response= qa_chain(query)\nprocess_llm_responses"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve InvalidRequestError when using LangChain RetrievalQA with Azure OpenAI due to missing engine or deployment_id parameters in the OpenAI LLM initialization.\", \"key_terms\": [\"RetrievalQA\", \"OpenAI\", \"AzureOpenAI\", \"InvalidRequestError\", \"deployment_id\", \"engine\", \"OpenAIEmbeddings\"], \"rewritten_query\": \"LangChain RetrievalQA with Azure OpenAI throws InvalidRequestError Must provide an engine or deployment_id parameter when using OpenAI class.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 862,
+  "completion_tokens": 109,
+  "latency_s": 0.671,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:17:33+00:00"
+}

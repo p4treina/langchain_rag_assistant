@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhy does Langchain SQLDatabase connection detects only a few of existing tables?\n\nI have successfully connected to a Redshift database like below and got all the table names;\nconn = psycopg2.connect(host,db,port,username,password)\ncursor.execute(\"SELECT tablename FROM pg_tables GROUP BY tablename ORDER BY tablename\")\n\nHowever, when I connect using langchain and sqlalchemy like below, get_usable_table_names returns few of many tables in the database;\npg_url = f\"postgresql+psycopg2://{db_user}:{db_password}@{db_host}:{port_}/{db_}\"\ndb_engine = create_engine(pg_url)\ndb = SQLDatabase(db_engine)\nllm = OpenAI(temperature=0.0, openai_api_key=OPENAI_API_KEY, model='gpt-3.5-turbo')\n\ntable_names = \"\\n\".join(db.get_usable_table_names())\n\nAnyone has any suggestions on what might be the issue?\nI have tried querying a missing table by;\ndb.run(\"SELECT * FROM db_schema.missing_table_name\") \n\nand this works. However, I need SQLDatabase from langchain.sql_database module to detect the tables right without specifying one by one. (Because I would like to Chat With Sql Database Using Langchain & OpenAI)\n\n===\n\nReference answer:\nThanks for all the answers.\nI managed to get it running by replacing\ndb_engine = create_engine(pg_uri) db=SQLDatabase(db_engine)\nwith this\ndb = SQLDatabase.from_uri(pg_uri,schema=\"schema_name\", view_support=True)\nI believe I wasn't specifying the schema correctly.\n\n===\n\nNuggets:\n1. Specify the correct schema when using Langchain's SQLDatabase to ensure all tables are detected.\n2. Use `SQLDatabase.from_uri` with the schema parameter to resolve the issue.\n3. Consider enabling view support with `view_support=True` if some tables are views.\n\n===\n\nCandidate answer:\nBased on the provided context, there is not enough information to answer why the LangChain `SQLDatabase` connection detects only a few of the existing tables."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}, {\"n\": 3, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate answer incorrectly states that there is not enough information to answer the question, completely missing all the nuggets provided in the reference answer.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 820,
+  "completion_tokens": 89,
+  "latency_s": 0.566,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:41:58+00:00"
+}

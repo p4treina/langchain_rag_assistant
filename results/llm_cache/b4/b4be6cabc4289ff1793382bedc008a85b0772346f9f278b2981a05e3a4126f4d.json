@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGetting only limited documents in Langchain CSV loader\n\nI am trying to make some queries to my CSV files using Langchain and OpenAI API. I am able to run this code, but i am not sure why the results are limited to only 4 records out of 500 rows in CSV.\nI tried to print after loading from csv_loader, It shows all the records, so i am doing something wrong in embeddings/vectors. Can anyone please suggest what can i try?\n    csv_loader = CSVLoader(csv_file_path)\n    data = csv_loader.load()\n\n\n    splitter = CharacterTextSplitter(separator = \"\\n\",\n                                chunk_size=500, \n                                chunk_overlap=0,\n                                length_function=len)\n    documents = splitter.split_documents(data)\n\n\n    embeddings = OpenAIEmbeddings()\n    vectorstore = FAISS.from_documents(documents, embeddings)\n    vectorstore.save_local(\"faiss_index_constitution\")\n    persisted_vectorstore = FAISS.load_local(\"faiss_index_constitution\", embeddings, allow_dangerous_deserialization=True)\n    query = \"What's the sum of amount of the transactions since 1 March 2024?\"\n\n    retriever = persisted_vectorstore.as_retriever()\n\n    chain = RetrievalQA.from_llm(llm=model, retriever=retriever, verbose=True)\n\n\n    chain_input = {\"query\": query, \"context\": None}\n    result = chain(chain_input)\n\n    return result\n\n===\n\nReference answer:\nThe default number of documents returned by the retriever is 4 (source code). You can specify how many documents to retrieve by specifying the value for k in search_kwargs.\nretriever = persisted_vectorstore.as_retriever(\n    search_kwargs={\"k\": 50}\n)\n\nReferences\n\nSpecifying top k (LangChain)\n\n===\n\nNuggets:\n1. The default number of documents returned by the retriever is 4.\n2. The number of documents retrieved can be adjusted by specifying the `k` parameter in `search_kwargs`.\n3. Example code to adjust the number of documents: `retriever = persisted_vectorstore.as_retriever(search_kwargs={\"k\": desired_number_of_documents})`.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain enough information to explain why the search results are limited to 4 records."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}, {\"n\": 3, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate answer states it has no information to answer the question, completely missing all reference points.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 872,
+  "completion_tokens": 81,
+  "latency_s": 1.005,
+  "cached": false
+ },
+ "created_at": "2026-12-15T11:03:04+00:00"
+}

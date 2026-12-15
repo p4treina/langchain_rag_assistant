@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to use embeddings as vector_store in Langchain?\n\ni'm trying to create a chatbot using OpenAi Langchain and a cloud database (MongoDb in my case). What I do, is load a PDF, I read the data, create chunks from it and then create embeddings using \"text-embedding-ada-002\" by OpenAi. After that I store in my DB the filename, the text of the PDF the list of embeddings, and the list of messages. It works good, but the problem is that i want to load the list of embeddings to create the Conversation Chain, but i don't know if it is possible to create it from the list of embeddings of i should save another thing and not the list of embeddings, because i don't want to create them each time i open the chat of the current PDf\nIf i use something like this to generate the vector store and then run the below code to create the conversation chain it works, but i want to load the list of embeddings i saved in the db\ndef get_embeddings(chunks: list[str]):\n    embeddings = OpenAIEmbeddings()\n    vector_store = MongoDBAtlasVectorSearch.from_texts(\n        texts=chunks,\n        embedding=embeddings,\n        collection=embeddings_collection,\n        index_name=ATLAS_VECTOR_SEARCH_INDEX_NAME,\n    )\n    return vector_store\n\ndef get_conversation_chain(vector_store):\n    memory = ConversationBufferMemory(\n        memory_key=\"chat_history\",\n        vector_store=vector_store,\n        similarity_threshold=0.8,\n        max_memory_size=100,\n        return_messages=True,\n        input_key=\"question\")\n    conversation_chain = ConversationalRetrievalChain.from_llm(\n        retriever=vector_store.as_retriever(),\n        llm=llm,  \n        memory=memory)\n    result = conversation_chain({\"question\": \"what is the text about\"})\n    print(result)\n    return conversation_chain\n\nIs there a way to create a vector_store from the list of embeddings i saved? or should i use another type of conversation chain?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Load an existing MongoDB Atlas vector store from previously saved embeddings in LangChain without regenerating them to initialize a ConversationalRetrievalChain.\",\n  \"key_terms\": [\n    \"MongoDBAtlasVectorSearch\",\n    \"MongoDBAtlasVectorSearch.from_texts\",\n    \"OpenAIEmbeddings\",\n    \"ConversationalRetrievalChain\",\n    \"ConversationBufferMemory\"\n  ],\n  \"rewritten_query\": \"How to initialize MongoDBAtlasVectorSearch in LangChain using existing embeddings stored in MongoDB instead of recreating them from text chunks for a ConversationalRetrievalChain\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 710,
+  "completion_tokens": 135,
+  "latency_s": 7.655,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:20:31+00:00"
+}

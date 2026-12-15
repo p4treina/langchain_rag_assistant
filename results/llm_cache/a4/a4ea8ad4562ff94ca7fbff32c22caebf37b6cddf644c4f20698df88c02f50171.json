@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhat does `pip install unstructured[local-inference]` do?\n\nI was following a tutorial on langchain, and after using loader.load() to load a PDF file, it gave me an error and suggested that some dependencies are missing and I should install them using pip install unstructured[local-inference]. So, I did. But it is now installing a whole lot of packages. A whole lot of it includes some packages to do with nvidia-*. Can someone please explain what this command does? It took a good couple of hours for this command to complete."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Explain what the pip install unstructured[local-inference] command installs, specifically why it includes heavy dependencies like nvidia packages.\",\n  \"key_terms\": [\n    \"unstructured\",\n    \"local-inference\",\n    \"UnstructuredFileLoader\",\n    \"partition_pdf\"\n  ],\n  \"rewritten_query\": \"What does pip install unstructured[local-inference] install and why does it include nvidia packages and heavy dependencies for PDF loading in LangChain\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 345,
+  "completion_tokens": 114,
+  "latency_s": 1.566,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:42:57+00:00"
+}

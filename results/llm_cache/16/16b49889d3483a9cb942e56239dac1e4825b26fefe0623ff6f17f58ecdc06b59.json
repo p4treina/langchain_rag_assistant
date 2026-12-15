@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nValidationError: 1 validation error for StructuredTool\n\nI was getting an error when trying to use a Pydantic schema as an args_schema parameter value on a @tool decorator, following the DeepLearning.AI course.\nMy code was:\nfrom pydantic import BaseModel, Field\n\nclass SearchInput(BaseModel):\n    query: str = Field(description=\"Thing to search for\")\n\n@tool(args_schema=SearchInput)\ndef search(query: str) -> str:\n    \"\"\"Searches for weather online\"\"\"\n    return \"21c\"\n\nAnd was getting this error:\nValidationError: 1 validation error for StructuredTool\nargs_schema subclass of BaseModel expected (type=type_error.subclass; expected_class=BaseModel)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve a Pydantic ValidationError when passing a Pydantic BaseModel as the args_schema parameter to the @tool decorator.\", \"key_terms\": [\"ValidationError\", \"StructuredTool\", \"@tool\", \"args_schema\", \"BaseModel\"], \"rewritten_query\": \"ValidationError StructuredTool args_schema subclass of BaseModel expected when using @tool decorator with pydantic BaseModel in LangChain\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 395,
+  "completion_tokens": 84,
+  "latency_s": 0.645,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:19:58+00:00"
+}

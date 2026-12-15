@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nChromadb + Langchain with SentenceTransformerEmbeddingFunction throwing sqlite3 >= 3.35.0 error, despite sqlite3 3.43.0 being available\n\nI have been trying to use\n\nChromadb version 0.4.8\nLangchain version 0.0.276\n\nwith SentenceTransformerEmbeddingFunction as shown in the snippet below.\nfrom langchain.vectorstores import Chroma\nfrom chromadb.utils import embedding_functions\n\n# other imports\nembedding = embedding_functions.SentenceTransformerEmbeddingFunction(model_name=\"all-MiniLM-L6-v2\")\n\nHowever, it throws the following error.\nRuntimeError: Your system has an unsupported version of sqlite3. Chroma requires sqlite3 >= 3.35.0.\n\nFunfact is I do have the required sqlite3 (3.43.0) available which I can validate using the command sqlite3 --version.\nWould appreciate any help. Thank you."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve the RuntimeError where Chroma in LangChain incorrectly detects an unsupported sqlite3 version despite a newer version being installed on the system.\",\n  \"key_terms\": [\n    \"Chroma\",\n    \"langchain.vectorstores.Chroma\",\n    \"embedding_functions.SentenceTransformerEmbeddingFunction\",\n    \"sqlite3 >= 3.35.0\",\n    \"RuntimeError\",\n    \"unsupported version of sqlite3\"\n  ],\n  \"rewritten_query\": \"Chroma vectorstore in LangChain throws RuntimeError unsupported version of sqlite3 despite having sqlite3 >= 3.35.0 installed\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 435,
+  "completion_tokens": 147,
+  "latency_s": 1.269,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:46+00:00"
+}

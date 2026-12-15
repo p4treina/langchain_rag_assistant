@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHuggingface pipeline with langchain\n\nHi i am trying to do speaker diarization with open/ai whisper model.\nfrom langchain.llms import HuggingFacePipeline\nimport torch\nfrom transformers import AutoTokenizer, WhisperProcessor,AutoModelForCausalLM, pipeline, AutoModelForSeq2SeqLM\n\nmodel_id = 'openai/whisper-large-v2'\ntokenizer = AutoTokenizer.from_pretrained(model_id)\nmodel = WhisperProcessor.from_pretrained(model_id)\n\n\npipe = pipeline(\n    \"automatic-speech-recognition\",\n    model=model, \n    tokenizer=tokenizer, \n    max_length=100\n)\n\nlocal_llm = HuggingFacePipeline(pipeline=pipe)\n\nThe error i am getting is \" AttributeError: 'WhisperProcessor' object has no attribute 'config'\"\nIs there anything to change from above code?\nThanks in advance\n\n===\n\nReference answer:\nAs of today HuggingFacePipeline only supports text-generation, text2text-generation and summarization\n\n===\n\nNuggets:\n1. The HuggingFacePipeline currently supports only text-generation, text2text-generation, and summarization tasks.\n2. The error is due to attempting to use the HuggingFacePipeline for a task (automatic-speech-recognition) that is not supported.\n\n===\n\nCandidate answer:\nYes, the error occurs because a `WhisperProcessor` is passed to the `model` argument in the pipeline instead of an actual speech-seq2seq model. You should load the model using `AutoModelForSpeechSeq2Seq.from_pretrained` (or `WhisperForConditionalGeneration`) and pass the processor's components or use `AutoProcessor` [transformers/tests/pipelines/test_pipelines_automatic_speech_recognition.py_48971_57117]. \n\nHere is how you can load the model and processor correctly:\n\n```python\nfrom langchain_huggingface.llms import HuggingFacePipeline\nfrom transformers import AutoModelForSpeechSeq2Seq, AutoProcessor, pipeline\n\nmodel_id = \"openai/whisper-large-v2\"\nprocessor = AutoProcessor.from_pretrained(model_id)\nmodel = AutoModelForSpeechSeq2Seq.from_pretrained(model_id)\n\npipe = pipeline(\n    \"automatic-speech-recognition\",\n    model=model,\n    tokenizer=processor.tokenizer,\n    feature_extractor=processor.feature_extractor,\n    max_length=100\n)\n\nlocal_llm = HuggingFacePipeline(pipeline=pipe)\n```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate completely misses that LangChain's HuggingFacePipeline only supports text-related tasks and provides a solution that still uses the unsupported 'automatic-speech-recognition' task with HuggingFacePipeline.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 894,
+  "completion_tokens": 91,
+  "latency_s": 0.958,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:35:12+00:00"
+}

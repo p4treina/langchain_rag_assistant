@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nImportError: partition_docx is not available using Langchain on HuggingFace\n\nI am using the DirectoryLoader with Langchain on HuggingFace (Gradio SDK) like so from my folder named \"data\":\nfrom langchain.document_loaders import DirectoryLoader  \n  \nloader = DirectoryLoader('./data/')  \nraw_documents = loader.load() \n\nbut get the following error:\nImportError: partition_docx is not available. Install the docx dependencies with pip install \"unstructured[docx]\"\nDoes anyone have any insight as to why this error is being given? Nothing pops up for me on a web search for this error.\nThanks in advance! Apologies if more context is needed, just getting into python and I am very novice."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve ImportError: partition_docx is not available when using DirectoryLoader in LangChain on HuggingFace Spaces.\",\n  \"key_terms\": [\n    \"DirectoryLoader\",\n    \"partition_docx\",\n    \"unstructured\",\n    \"ImportError\",\n    \"langchain.document_loaders\"\n  ],\n  \"rewritten_query\": \"LangChain DirectoryLoader ImportError partition_docx is not available install unstructured docx dependencies\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 391,
+  "completion_tokens": 108,
+  "latency_s": 2.67,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:15:59+00:00"
+}

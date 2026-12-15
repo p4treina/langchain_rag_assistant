@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to specify Nested JSON using Langchain\n\nI am using StructuredParser of Langchain library. I am getting flat dictionary from parser. Please guide me to get a list of dictionaries from output parser.\nPROMPT_TEMPLATE = \"\"\" \nYou are an android developer. \nParse this error message and provide me identifiers & texts mentioend in error message. \n--------\nError message is {msg}\n--------\n{format_instructions}\n\"\"\"\n\ndef get_output_parser():\n    missing_id = ResponseSchema(name=\"identifier\", description=\"This is missing identifier.\")\n    missing_text = ResponseSchema(name=\"text\", description=\"This is missing text.\")\n\n    response_schemas = [missing_id, missing_text]\n    output_parser = StructuredOutputParser.from_response_schemas(response_schemas)\n    return output_parser\n\n\ndef predict_result(msg):\n    model = ChatOpenAI(open_api_key=\"\", openai_api_base=\"\", model=\"llama-2-70b-chat-hf\", temperature=0, max_tokens=2000)\n    output_parser = get_output_parser()\n    format_instructions = output_parser.get_format_instructions()\n    \n    prompt = ChatPromptTemplate.from_template(template=PROMPT_TEMPLATE)\n    message = prompt.format_messages(msg=msg, format_instructions=format_instructions)\n    response = model.invoke(message)\n\n    response_as_dict = output_parser.parse(response.content)\n    print(response_as_dict)\n\n\npredict_result(\"ObjectNotFoundException AnyOf(AllOf(withId:identifier1, withText:text1),AllOf(withId:identifier2, withText:text1),AllOf(withId:identifier3, withText:text1))\")\n\nThe output I get is\n{\n    \"identifier\":\"identifier1\",\n    \"text\":\"text1\"\n}\n\n\nExpected output is\n[\n    {\n        \"identifier\":\"identifier1\",\n        \"text\":\"text1\"\n    },\n    {\n        \"identifier\":\"identifier2\",\n        \"text\":\"text1\"\n    },\n    {\n        \"identifier\":\"identifier3\",\n        \"text\":\"text1\"\n    }\n]\n\nHow to specify such nested JSON in OutputParser\n\n===\n\nReference answer:\nI updated my ResponseSchema by specifying JSON format in description and it gives me expected result. Below is the code snippet that is working.\nformatted_json = ResponseSchema(name=\"assertions\", description='''[{\"text\":\"\",\"identifier\":\"\"}]'''\nresponse_schemas = [format_json]\n\nI get output as\n{\"assertions\":[\n    {\n        \"identifier\":\"identifier1\",\n        \"text\":\"text1\"\n    },\n    {\n        \"identifier\":\"identifier2\",\n        \"text\":\"text1\"\n    },\n    {\n        \"identifier\":\"identifier3\",\n        \"text\":\"text1\"\n    }\n]}\n\n===\n\nNuggets:\n1. Modify the ResponseSchema to specify a JSON format in the description that represents a list of dictionaries.\n2. Ensure each dictionary in the list contains \"identifier\" and \"text\" keys.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain information on how to specify nested JSON or lists of dictionaries using the `StructuredOutputParser`."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate gave a non-answer stating the context didn't contain the information.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1063,
+  "completion_tokens": 66,
+  "latency_s": 1.6,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:41:07+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain cannot create index when running inside Django server\n\nI have a simple Langchain chatbot using GPT4ALL that's being run in a singleton class within my Django server.\nHere's the simple code:\ngpt4all_path = './models/gpt4all_converted.bin'\nllama_path = './models/ggml_model_q4_0.bin'\n\nembeddings = LlamaCppEmbeddings(model_path=llama_path)\n\nprint(\"Initializing Index...\")\nvectordb = FAISS.from_documents(docs, embeddings)\nprint(\"Initialzied Index!!!\")\n\nThis code runs fine when used inside the manage.py shell separately but the class instantiation fails to create a FAISS index with the same code. It keeps printing the llama_print_timings   43000ms with the ms increasing on every print message.\nCan someone help me out?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Debug why FAISS.from_documents with LlamaCppEmbeddings hangs or fails to create an index when running inside a Django server process compared to manage.py shell.\", \"key_terms\": [\"FAISS.from_documents\", \"LlamaCppEmbeddings\", \"llama_print_timings\", \"FAISS\"], \"rewritten_query\": \"FAISS.from_documents hanging LlamaCppEmbeddings inside Django server process llama_print_timings increasing\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 424,
+  "completion_tokens": 107,
+  "latency_s": 0.895,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:12:50+00:00"
+}

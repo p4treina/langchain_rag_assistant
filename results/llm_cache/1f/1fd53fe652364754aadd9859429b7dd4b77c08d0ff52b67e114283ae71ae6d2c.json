@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nlangchain: how to use a custom embedding model locally?\n\nI am trying to use a custom embedding model in Langchain with chromaDB. I can't seem to find a way to use the base embedding class without having to use some other provider (like OpenAIEmbeddings or HuggingFaceEmbeddings). Am I missing something?\nOn the Langchain page it says that the base Embeddings class in LangChain provides two methods: one for embedding documents and one for embedding a query. so I figured there must be a way to create another class on top of this class and overwrite/implement those methods with our own methods. But how do I do that?\nI tried to somehow use the base embeddings class but am unable to create a new embedding object/class on top of it."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Learn how to implement a custom embedding class by extending the base Embeddings class in LangChain to use a local custom embedding model with ChromaDB.\", \"key_terms\": [\"Embeddings\", \"Chroma\", \"ChromaDB\", \"embed_documents\", \"embed_query\"], \"rewritten_query\": \"langchain implement custom embedding model subclassing base Embeddings class embed_documents embed_query chroma local\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 393,
+  "completion_tokens": 89,
+  "latency_s": 0.885,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:46:12+00:00"
+}

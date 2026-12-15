@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain error - NotImplementedError: Need to determine which default deprecation schedule to use. within ?? minor releases\n\nI ran the bellow code. However, currently, it shows an error massage.\nfrom langchain.llms import GooglePalm\n\napi_key = 'my_API'\n\n\nllm = GooglePalm(google_api_key=api_key,\n                 temperature=0.1)\n\nThis is the error I got.\nNotImplementedError                       Traceback (most recent call last)\n<ipython-input-2-a3e32679669c> in <cell line: 7>()\n      5 \n      6 # Create llm variable here\n----> 7 llm = GooglePalm(google_api_key=api_key,\n      8                  temperature=0.1)\n\n2 frames\n/usr/local/lib/python3.10/dist-packages/langchain_core/_api/deprecation.py in warn_deprecated(since, message, name, alternative, pending, obj_type, addendum, removal)\n    293         if not removal:\n    294             removal = f\"in {removal}\" if removal else \"within ?? minor releases\"\n--> 295             raise NotImplementedError(\n    296                 f\"Need to determine which default deprecation schedule to use. \"\n    297                 f\"{removal}\"\n\nNotImplementedError: Need to determine which default deprecation schedule to use. within ?? minor releases\n\nCan someone please help me to solve this?\nI need to create the large language model variable."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve the NotImplementedError about default deprecation schedule when initializing GooglePalm from langchain.llms.\",\n  \"key_terms\": [\n    \"GooglePalm\",\n    \"NotImplementedError\",\n    \"warn_deprecated\",\n    \"langchain_core._api.deprecation\",\n    \"langchain.llms\"\n  ],\n  \"rewritten_query\": \"LangChain GooglePalm initialization raises NotImplementedError Need to determine which default deprecation schedule to use within minor releases\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 579,
+  "completion_tokens": 116,
+  "latency_s": 0.839,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:20:05+00:00"
+}

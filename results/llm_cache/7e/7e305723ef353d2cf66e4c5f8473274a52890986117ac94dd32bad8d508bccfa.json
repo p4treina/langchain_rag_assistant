@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nVector Stores storage in LangChain\n\nI am working with LangChain for the first time. Due to data security, I want to be sure about the storage of  langchain's vector store storage. I am using HNSWLib vector store, which mentions it is an in-memory store. What does it mean? Does Langchain/vector stores store any data in its servers?\nhttps://js.langchain.com/docs/modules/indexes/vector_stores/integrations/hnswlib\nhttps://github.com/nmslib/hnswlib\n\n===\n\nReference answer:\nHNSWLib store data in the server where the project is host. So if you host your server into vercel then your vector store is running in memory in vercel server. You can test this logic if true when you execute await vectorStore.save(directory); which will generate vector files inside your project directory.\n\n===\n\nNuggets:\n1. HNSWLib stores data on the server where the project is hosted, not on LangChain's servers.\n2. The vector store runs in memory on the hosting server.\n3. Local storage can be verified by executing a command that saves vector files in the project directory.\n\n===\n\nCandidate answer:\nHNSWLib uses a `SynchronousInMemoryDocstore` [langchainjs/libs/langchain-community/src/vectorstores/hnswlib.ts_0_1140, langchainjs/libs/langchain-community/src/vectorstores/hnswlib.ts_1141_9179] and supports saving its index locally to a directory on disk and loading it back [langchainjs/docs/core_docs/docs/integrations/vectorstores/hnswlib.ipynb_6757_11506]. The provided context does not mention LangChain or vector stores storing data on LangChain servers."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, {\"n\": 2, \"verdict\": \"covered\"}, {\"n\": 3, \"verdict\": \"partial\"}], \"score\": 4, \"rationale\": \"The candidate correctly explains that HNSWLib uses an in-memory store and can be saved locally, and notes that data is not stored on LangChain servers. However, it only mentions that it supports saving locally rather than explicitly describing how to verify it via a save command.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 731,
+  "completion_tokens": 117,
+  "latency_s": 1.219,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:55:03+00:00"
+}

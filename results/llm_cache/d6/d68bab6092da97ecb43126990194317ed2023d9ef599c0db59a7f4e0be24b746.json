@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to limit bot to answer only documentation related questions\n\nI am playing with langchain/openai/faiss to create chatbot that reads all PDFs, and can answer based on what it learned from them.\nWhat I want to know is there a way to limit answers to knowledge only from documentation, if answer is not in docs bot should respond I do not know or something like that.\nHere is the code:\n llm = ChatOpenAI(temperature=0, max_tokens=1000,\n                         model_name=\"gpt-3.5-turbo-16k\")\n    memory = ConversationBufferMemory(memory_key=\"chat_history\")\n    chat = ConversationalRetrievalChain.from_llm(\n        llm=llm,retriever=vector_store.as_retriever(),memory=memory)\n    \n    if \"messages\" not in st.session_state:\n        st.session_state.messages = []\n\n    if not st.session_state.messages:\n        welcome_message = {\"role\": \"assistant\",\n                           \"content\": \"Hello, how can i help?\"}\n        st.session_state.messages.append(welcome_message)\n\n    for message in st.session_state.messages:\n        with st.chat_message(message[\"role\"]):\n            st.markdown(message[\"content\"])\n\n\n    if prompt := st.chat_input(\"State your question\"):\n        st.session_state.messages.append({\"role\": \"user\", \"content\": prompt})\n        with st.chat_message(\"user\"):\n            st.markdown(prompt)\n        result = chat({\"question\": prompt, \"chat_history\": [\n                    (message[\"role\"], message[\"content\"]) for message in st.session_state.messages]})\n\n        with st.chat_message(\"assistant\"):\n            full_response = result[\"answer\"]\n            st.markdown(full_response)\n\n        st.session_state.messages.append(\n            {\"role\": \"assistant\", \"content\": full_response})"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Configure ConversationalRetrievalChain or prompt templates in LangChain to restrict the chatbot to answering exclusively from the retrieved PDF documentation and decline to answer if the information is missing.\", \"key_terms\": [\"ConversationalRetrievalChain\", \"ChatOpenAI\", \"ConversationBufferMemory\", \"vector_store.as_retriever()\", \"combine_docs_chain_kwargs\", \"prompt\"], \"rewritten_query\": \"How to restrict ConversationalRetrievalChain in LangChain to answer only from retrieved documentation and say I do not know when the answer is not in the context using ChatOpenAI\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 678,
+  "completion_tokens": 126,
+  "latency_s": 10.353,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:09:46+00:00"
+}

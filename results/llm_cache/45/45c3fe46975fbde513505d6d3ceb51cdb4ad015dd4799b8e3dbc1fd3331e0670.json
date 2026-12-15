@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nIs it possible to use StructuredTool with any Agent?\n\nI am was trying to figure out a way to use StructuredTool as a multi-input Tool and used from an Agent; for example, an ZeroShotAgent.\nSadly, looks like all the agents are defined to use Tool[] instead of StructuredTool[ ] or ObjectTool[ ]. Is there any way I can do that?\nThis is my code, the final Tool (QuerySpecificFieldSupabaseTool) is an StructuredTool which is incompatible with the Agents.\nexport class SupabaseToolkit extends Toolkit {\n    tools: Tool[];\n    cli: SupabaseClient\n    dialect = \"supabase\"\n\n    constructor(cli: SupabaseClient) {\n        super()\n        this.cli = cli\n        this.tools = [\n            new QuerySupabaseTool(cli),\n            new ListTablesSupabaseTool(cli),\n            new ListFieldsSupabaseTool(cli),\n            new QuerySpecificFieldSupabaseTool(cli),\n        ]\n    }\n}"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Determine how to use StructuredTool with legacy agents like ZeroShotAgent in LangChain.js which expect Tool[] instead of StructuredTool[].\",\n  \"key_terms\": [\n    \"StructuredTool\",\n    \"ZeroShotAgent\",\n    \"Tool\",\n    \"Toolkit\",\n    \"SupabaseToolkit\"\n  ],\n  \"rewritten_query\": \"How to use StructuredTool with agents in LangChain.js when agents expect Tool[] instead of StructuredTool[]\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 449,
+  "completion_tokens": 116,
+  "latency_s": 14.138,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:11:41+00:00"
+}

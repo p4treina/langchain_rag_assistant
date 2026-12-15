@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhat does langchain CharacterTextSplitter's chunk_size param even do?\n\nMy default assumption was that the chunk_size parameter would set a ceiling on the size of the chunks/splits that come out of the split_text method, but that's clearly not right:\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter, CharacterTextSplitter\n\nchunk_size = 6\nchunk_overlap = 2\n\nc_splitter = CharacterTextSplitter(chunk_size=chunk_size, chunk_overlap=chunk_overlap)\n\ntext = 'abcdefghijklmnopqrstuvwxyz'\n\nc_splitter.split_text(text)\n\nprints: ['abcdefghijklmnopqrstuvwxyz'], i.e. one single chunk that is much larger than chunk_size=6.\nSo I understand that it didn't split the text into chunks because it never encountered the separator. But so then the question is what is the chunk_size even doing?\nI checked the documentation page for langchain.text_splitter.CharacterTextSplitter here but did not see an answer to this question. And I asked the \"mendable\" chat-with-langchain-docs search functionality, but got the answer \"The chunk_size parameter of the CharacterTextSplitter determines the maximum number of characters in each chunk of text.\"...which is not true, as the code sample above shows."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Explain how CharacterTextSplitter and RecursiveCharacterTextSplitter handle chunk_size when the text does not contain the separator, and why chunks can exceed chunk_size.\",\n  \"key_terms\": [\n    \"CharacterTextSplitter\",\n    \"RecursiveCharacterTextSplitter\",\n    \"chunk_size\",\n    \"chunk_overlap\",\n    \"split_text\",\n    \"langchain.text_splitter\"\n  ],\n  \"rewritten_query\": \"langchain CharacterTextSplitter chunk_size parameter behavior when text has no separator and chunk size is exceeded\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 516,
+  "completion_tokens": 138,
+  "latency_s": 5.118,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:40+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nRunning ChatGPT programmatically - How to continue conversation without re-submitting all past messages?\n\nOne can obtain a ChatGPT response to a prompt using the following example:\nfrom openai import OpenAI\n\nclient = OpenAI()  # requires key in OPEN_AI_KEY environment variable\n\ncompletion = client.chat.completions.create(\n  model=\"gpt-3.5-turbo\",\n  messages=[\n    {\"role\": \"system\", \"content\": \"You are a poetic assistant, skilled in explaining complex programming concepts with creative flair.\"},\n    {\"role\": \"user\", \"content\": \"Compose a poem that explains the concept of recursion in programming.\"}\n  ]\n)\n\nprint(completion.choices[0].message.content)\n\nHow can one continue the conversation? I've seen examples saying you just add a new message to the list of messages and re-submit:\n# Continue the conversation by including the initial messages and adding a new one\ncontinued_completion = client.chat.completions.create(\n    model=\"gpt-3.5-turbo\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"You are a poetic assistant, skilled in explaining complex programming concepts with creative flair.\"},\n        {\"role\": \"user\", \"content\": \"Compose a poem that explains the concept of recursion in programming.\"},\n        {\"role\": \"assistant\", \"content\": initial_completion.choices[0].message.content},  # Include the initial response\n        {\"role\": \"user\", \"content\": \"Can you elaborate more on how recursion can lead to infinite loops if not properly handled?\"}  # New follow-up prompt\n    ]\n)\n\nBut I would imagine this means processing the previous messages all over again at every new prompt, which seems quite wasteful. Is that really the only way? Isn't there a way to keep a \"session\" of some sort that keeps ChatGPT's internal state and just processes a newly given prompt?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Understand if the OpenAI Chat Completions API supports stateful sessions or if past messages must always be re-submitted to continue a conversation.\",\n  \"key_terms\": [\n    \"OpenAI\",\n    \"chat.completions.create\",\n    \"messages\",\n    \"gpt-3.5-turbo\"\n  ],\n  \"rewritten_query\": \"Does OpenAI chat completions API support stateful conversation sessions or state management without re-submitting past messages in the messages array?\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 647,
+  "completion_tokens": 119,
+  "latency_s": 3.588,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:24:04+00:00"
+}

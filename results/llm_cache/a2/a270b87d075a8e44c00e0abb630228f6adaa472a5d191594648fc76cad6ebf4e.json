@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to re-use embedded documents for Few-Shot LLM queries in Langchain4j?\n\nI have an LLM Chat model with token limitation.\nI am trying to pass Sample User Messages and Expected AI Message Responses to the LLM to train it how to provide a response based on text extracted from a document.\nI am loading the document with System Loader\n Document document = loadDocument(toPath(\"file:///filepath\\\\filename.pdf\"));\n\nI am using regex splitter to help the LLM understand a pattern\n   DocumentByRegexSplitter splitter=new DocumentByRegexSplitter(regex,joiner,maxCharLimit,maxOverlap,subSplitter);\n\nAfter embedding the document (In-Memory embedding store and getting the relevant vectors), I join it into an information string which I can feed into a prompt template to generate a User Message\nPromptTemplate promptTemplate = PromptTemplate.from(\n            \"Answer the following question to the best of your ability\"\n                    + \"Question:\\n\"\n                    + \"{{question}}\\n\"\n                    + \"\\n\"\n                    + \"Base your answer on the following information:\\n\"\n                    + \"{{information}}\");\n\nString information = relevantEmbeddings.stream()\n        .map(match -> match.embedded().text())\n        .collect(joining(\"\\n\\n\"));\n\nMap<String, Object> variables = new HashMap<>();\nvariables.put(\"question\", trainingQuestion);\nvariables.put(\"information\", information);\nPrompt prompt = promptTemplate.apply(variables);\n\n\nList<ChatMessage> chatMessages=new ArrayList<>();\nchatMessages.add(prompt .toUserMessage());\nchatMessages.add(new AiMessage(\"Expected Response\"));\n\n    variables.put(\"question\", actualQuestion);\n    variables.put(\"information\", information);\n    prompt = promptTemplate.apply(variables);\nchatMessages.add(prompt .toUserMessage());\n\nI will add the traning messages to a List as required by the Java Langchain framework\nAiMessage response=chatModel.generate(chatMessages);\n\nTo make a long story short, I am facing the token constraint because of embedding the same document information for all the Few Shot messages.\nIs there a way to make the LLM use the same document as a reference for the Few-Shot training and the actual query so I can avoid consuming tokens for the document multiple times?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user wants to avoid duplicate token consumption in LangChain4j by reusing embedded document context across few-shot training examples and the actual LLM query.\", \"key_terms\": [\"Langchain4j\", \"DocumentByRegexSplitter\", \"InMemoryEmbeddingStore\", \"PromptTemplate\", \"ChatMessage\", \"AiMessage\"], \"rewritten_query\": \"LangChain4j reuse embedded document context for few shot LLM queries and training examples to avoid token limits\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 731,
+  "completion_tokens": 103,
+  "latency_s": 4.126,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:19:55+00:00"
+}

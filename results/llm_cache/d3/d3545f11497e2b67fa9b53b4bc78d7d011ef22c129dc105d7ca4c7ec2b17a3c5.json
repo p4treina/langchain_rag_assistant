@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow can I stream a response from LangChain's OpenAI using Flask API?\n\nI am using Python Flask app for chat over data. In the console I am getting streamable response directly from the OpenAI since I can enable streming with a flag streaming=True.\nThe problem is, that I can't \"forward\" the stream or \"show\" the strem than in my API call.\nCode for the processing OpenAI and chain is:\ndef askQuestion(self, collection_id, question):\n    collection_name = \"collection-\" + str(collection_id)\n    self.llm = ChatOpenAI(model_name=self.model_name, temperature=self.temperature, openai_api_key=os.environ.get('OPENAI_API_KEY'), streaming=True, callback_manager=CallbackManager([StreamingStdOutCallbackHandler()]))\n    self.memory = ConversationBufferMemory(memory_key=\"chat_history\", return_messages=True,  output_key='answer')\n    \n    chroma_Vectorstore = Chroma(collection_name=collection_name, embedding_function=self.embeddingsOpenAi, client=self.chroma_client)\n\n\n    self.chain = ConversationalRetrievalChain.from_llm(self.llm, chroma_Vectorstore.as_retriever(similarity_search_with_score=True),\n                                                        return_source_documents=True,verbose=VERBOSE, \n                                                        memory=self.memory)\n    \n\n    result = self.chain({\"question\": question})\n    \n    res_dict = {\n        \"answer\": result[\"answer\"],\n    }\n\n    res_dict[\"source_documents\"] = []\n\n    for source in result[\"source_documents\"]:\n        res_dict[\"source_documents\"].append({\n            \"page_content\": source.page_content,\n            \"metadata\":  source.metadata\n        })\n\n    return res_dict\n\nand the API route code:\n@app.route(\"/collection/<int:collection_id>/ask_question\", methods=[\"POST\"])\ndef ask_question(collection_id):\n    question = request.form[\"question\"]\n    # response_generator = document_thread.askQuestion(collection_id, question)\n    # return jsonify(response_generator)\n\n    def stream(question):\n        completion = document_thread.askQuestion(collection_id, question)\n        for line in completion['answer']:\n            yield line\n\n    return app.response_class(stream_with_context(stream(question)))\n\nI am testing my endpoint with curl and I am passing flag -N to curl, so I should get the streamable response, if it is possible.\nWhen I make API call first the endpoint is waiting to process the data (I can see in my terminal in VS code the streamable answer) and when finished, I get everything displayed in one go."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"How to stream responses from a LangChain ConversationalRetrievalChain and ChatOpenAI through a Flask API endpoint.\", \"key_terms\": [\"ChatOpenAI\", \"ConversationalRetrievalChain\", \"StreamingStdOutCallbackHandler\", \"stream\", \"astream\", \"Flask\", \"stream_with_context\"], \"rewritten_query\": \"How to stream responses from LangChain ChatOpenAI and ConversationalRetrievalChain using Flask stream_with_context and streaming callbacks\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 864,
+  "completion_tokens": 107,
+  "latency_s": 0.959,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:11:48+00:00"
+}

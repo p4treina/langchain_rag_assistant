@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nStoring and retreiving data with Milvus and Langchain\n\nI'm trying to create a vector DB which will be populated with embeddings of articles from my employer's blog.\nI've got a Milvus instance up and running and am able to follow the walkthrough on the Langchain website.\nBased on the walkthrough, my implementation so far looks something like this:\ndef parseWPDataFile(filename):\n    # redacted for brevity\n    return {\n        'meta': parsed_headers,\n        'body': doc_body.strip()\n    }\n\nparsed_doc = parseWPDataFile('sample_data.txt')\ntext_splitter = RecursiveCharacterTextSplitter(is_separator_regex=True, separators=['\\n+'], chunk_size=5000, length_function=len)\ndocs = text_splitter.create_documents([parsed_doc['body']], [parsed_doc['meta']])\nembeddings = OpenAIEmbeddings()\nvector_db = Milvus.from_documents(docs, embeddings, connection_args={\"host\": \"127.0.0.1\", \"port\": \"19530\"})\n\nThis being my first time using a vector database, I'm a little confused by that last line. The documentation for Milvus.from_documents indicates that it creates a vectorstore from documents, I guess, in memory. What I want is a persistent vectorstore that I can load stuff into and then later, in a separate script, pull from. I can't find any Langchain examples of this.\nHow do I create a persistent VectorStore, add to it, and get a reference to it later, in another script?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"The user wants to know how to create a persistent Milvus vector store using LangChain, add documents to it, and load the existing vector store in a separate script.\",\n  \"key_terms\": [\n    \"Milvus\",\n    \"Milvus.from_documents\",\n    \"VectorStore\",\n    \"OpenAIEmbeddings\",\n    \"connection_args\"\n  ],\n  \"rewritten_query\": \"How to create a persistent Milvus vector store in LangChain using Milvus.from_documents, add data to it, and load an existing Milvus collection in a separate script.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 592,
+  "completion_tokens": 142,
+  "latency_s": 14.552,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:26:13+00:00"
+}

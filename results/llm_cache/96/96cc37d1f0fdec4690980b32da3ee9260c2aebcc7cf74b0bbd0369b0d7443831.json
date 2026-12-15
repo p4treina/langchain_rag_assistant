@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nPromptTemplate Validation in ConversationChain\n\nBeen stuck on trying to add variables to the prompt. template using this example from Langchain Docs as a starting point.\nValidationError: 1 validation error for ConversationChain __root__ Got unexpected prompt input variables. The prompt expects ['history', 'input', 'daily_context'], but got ['history'] as inputs from memory, and input as the normal input key. (type=value_error\n\nAny suggestions here to get past the validation?\ndaily_context = \"It is a Saturday, the office is open.\"\n\ntemplate = \"\"\"You are Jane's Boss.  \n\nHere is some context about today: {daily_context}\n\nCurrent conversation:\n{history}\nJane: {input}\nAI:\"\"\"\nPROMPT = PromptTemplate(input_variables=[ \"history\", \"input\", \"daily_context\"], template=template)\n\nllm = OpenAI(temperature=0.4, model=\"gpt-3.5-turbo-instruct\")\nconversation = ConversationChain(\n prompt=PROMPT,\n llm=llm,\n verbose=True,\n memory=ConversationBufferMemory(),\n)\n\n===\n\nReference answer:\nWhen the context is available at this point you can prepopulate the prompt like so:\nPROMPT = PromptTemplate.from_template(template).partial(daily_context=daily_context)\n\nfrom_template is the recommended way to instantiate a prompt, which saves you from specifying input variables.\n\n===\n\nNuggets:\n1. The ValidationError arises from a mismatch between expected and provided input variables in the prompt.\n2. Use `PromptTemplate.from_template(template)` to instantiate the prompt.\n3. Use the `partial` method to prepopulate the prompt with the `daily_context` variable.\n\n===\n\nCandidate answer:\nTo resolve the validation error, ensure that all prompt input variables are accounted for. `ConversationChain` expects the prompt variables to consist of the memory keys plus the `input_key` [langchain/libs/langchain/langchain/chains/conversation/base.py_0_5550]. By default, `ConversationBufferMemory` uses `history` as its memory key and does not provide `daily_context`. You can pass additional static or dynamic inputs via extra inputs during chain invocation, or configure your memory/inputs accordingly."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 2,\n  \"rationale\": \"The candidate explains why the error occurs, but completely misses the standard solution of using .partial() to prepopulate the variable, which was the focus of the reference answer.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 824,
+  "completion_tokens": 138,
+  "latency_s": 1.009,
+  "cached": false
+ },
+ "created_at": "2026-12-15T11:02:38+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nPassing multiple arguments during langchain chain.invoke()\n\nI am experimenting with a langchain chain by passing multiple arguments.\nHere is a scenario:\nTEMPLATE = \"\"\"Task: Generate Cypher statement to query a graph database.\nInstructions:\nUse only the provided relationship types and properties in the schema.\nDo not use any other relationship types or properties that are not provided.\n\nYou are also provided with contexts to generate cypher queries. These contexts are the node ids from the Schema.\n{schema}\n\nSome examples of contexts:\n{context}\n\nThe question is:\n{question}\"\"\"\n\nprompt = PromptTemplate.from_template(template=TEMPLATE)\nchain = (\n    {\n     \"schema\": schema,\n     \"context\": vector_retriever_chain | extract_relevant_docs, \n     \"question\": RunnablePassthrough()\n    }\n    | prompt\n)\nchain.invoke(\"my question?\")\n\nIn this chain, I am getting some context from a vector retriever which I am passing to a function called extract_relevant_docs() that will parse the result and get format I want.\nThe tricky part here is the variable 'schema' which I also want to supply to design my prompt. How can I pass these variables during the chain.invoke().\nThank you"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Learn how to pass multiple arguments and static variables like schema alongside dynamic retriever outputs to a LangChain chain invoke method.\",\n  \"key_terms\": [\n    \"chain.invoke\",\n    \"PromptTemplate\",\n    \"RunnablePassthrough\",\n    \"RunnableParallel\",\n    \"RunnableMap\"\n  ],\n  \"rewritten_query\": \"How to pass multiple arguments and static variables like schema along with a retriever in LangChain chain invoke using PromptTemplate and RunnablePassthrough\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 503,
+  "completion_tokens": 116,
+  "latency_s": 1.198,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:25:26+00:00"
+}

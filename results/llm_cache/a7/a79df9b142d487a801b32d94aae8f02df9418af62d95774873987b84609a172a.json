@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nValidationError: 1 validation error for StructuredTool\n\nI was getting an error when trying to use a Pydantic schema as an args_schema parameter value on a @tool decorator, following the DeepLearning.AI course.\nMy code was:\nfrom pydantic import BaseModel, Field\n\nclass SearchInput(BaseModel):\n    query: str = Field(description=\"Thing to search for\")\n\n@tool(args_schema=SearchInput)\ndef search(query: str) -> str:\n    \"\"\"Searches for weather online\"\"\"\n    return \"21c\"\n\nAnd was getting this error:\nValidationError: 1 validation error for StructuredTool\nargs_schema subclass of BaseModel expected (type=type_error.subclass; expected_class=BaseModel)\n\n===\n\nReference answer:\nDowngrading to pydantic 1.10.10 worked for me.\nAdd pydantic==1.10.10 to your requirements.txt and install it with pip install -r requirements.txt\nor with the command pip install pydantic==1.10.10\n\n===\n\nNuggets:\n1. The error is related to using a Pydantic schema as an `args_schema` parameter in a `@tool` decorator.\n2. The solution involves downgrading Pydantic to version 1.10.10.\n3. Instructions for downgrading include adding `pydantic==1.10.10` to `requirements.txt` and installing it, or using the command `pip install pydantic==1.10.10`.\n\n===\n\nCandidate answer:\nWhen initializing `BaseTool` or related structures (like `StructuredTool`), `args_schema` is validated to ensure it is a subclass of Pydantic's `BaseModel` [langchain/libs/core/langchain_core/tools/base.py_10557_19669]. If a validation error occurs stating `args_schema subclass of BaseModel expected`, it is often due to version mismatches or namespace differences between Pydantic v1 and v2 (e.g., mixing `pydantic.BaseModel` and `pydantic.v1.BaseModel`), because `BaseTool` expects a subclass of the appropriate `BaseModel` class [langchain/libs/core/langchain_core/tools/base.py_10557_19669]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 2,\n  \"rationale\": \"The candidate explains why the error occurs (Pydantic v1 vs v2 mismatches), but fails to provide the actual solution of downgrading to Pydantic 1.10.10.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 859,
+  "completion_tokens": 146,
+  "latency_s": 0.953,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:44:44+00:00"
+}

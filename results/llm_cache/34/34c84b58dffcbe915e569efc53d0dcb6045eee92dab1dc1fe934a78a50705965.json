@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nChromadb from_documents function giving error\n\nThe following function was working till a few days ago but now gives this error:\nValueError: Expected EmbeddingFunction._call_ to have the following signature: odict_keys(['self', 'input']), got odict_keys(['args', 'kwargs']) Please see https://docs.trychroma.com/embeddings for details of the EmbeddingFunction interface. Please note the recent change to the EmbeddingFunction interface: https://docs.trychroma.com/migration#migration-to-0416---november-7-2023\nI am not sure what changes are necessary to work with this.\n` def create_chromadb(link): \n    embedding_function = SentenceTransformerEmbeddings(model_name=\"all-MiniLM-L6-v2\")\n    loader = TextLoader(link)\n    documents = loader.load()\n    \n    # Split the documents into chunks (no changes needed here)\n    text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=500)\n    chunks = text_splitter.split_documents(documents)\n    \n    # Update for new EmbeddingFunction definition\n    # D is set to the type of documents (Text in this case)\n    D = Union[str, List[str]]  # Adjust based on your document format (single string or list of strings)\n    embedding_function: EmbeddingFunction[D] = embedding_function\n    \n    # Initialize Chroma with the embedding function and persist the database\n    db = Chroma.from_documents(chunks, embedding_function, ids=None, collection_name=\"langchain\", persist_directory=\"./chroma_db\")\n    db.persist()\n    print(f\"Saved {len(chunks)} chunks\")\n    \n    return db`\n\ndocs.trychroma.com/migration#migration-to-0416---november-7-2023"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve the ValueError caused by the updated Chroma EmbeddingFunction interface signature when using SentenceTransformerEmbeddings with Chroma.from_documents in LangChain.\", \"key_terms\": [\"Chroma\", \"from_documents\", \"EmbeddingFunction\", \"SentenceTransformerEmbeddings\", \"ValueError\", \"Expected EmbeddingFunction._call_ to have the following signature\"], \"rewritten_query\": \"LangChain Chroma from_documents raises ValueError Expected EmbeddingFunction._call_ to have the following signature when using SentenceTransformerEmbeddings\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 658,
+  "completion_tokens": 105,
+  "latency_s": 1.035,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:48:22+00:00"
+}

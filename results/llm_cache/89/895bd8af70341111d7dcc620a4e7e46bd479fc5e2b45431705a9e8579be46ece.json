@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to release memory correctly in streamlit app?\n\nRecently, while developing a Streamlit app, the app frequently crashes and requires manual rebooting.\nAfter spending some time, I identified the issue as \"exceeding RAM\". The free version of RAM is only 1GB, and my app easily surpasses this limit when multiple users are using it simultaneously.\nApplication of the App\n\nUsing langchain to build a document GPT.\nUsers upload PDFs and start asking questions.\n\nMain Problematic Code\nComplete code from Github\napp.py\nmodel = None\n\ndoc_container = st.container()\nwith doc_container:\n    # when user upload pdf base on upload_and_process_pdf()\n    # the create_doc_gpt() can execute successfully\n    docs = upload_and_process_pdf()\n    model = create_doc_gpt(docs)\n    del docs\n    st.write('---')\n\ndef create_doc_gpt(docs):\n    if not docs:\n        return\n\n    ... instance docGPT which will use HuggingFaceEmbedding\n\nWhat I've Tried\nI attempted to identify where the issue in the code lies and whether optimization is possible. I conducted the following experiments:\n\nUsed Windows Task Manager's detailed view.\n\nExecuted the app (streamlit run app.py) and simultaneously identified its PID, observing memory usage.\n\nWhen opening the app, memory usage occupied 150,000 KB.\n\nBased on the simplified code above, after uploading a PDF, the docGPT instance (my model) is instantiated. At this point, memory rapidly spikes to 1,000,000 KB. I suspect this is due to HuggingFaceEmbedding causing this. (When I switched to a lighter embedding, memory decreased significantly)\n\nSince memory's main source is the model instance, but when I re-upload the same PDF, memory increases again to 1,750,000 KB. This seems like two models are occupying memory.\n\nAdditionally, I have attempted to repeatedly upload the same PDF on my app. After uploading the 8000KB file approximately 4 times, the app crashes.\n\n\nQuestion\nHow should I correctly release the initially instantiated model?\nIf I use st.cache_resource to decorate create_doc_gpt(docs), I have a few points of confusion as follows:\n\nWhen the same user uploads the first PDF, the embedding is performed, and the model is returned. At this point, does the app create a cache and occupy memory? If the user uploads a new PDF again, will the app go through embedding and returning the model, creating a new cache and occupying memory again?\n\nIf the assumption in #1 is correct, can I use the ttl and max_entries parameters to avoid excessive caching?\n\nIf the assumptions in #1 and #2 are correct, when there are two users simultaneously, and my max_entries is set to 2, will the cached models they create be counted separately?\n\n\n\nI'm unsure if this type of question is appropriate to ask here. If it's against the rules, I'm willing to delete the post and seek help elsewhere."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Learn how to correctly release memory and clear cached LangChain model resources in a Streamlit application to prevent RAM overflow.\",\n  \"key_terms\": [\n    \"streamlit\",\n    \"st.cache_resource\",\n    \"HuggingFaceEmbedding\",\n    \"langchain\",\n    \"cache_resource\"\n  ],\n  \"rewritten_query\": \"how to correctly release memory and manage cache using st.cache_resource for HuggingFaceEmbedding and langchain models in a streamlit app to prevent out of memory crashes\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 899,
+  "completion_tokens": 125,
+  "latency_s": 6.73,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:16:29+00:00"
+}

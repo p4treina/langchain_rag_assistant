@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nThe completion operation does not work with the specified model, gpt-4\n\nI have this LangChain code for answering questions by getting similar docs from the vector store and using llm to get the answer of the query:\nllm_4 = AzureOpenAI(\n        # temperature=0,\n        api_version= os.environ['OPENAI_API_VERSION_4'], \n        openai_api_key= os.environ['AZURE_OPENAI_API_KEY_4'], \n\n        deployment_name=\"gpt4-deploy\",\n        # model_name=\"gpt4-o\",\n        azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT_4']\n    )\n\n    llm_3 = AzureOpenAI(\n        # temperature=0,\n        api_version= os.environ['OPENAI_API_VERSION_3'], \n        openai_api_key= os.environ['AZURE_OPENAI_API_KEY_3'], \n\n        deployment_name=\"test-deployment\", \n        # deployment_name=\"gpt-16k-deployment\",\n        # model_name=\"gpt-3.5-turbo-16k\",\n\n        azure_endpoint=os.environ['AZURE_OPENAI_ENDPOINT_3']\n    )\n\n    response=get_answer(relavant_docs, user_input, llm_4)\n\n...\n#Create embeddings instance\ndef create_embeddings():\n    #embeddings = OpenAIEmbeddings()\n    embeddings = SentenceTransformerEmbeddings(model_name=\"all-MiniLM-L6-v2\")\n    # embeddings = SentenceTransformerEmbeddings(model_name=\"text-davinci-003\") \n    return embeddings\n\n\ndef get_answer(docs, user_input, llm=None):\n    if llm:\n        chain = load_qa_chain(llm, chain_type=\"stuff\")\n    else:\n        chain = load_qa_chain(OpenAI(), chain_type=\"stuff\")\n\n    with get_openai_callback() as cb:\n        response = chain.run(input_documents=docs, question=user_input)\n    return response\n\nIt's working with gpt3, but with gpt4 getting:\n\nBadRequestError: Error code: 400 - {'error': {'code': 'OperationNotSupported', 'message': 'The completion operation does not work with the specified model, gpt-4. Please choose different model and try again. You can learn more about which models can be used with each operation here: https://go.microsoft.com/fwlink/?linkid=2197993.'}}\n\nI tried what was suggested by these similar issues:\nHow to use the new gpt-3.5-16k model with langchain?\nI am trying to make a docs question answering program with AzureOpenAI and Langchain\nBut I still didn't figure out how to solve it!"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve Azure OpenAI BadRequestError when using AzureOpenAI completion class with a chat model like gpt-4 instead of AzureChatOpenAI.\", \"key_terms\": [\"AzureOpenAI\", \"AzureChatOpenAI\", \"BadRequestError\", \"OperationNotSupported\", \"gpt-4\", \"load_qa_chain\"], \"rewritten_query\": \"LangChain AzureOpenAI BadRequestError OperationNotSupported when using gpt-4 model with completion endpoint instead of AzureChatOpenAI chat endpoint\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 881,
+  "completion_tokens": 110,
+  "latency_s": 2.83,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:26:42+00:00"
+}

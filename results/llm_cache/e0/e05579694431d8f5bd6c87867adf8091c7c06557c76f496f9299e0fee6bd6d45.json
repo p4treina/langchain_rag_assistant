@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to specify Nested JSON using Langchain\n\nI am using StructuredParser of Langchain library. I am getting flat dictionary from parser. Please guide me to get a list of dictionaries from output parser.\nPROMPT_TEMPLATE = \"\"\" \nYou are an android developer. \nParse this error message and provide me identifiers & texts mentioend in error message. \n--------\nError message is {msg}\n--------\n{format_instructions}\n\"\"\"\n\ndef get_output_parser():\n    missing_id = ResponseSchema(name=\"identifier\", description=\"This is missing identifier.\")\n    missing_text = ResponseSchema(name=\"text\", description=\"This is missing text.\")\n\n    response_schemas = [missing_id, missing_text]\n    output_parser = StructuredOutputParser.from_response_schemas(response_schemas)\n    return output_parser\n\n\ndef predict_result(msg):\n    model = ChatOpenAI(open_api_key=\"\", openai_api_base=\"\", model=\"llama-2-70b-chat-hf\", temperature=0, max_tokens=2000)\n    output_parser = get_output_parser()\n    format_instructions = output_parser.get_format_instructions()\n    \n    prompt = ChatPromptTemplate.from_template(template=PROMPT_TEMPLATE)\n    message = prompt.format_messages(msg=msg, format_instructions=format_instructions)\n    response = model.invoke(message)\n\n    response_as_dict = output_parser.parse(response.content)\n    print(response_as_dict)\n\n\npredict_result(\"ObjectNotFoundException AnyOf(AllOf(withId:identifier1, withText:text1),AllOf(withId:identifier2, withText:text1),AllOf(withId:identifier3, withText:text1))\")\n\nThe output I get is\n{\n    \"identifier\":\"identifier1\",\n    \"text\":\"text1\"\n}\n\n\nExpected output is\n[\n    {\n        \"identifier\":\"identifier1\",\n        \"text\":\"text1\"\n    },\n    {\n        \"identifier\":\"identifier2\",\n        \"text\":\"text1\"\n    },\n    {\n        \"identifier\":\"identifier3\",\n        \"text\":\"text1\"\n    }\n]\n\nHow to specify such nested JSON in OutputParser"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"How to use LangChain output parsers to get a list of dictionaries or nested JSON structures instead of a single flat dictionary.\", \"key_terms\": [\"StructuredOutputParser\", \"ResponseSchema\", \"JsonOutputParser\", \"PydanticOutputParser\", \"ChatOpenAI\"], \"rewritten_query\": \"LangChain StructuredOutputParser list of dictionaries nested JSON output schema PydanticOutputParser\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 743,
+  "completion_tokens": 90,
+  "latency_s": 5.889,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:22:34+00:00"
+}

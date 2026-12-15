@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhy is it possible to use OpenAI Embeddings together with Anthropic Claude Model?\n\nI built a QnA App with Flowise.\nUntil now I used the ChatOpenAI node together with the OpenAI Embeddings.\nToday, I wanted to try the Anthropic Claude LLM, but couldnt find specific Anthropic Embeddings. So, curiously, I used the OpenAI Embeddings just to see what would happen.\nI expected the response to not work, or to be complete gibberish because I thought Embeddings were model specific?\nBut facscinatingly I got a perfect response.\nCan someone please explain how this is possible? I thought embeddings had to be learned model specificaly? My complete understanding of embeddings is shattered.\nThis is my Flowise chatflow:\n\nEdit:\nIs it possible, that the documents are embedded by openai, and my prompts are also embedded with openai, to retrieve the texts with highest similarity? Then the texts and my prompt are both passed to claude?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Explain why OpenAI embeddings can be used together with Anthropic Claude in a QnA RAG pipeline, and clarify whether embeddings are model-specific.\",\n  \"key_terms\": [\n    \"OpenAIEmbeddings\",\n    \"Anthropic\",\n    \"ChatAnthropic\",\n    \"Flowise\",\n    \"embeddings\",\n    \"vector store\",\n    \"retrieval QA\"\n  ],\n  \"rewritten_query\": \"Explain how OpenAIEmbeddings can be used with Anthropic Claude models in a RAG question answering application and whether vector embeddings are model specific.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 438,
+  "completion_tokens": 137,
+  "latency_s": 4.499,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:22:52+00:00"
+}

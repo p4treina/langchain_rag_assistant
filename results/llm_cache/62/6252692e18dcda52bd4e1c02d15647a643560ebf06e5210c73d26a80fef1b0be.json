@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nPermissionError while executing langchain with AzureOpenAI\n\nI'm working with AzureOpenAI and langchain, constantly getting hit by PermissionError. This mostly could be due to the proxy, but can someone please check the code --\nfrom langchain.llms import OpenAI, AzureOpenAI\nfrom langchain.prompts import PromptTemplate\nfrom langchain.chains import LLMChain\n\nllm = AzureOpenAI(openai_api_type=\"\", openai_api_base=\"\", deployment_name=\"\", model_name=\"\", openai_api_key=\"\", openai_api_version=\"\")\n\ntemplate = \"\"\"\"\nTranslate the following text from {source_lang} to {dest_lang}: {source_text}\n\"\"\"\n\nprompt_name = PromptTemplate(input_variables=[\"source_lang\", \"dest_lang\", \"source_text\"], template=template)\nchain = LLMChain(llm=llm, prompt=prompt_name)\n\nchain.predict(source_lang=\"English\", dest_lang=\"Spanish\", source_text=\"How are you?\")\n\nchain(inputs={\"source_lang\": \"English\", \"dest_lang\": \"Spanish\", \"source_text\": \"How are you\"})\n\nI also tried the additional openai_proxy parameter without much luck."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve PermissionError when executing AzureOpenAI with LangChain LLMChain and configure proxy settings correctly.\", \"key_terms\": [\"AzureOpenAI\", \"LLMChain\", \"openai_proxy\", \"langchain.llms.AzureOpenAI\", \"PermissionError\"], \"rewritten_query\": \"LangChain AzureOpenAI LLMChain raises PermissionError when using openai_proxy or making requests with langchain.llms.AzureOpenAI\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 493,
+  "completion_tokens": 95,
+  "latency_s": 3.023,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:58+00:00"
+}

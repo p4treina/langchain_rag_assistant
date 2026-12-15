@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nUsing locally deployed llm with langchain's openai llm wrapper\n\nI have deployed llm model locally which follows openai api schema. As it's endpoint follows openai schema, I don't want to write separate inference client.\nIs there any way we can utilize existing openai wrapper by langchain to do inference for my localhost model.\nI checked there is a openai adapter by langchain, but it seems like it require provider, which again I have to write separate client.\nOverall goal it to not write any redundant code as it's already been maintained by langchain and may change with time. We can modify our api wrt openai and it works out of the box.\nYour suggestion is appreciated.\n\n===\n\nReference answer:\nIt turns out you can utilize existing ChatOpenAI wrapper from langchain and update openai_api_base with the url where your llm is running which follows openai schema, add any dummy value to openai_api_key can be any random string but is necessary as they have validation for this and finally set model_name to whatever model you've deployed.\nRest other params are same as what you'll set in openai, if you want you can set it.\nfrom langchain_community.chat_models import ChatOpenAI\n\nllm = ChatOpenAI(\n        openai_api_base=\"http://<host-ip>:<port>/<v1>\",\n        openai_api_key=\"dummy_value\",\n        model_name=\"model_deployed\")\n\n===\n\nNuggets:\n1. Use the `ChatOpenAI` wrapper from Langchain for inference with a locally deployed LLM.\n2. Configure `openai_api_base` with the URL of the local LLM endpoint that follows the OpenAI schema.\n3. Use a dummy value for `openai_api_key` to satisfy validation requirements.\n4. Specify `model_name` as the name of the deployed model.\n\n===\n\nCandidate answer:\nYes, you can use existing OpenAI-compatible wrappers or classes provided by LangChain. For example, classes like `LocalAIEmbeddings` support pointing to a local service endpoint by specifying `openai_api_base` and an API key (which can be a random string if not strictly required) [langchain/libs/community/langchain_community/embeddings/localai.py_3814_12241]. Similarly, integrations like `OctoAIEndpoint` provide OpenAI-compatible LLM endpoints where you can set the base URL and token [langchain/libs/community/langchain_community/llms/octoai_endpoint.py_0_3877]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"partial\"}, {\"n\": 2, \"verdict\": \"covered\"}, {\"n\": 3, \"verdict\": \"covered\"}, {\"n\": 4, \"verdict\": \"missing\"}], \"score\": 2, \"rationale\": \"The candidate mentions OpenAI-compatible wrappers in general and configuring api_base, but talks about specific integrations like LocalAIEmbeddings and OctoAIEndpoint instead of the standard ChatOpenAI wrapper with custom base URL as requested.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 885,
+  "completion_tokens": 120,
+  "latency_s": 0.622,
+  "cached": false
+ },
+ "created_at": "2026-12-15T11:00:01+00:00"
+}

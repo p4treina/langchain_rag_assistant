@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nImportError: cannot import name 'SQLDatabaseChain' from 'langchain'\n\nAfter installing pip install langchain-experimental I have tried:\nfrom langchain_experimental.sql_database import SQLDatabase\n\nBut it does not work. The code is as follows:\n# 1. Load db with  langchain\nfrom langchain.sql_database import SQLDatabase\ndb = SQLDatabase.from_uri(\"sqlite:////python/chatopenai/ecommerce.db\")\n\n# 2. Import APIs\nimport a_env_vars\nimport os\nos.environ[\"OPENAI_API_KEY\"] = a_env_vars.OPENAI_API_KEY\n\n# 3. Create LLM\nfrom langchain.chat_models import ChatOpenAI\nllm = ChatOpenAI(temperature=0,model_name='gpt-3.5-turbo')\n\n# 4. Create chain\nfrom langchain import SQLDatabaseChain\ncadena = SQLDatabaseChain(llm = llm, database = db, verbose=False)\n\nAnd the error is:\nImportError: cannot import name 'SQLDatabaseChain' from 'langchain' (C:\\Users\\jcarr\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\langchain\\__init__.py) Traceback: File \"C:\\Users\\jcarr\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\streamlit\\runtime\\scriptrunner\\script_runner.py\", line 534, in _run_script\n    exec(code, module.__dict__) File \"C:\\python\\chatOpenAI\\c_front_end.py\", line 3, in <module>\n    import b_backend File \"C:\\python\\chatOpenAI\\b_backend.py\", line 15, in <module>\n    from langchain import SQLDatabaseChain\n\nThis is after doing the same with \"langchain.sql_database\"."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve ImportError when trying to import SQLDatabaseChain and SQLDatabase from langchain or langchain_experimental in recent versions of LangChain.\",\n  \"key_terms\": [\n    \"SQLDatabaseChain\",\n    \"SQLDatabase\",\n    \"langchain_experimental\",\n    \"ImportError\",\n    \"cannot import name\"\n  ],\n  \"rewritten_query\": \"ImportError cannot import name SQLDatabaseChain from langchain how to import SQLDatabaseChain and SQLDatabase using langchain or langchain_experimental\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 653,
+  "completion_tokens": 119,
+  "latency_s": 0.785,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:46:51+00:00"
+}

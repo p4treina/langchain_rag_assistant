@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to use a Llama model with langchain? It gives an error: Pipeline cannot infer suitable model classes from: <model_name> - HuggingFace\n\nfinetuned a model (https://huggingface.co/decapoda-research/llama-7b-hf) using peft and lora and saved as https://huggingface.co/lucas0/empath-llama-7b. Now im getting Pipeline cannot infer suitable model classes from when trying to use it along with with langchain and chroma vectordb:\nfrom langchain.embeddings import HuggingFaceHubEmbeddings\nfrom langchain import PromptTemplate, HuggingFaceHub, LLMChain\nfrom langchain.chains import RetrievalQA\nfrom langchain.prompts import PromptTemplate\nfrom langchain.vectorstores import Chroma\n\nrepo_id = \"sentence-transformers/all-mpnet-base-v2\"\nembedder = HuggingFaceHubEmbeddings(\n    repo_id=repo_id,\n    task=\"feature-extraction\",\n    huggingfacehub_api_token=\"XXXXX\",\n)\ncomments = [\"foo\", \"bar\"]\nembeddings = embedder.embed_documents(texts=comments)\ndocsearch = Chroma.from_texts(comments, embedder).as_retriever()\n#docsearch = Chroma.from_documents(texts, embeddings)\n\nllm = HuggingFaceHub(repo_id='lucas0/empath-llama-7b', huggingfacehub_api_token='XXXXX')\nqa = RetrievalQA.from_chain_type(llm=llm, chain_type=\"stuff\", retriever=docsearch, return_source_documents=False)\n\nq = input(\"input your query:\")\nresult = qa.run(query=q)\n\nprint(result[\"result\"])\n\n\nis anyone able to tell me how to fix this? Is it an issue with the model card? I was facing issues with the lack of the config.json file and ended up just placing the same config.json as the model I used as base for the lora fine-tuning. Could that be the origin of the issue? If so, how to generate the correct config.json without having to get the original llama weights?\nAlso, is there a way of loading several sentences into a custom HF model (not only OpenAi, as the tutorial show) without using vector dbs?\nThanks!\n\nThe same issue happens when trying to run the API on the model's HF page:"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Debug HuggingFaceHub LLM integration in LangChain raising Pipeline cannot infer suitable model classes error when using a fine-tuned LLaMA model from Hugging Face.\", \"key_terms\": [\"HuggingFaceHub\", \"RetrievalQA\", \"Chroma\", \"Pipeline cannot infer suitable model classes from\", \"repo_id\", \"lucs0/empath-llama-7b\"], \"rewritten_query\": \"LangChain HuggingFaceHub LLM Pipeline cannot infer suitable model classes error when using fine-tuned LLaMA model repository id\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 764,
+  "completion_tokens": 124,
+  "latency_s": 0.975,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:21+00:00"
+}

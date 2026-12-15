@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to see the Embedding of the documents with Chroma (or any other DB) saved in Lang Chain?\n\nI can see everything but the Embedding of the documents when I used Chroma with Langchain and OpenAI embeddings. It always show me None for that\nHere is the code:\nfor db_collection_name in tqdm([\"class1-sub2-chap3\", \"class2-sub3-chap4\"]):\n    documents = []\n    doc_ids = []\n\n    for doc_index in range(3):\n        cl, sub, chap = db_collection_name.split(\"-\")\n        content = f\"This is {db_collection_name}-doc{doc_index}\"\n        doc = Document(page_content=content, metadata={\"chunk_num\": doc_index, \"chapter\":chap, \"class\":cl, \"subject\":sub})\n        documents.append(doc)\n        doc_ids.append(str(doc_index))\n\n\n    # # Initialize a Chroma instance with the original document\n    db = Chroma.from_documents(\n         collection_name=db_collection_name,\n         documents=documents, ids=doc_ids,\n         embedding=embeddings, \n         persist_directory=\"./data\")\n    \n     db.persist()\n\nwhen I do db.get(), I see everything as expected except embedding is None.\n{'ids': ['0', '1', '2'],\n 'embeddings': None,\n 'documents': ['This is class1-sub2-chap3-doc0',\n  'This is class1-sub2-chap3-doc1',\n  'This is class1-sub2-chap3-doc2'],\n 'metadatas': [{'chunk_num': 0,\n   'chapter': 'chap3',\n   'class': 'class1',\n   'subject': 'sub2'},\n  {'chunk_num': 1, 'chapter': 'chap3', 'class': 'class1', 'subject': 'sub2'},\n  {'chunk_num': 2, 'chapter': 'chap3', 'class': 'class1', 'subject': 'sub2'}]}\n\nMy embeddings is also working fine as it returns:\nlen(embeddings.embed_documents([\"EMBED THIS\"])[0])\n>> 1536\n\nalso, in my ./data directory I have Embedding file as chroma-embeddings.parquet\n\nI tried the example with example given in document but it shows None too\n# Import Document class\nfrom langchain.docstore.document import Document\n\n# Initial document content and id\ninitial_content = \"This is an initial document content\"\ndocument_id = \"doc1\"\n\n# Create an instance of Document with initial content and metadata\noriginal_doc = Document(page_content=initial_content, metadata={\"page\": \"0\"})\n\n# Initialize a Chroma instance with the original document\nnew_db = Chroma.from_documents(\n    collection_name=\"test_collection\",\n    documents=[original_doc],\n    embedding=OpenAIEmbeddings(),  # using the same embeddings as before\n    ids=[document_id],\n)\n\nHere also new_db.get() gives me None"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Understand why Chroma.get() in LangChain returns None for embeddings when querying stored documents.\", \"key_terms\": [\"Chroma\", \"Chroma.get\", \"from_documents\", \"OpenAIEmbeddings\", \"embeddings\"], \"rewritten_query\": \"LangChain Chroma vectorstore get method returns None for embeddings when querying db.get() or collection.get()\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 923,
+  "completion_tokens": 81,
+  "latency_s": 0.995,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:55+00:00"
+}

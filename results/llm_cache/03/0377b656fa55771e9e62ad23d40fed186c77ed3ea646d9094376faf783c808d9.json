@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow can I limit sourceDocs in langchain + pinecone response in JS?\n\nI'm using langchain with pinecode, it gives me 4 sourceDocs but I want only most relevant 1 sourceDoc.\nI'm using javascript and don't know where to put top_k in code.\nHere's my code\nexport const makeChain = (vectorStore) => {\n  const model = new OpenAI({\n    temperature: 0\n    modelName: 'gpt-3.5-turbo', \n  });\n\n  const chain = ConversationalRetrievalQAChain.fromLLM(\n    model,\n    vectorStore.asRetriever(),\n    {\n      qaTemplate: QA_PROMPT,\n      questionGeneratorTemplate: CONDENSE_PROMPT,\n      returnSourceDocuments: true,\n    }\n  );\n  return chain;\n};\n\n/* create vectorStore*/\n    const vectorStore = await PineconeStore.fromExistingIndex(\n      new OpenAIEmbeddings({}),\n      {\n        pineconeIndex: index,\n        textKey: 'text',\n        namespace: PINECONE_NAME_SPACE, //namespace comes from your config folder\n      }\n    );\n\n    //create chain\n    const chain = makeChain(vectorStore);\n    //Ask a question using chat history\n    const response = await chain.call({\n      question: sanitizedQuestion,\n      chat_history: history || [],\n    });\n    ```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Limit the number of source documents returned by a ConversationalRetrievalQAChain using a Pinecone vector store in LangChain.js by configuring topK.\", \"key_terms\": [\"ConversationalRetrievalQAChain\", \"vectorStore.asRetriever()\", \"PineconeStore\", \"topK\", \"returnSourceDocuments\"], \"rewritten_query\": \"LangChain JS ConversationalRetrievalQAChain limit source documents topK pinecone vectorStore asRetriever\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 550,
+  "completion_tokens": 100,
+  "latency_s": 1.577,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:28+00:00"
+}

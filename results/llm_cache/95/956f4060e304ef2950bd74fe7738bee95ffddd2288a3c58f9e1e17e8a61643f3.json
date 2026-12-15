@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhat arguments does langchain.memory.BlockchainMemory take to store conversation history on Ethereum?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Find the initialization arguments and parameters for BlockchainMemory in LangChain to store conversation history on Ethereum.\",\n  \"key_terms\": [\n    \"langchain.memory.BlockchainMemory\",\n    \"BlockchainMemory\"\n  ],\n  \"rewritten_query\": \"langchain.memory.BlockchainMemory initialization arguments constructor parameters store conversation history Ethereum\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 249,
+  "completion_tokens": 86,
+  "latency_s": 6.317,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:55:58+00:00"
+}

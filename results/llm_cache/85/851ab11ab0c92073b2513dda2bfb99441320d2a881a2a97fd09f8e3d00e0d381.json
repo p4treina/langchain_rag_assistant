@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nUsing langchain for text to SQL using custom llm API\n\nI am trying to use my llama2 model (exposed as an API using ollama). I want to chat with the llama agent and query my Postgres db (i.e. generate text to sql). I was able to find langchain code that uses open AI to do this. However, I am unable to find anything out there which fits my situation.\nAny pointers will be of great help.\nCode with openai\n# Create connection to postgres\nimport psycopg2  # Import the library\n\ndatabase = 'postgres'\nusername = 'postgres'\npassword = 'password'\nserver = 'localhost'\nport = '5432'\n\n# Establish the connection\nconn = psycopg2.connect(\n    dbname=database,\n    user=username,\n    password=password,\n    host=server,\n    port=port\n)\n\ndb = SQLDatabase.from_uri(\n    \"postgresql://postgres:password@localhost:5432/postgres\")\ntoolkit = SQLDatabaseToolkit(db=db, llm=OpenAI(temperature=0))\n\nagent_executor = create_sql_agent(\n    llm=OpenAI(temperature=0),\n    toolkit=toolkit,\n    verbose=True,\n    agent_type=AgentType.ZERO_SHOT_REACT_DESCRIPTION,\n)\n\nagent_executor.run(\"Describe the transaction table\")\n\nI want to make the above code work for my llama2 model exposed via an API at localhost:11434/api/generate\n\n===\n\nReference answer:\nLoad your llm like mentioned here https://python.langchain.com/docs/integrations/llms/ollama\nand then use that inplace of openai. You'll most probably have to change the prompts to fit llama2 desired format\n\n===\n\nNuggets:\n1. Load the Llama2 model using the method described in the Langchain documentation for Ollama integrations.\n2. Replace the OpenAI component in the existing code with the Llama2 model.\n3. Adjust the prompts to fit the Llama2 model's desired format.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain enough information to answer how to configure LangChain to use a custom Llama2 model exposed via Ollama API (`localhost:11434/api/generate`) for text-to-SQL tasks."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}, {\"n\": 3, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate gave a canned refusal response instead of answering the question.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 841,
+  "completion_tokens": 75,
+  "latency_s": 1.654,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:37:22+00:00"
+}

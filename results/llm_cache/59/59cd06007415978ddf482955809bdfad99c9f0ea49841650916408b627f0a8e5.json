@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nChroma database embeddings = none when using get()\n\nI am a brand new user of Chroma database (and the associate python libraries).\nWhen I call get on a collection, embeddings is always none, even if embeddings are explicitly set/defined when adding documents to a collection (so it can't be an issue with generating the embeddings - I don't think).\nFor the following code (Python 3.10, chromadb 0.3.26), I expected to see a list of embeddings in the returned dictionary, but it is none.\nimport chromadb\n\nchroma_client = chromadb.Client()\ncollection = chroma_client.create_collection(name=\"my_collection\")\ncollection.add(\n    embeddings=[[1.2, 2.3, 4.5], [6.7, 8.2, 9.2]],\n    documents=[\"This is a document\", \"This is another document\"],\n    metadatas=[{\"source\": \"my_source\"}, {\"source\": \"my_source\"}],\n    ids=[\"id1\", \"id2\"]\n)\n\nprint(collection.get())\n\nOutput:\n{'ids': ['id1', 'id2'], 'embeddings': None, 'documents': ['This is a document', 'This is another document'], 'metadatas': [{'source': 'my_source'}, {'source': 'my_source'}]}\n\nThe same issue does not occur when using query instead of get:\nprint(collection.query(query_embeddings=[[1.2, 2.3, 4.4]], include=[\"embeddings\"]))\n\nOutput:\n{'ids': [['id1', 'id2']], 'embeddings': [[[1.2, 2.3, 4.5], [6.7, 8.2, 9.2]]], 'documents': None, 'metadatas': None, 'distances': None}\n\nThe same issue occurs when using langchain wrappers.\nAny ideas, friends? :-)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Find out why Chroma collection get() method returns None for embeddings by default and how to include embeddings in the returned results.\", \"key_terms\": [\"chromadb\", \"collection.get()\", \"collection.query()\", \"include\", \"embeddings\"], \"rewritten_query\": \"chromadb collection get returns None for embeddings how to include embeddings in collection get method results python\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 661,
+  "completion_tokens": 86,
+  "latency_s": 4.542,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:13:46+00:00"
+}

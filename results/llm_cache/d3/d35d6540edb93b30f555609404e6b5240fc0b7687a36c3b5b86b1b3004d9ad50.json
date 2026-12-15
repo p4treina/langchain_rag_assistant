@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nPermissionError while executing langchain with AzureOpenAI\n\nI'm working with AzureOpenAI and langchain, constantly getting hit by PermissionError. This mostly could be due to the proxy, but can someone please check the code --\nfrom langchain.llms import OpenAI, AzureOpenAI\nfrom langchain.prompts import PromptTemplate\nfrom langchain.chains import LLMChain\n\nllm = AzureOpenAI(openai_api_type=\"\", openai_api_base=\"\", deployment_name=\"\", model_name=\"\", openai_api_key=\"\", openai_api_version=\"\")\n\ntemplate = \"\"\"\"\nTranslate the following text from {source_lang} to {dest_lang}: {source_text}\n\"\"\"\n\nprompt_name = PromptTemplate(input_variables=[\"source_lang\", \"dest_lang\", \"source_text\"], template=template)\nchain = LLMChain(llm=llm, prompt=prompt_name)\n\nchain.predict(source_lang=\"English\", dest_lang=\"Spanish\", source_text=\"How are you?\")\n\nchain(inputs={\"source_lang\": \"English\", \"dest_lang\": \"Spanish\", \"source_text\": \"How are you\"})\n\nI also tried the additional openai_proxy parameter without much luck.\n\n===\n\nReference answer:\nyour code runs smoothly! Below my llm config. Other variables are set with .env\nllm=AzureChatOpenAI(\n    deployment_name=AZURE_OPENAI_CHATGPT_DEPLOYMENT,\n    temperature=0.0,\n)\n\n===\n\nNuggets:\n1. The PermissionError might be related to the use of AzureOpenAI.\n2. Switching to AzureChatOpenAI could resolve the PermissionError.\n3. Correct configuration of the llm object is necessary, including setting the deployment name.\n4. The temperature setting is part of the configuration for AzureChatOpenAI.\n\n```\n\n===\n\nCandidate answer:\nBased on the provided context, the chunks do not contain information addressing the `PermissionError` encountered when using `AzureOpenAI`."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"},\n    {\"n\": 3, \"verdict\": \"missing\"},\n    {\"n\": 4, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate failed to address the question and incorrectly stated that the context contained no information.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 760,
+  "completion_tokens": 111,
+  "latency_s": 1.166,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:34:59+00:00"
+}

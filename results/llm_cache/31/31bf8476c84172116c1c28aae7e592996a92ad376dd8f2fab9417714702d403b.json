@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to ensure that the langchain generates the correct output and is not random?\n\nI am using the below code and for the same question, it return different results, is there any way to fix that?\nfrom langchain.chains import create_sql_query_chain\nfrom langchain_openai import ChatOpenAI\nfrom langchain_community.utilities import SQLDatabase\nimport os\n\ndef return_query(question)\n   db = SQLDatabase.from_uri(os.getenv(\"POSTGRES_URL\"))\n   llm = ChatOpenAI(model=\"gpt-3.5-turbo\", temperature=0)\n   chain = create_sql_query_chain(llm, db)\n   response = chain.invoke({\"question\": question})\n   return response\n\nExample my question is \"create table student\" and i get the below responses on re-trying the same code:\n\nResponse1: This table does not exist in the provided database schema.\nResponse2: SELECT * FROM information_schema.tables WHERE table_name = 'student' LIMIT 1;\nResponse3: This question cannot be answered directly using the existing tables provided in the database schema. To create a new table named \"student\", you can use the following SQL query:\n\nCREATE TABLE student (\n    id SERIAL PRIMARY KEY,\n    name TEXT NOT NULL,\n    email TEXT NOT NULL,\n    age INTEGER,\n    major TEXT\n);\n\n===\n\nReference answer:\nFirstly, I'd like to point out that Large Language Models (LLMs) produce non-deterministic outputs, meaning that for every query, you may get different results. This is not a bug, it is feature.\nThe two most crucial terms for achieving deterministic outcomes with LLMs are the \"prompt\" and the \"function calling\".\nRegarding your question, check the source code:\nhttps://api.python.langchain.com/en/latest/_modules/langchain/chains/sql_database/query.html#create_sql_query_chain\n\nThe SQLDatabase class provides a get_table_info method that can be\nused to get column information as well as sample data from the table.\n\nThis functionality does not extend to \"write\" operations. If you want your LLM to produce the same result when you query \"create table\", you can use the create_sql_agent method found at https://python.langchain.com/docs/use_cases/sql/agents. This method enables the creation of a tool (function calling in Langchain) with a function that can generate a table in the database with the necessary parameters provided.\n\n===\n\nNuggets:\n1. LLMs inherently produce non-deterministic outputs.\n2. Consistent outputs can be influenced by the \"prompt\" and \"function calling.\"\n3. Use the `create_sql_agent` method for consistent results with \"create table\" queries, as it allows for function calling with specific parameters.\n\n===\n\nCandidate answer:\nTo get column information and sample data from a table, the `SQLDatabase` class provides a `get_table_info` method [langchain/libs/langchain/langchain/chains/sql_database/query.py_0_5421]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate answer completely misses the question about ensuring deterministic output and addresses a completely unrelated topic regarding `get_table_info`.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1006,
+  "completion_tokens": 129,
+  "latency_s": 0.968,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:42:12+00:00"
+}

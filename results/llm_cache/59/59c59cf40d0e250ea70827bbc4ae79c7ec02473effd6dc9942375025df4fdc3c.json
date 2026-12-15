@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nBuild a chatbot with custom data using Langchain\n\nI am trying to understand GPT/langchain . I want to use my own data only but I am not able to find a basic example.\nfor example, I envision my chat to be something like this:\nUSER: show me way to build a tree house\nGPT : To build a tree house you need the following materials and tools.....\nMY owns data in a file mydata.txt  with the following content\nTo build a tree house you need the following tool hammer , nails and materials wood...\n....\n.....\n\nCan you please show a simple example of how this can be done .."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user wants a basic example of building a chatbot in LangChain that uses custom data from a local text file to answer questions.\", \"key_terms\": [\"TextLoader\", \"CharacterTextSplitter\", \"OpenAIEmbeddings\", \"Chroma\", \"RetrievalQA\", \"VectorStore\", \"from_texts\", \"from_documents\"], \"rewritten_query\": \"LangChain basic example chatbot using custom data from local text file VectorStore RetrievalQA python\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 365,
+  "completion_tokens": 104,
+  "latency_s": 2.041,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:13:19+00:00"
+}

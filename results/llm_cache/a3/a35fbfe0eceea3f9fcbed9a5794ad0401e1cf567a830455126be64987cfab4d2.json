@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain Zero Shot React Agent uses memory or not?\n\nI'm experimenting with LangChain's AgentType.CHAT_ZERO_SHOT_REACT agent. By its name I'd assume this is an agent intended for chat use and I've given it memory but it doesn't seem able to access its memory. What else do I need to do so that this will access its memory? Or have I incorrectly assumed that this agent can handle chats?\nHere is my code and sample output:\nllm = ChatOpenAI(model_name=\"gpt-4\",\n                 temperature=0)\n\ntools = load_tools([\"llm-math\", \"wolfram-alpha\", \"wikipedia\"], llm=llm)\nmemory = ConversationBufferMemory(memory_key=\"chat_history\")\n\nagent_test = initialize_agent(\n    tools=tools, \n    llm=llm, \n    agent=AgentType.CHAT_ZERO_SHOT_REACT_DESCRIPTION, \n    handle_parsing_errors=True,\n    memory=memory, \n    verbose=True\n)\n\n>>> agent_test.run(\"What is the height of the empire state building?\")\n'The Empire State Building stands a total of 1,454 feet tall, including its antenna.'\n>>> agent_test.run(\"What was the last question I asked?\")\n\"I'm sorry, but I can't provide the information you're looking for.\""
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Determine how to properly configure memory with LangChain's CHAT_ZERO_SHOT_REACT_DESCRIPTION agent so it can access conversation history.\",\n  \"key_terms\": [\n    \"AgentType.CHAT_ZERO_SHOT_REACT_DESCRIPTION\",\n    \"initialize_agent\",\n    \"ConversationBufferMemory\",\n    \"memory_key\"\n  ],\n  \"rewritten_query\": \"LangChain initialize_agent with AgentType CHAT_ZERO_SHOT_REACT_DESCRIPTION and ConversationBufferMemory how to pass chat history to agent\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 544,
+  "completion_tokens": 130,
+  "latency_s": 1.447,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:15:37+00:00"
+}

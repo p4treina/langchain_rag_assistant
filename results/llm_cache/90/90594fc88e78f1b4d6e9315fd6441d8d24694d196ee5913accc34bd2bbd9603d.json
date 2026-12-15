@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to fix the warning from Pydantic in langchain: The `dict` method is deprecated; use `model_dump` instead\n\nWhen I run the RAG chain code with OpenAI from langchain it gives me warning like this:\nPydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/\n  warnings.warn('The `dict` method is deprecated; use `model_dump` instead.', DeprecationWarning)\n\nI have not place to replace dict with model_dump and I even have not encode it anywhere in my code. Any idea how to solve this warning?\nHere is my code:\nfrom client_setup import get_client\n#from langchain_community.vectorstores import Weaviate\n#from langchain_openai.OpenAI import OpenAI\nfrom langchain_openai import OpenAI\nfrom langchain_community.vectorstores import Weaviate\nfrom langchain.retrievers.weaviate_hybrid_search import WeaviateHybridSearchRetriever\nfrom langchain.prompts import ChatPromptTemplate\nfrom langchain.schema.runnable import RunnablePassthrough\nfrom langchain.schema.output_parser import StrOutputParser\n\n\nclient = get_client()\n\nretriever = WeaviateHybridSearchRetriever(\n        client=client, \n        index_name=\"Material\",\n        text_key=\"su\",\n        attributes=[\"material\", \"heat_treatment\", \"su\", \"sy\"],\n        create_schema_if_missing=True,\n        )\n\nllm = OpenAI(api_key=\"\", model_name=\"gpt-3.5-turbo-instruct\")\n\n\ntemplate = \"\"\"You are an assistant for question-answering tasks. \nUse the following pieces of retrieved context to answer the question. \nIf you don't know the answer, just say that you don't know. \nUse three sentences maximum and keep the answer concise.\nQuestion: {question} \nContext: {context} \nAnswer:\n\"\"\"\nprompt = ChatPromptTemplate.from_template(template)\n\n#print(prompt)\nquery = \"What heat treatment is used for Steel SAE 1040?\"\n\nrag_chain = (\n        {\"context\": retriever,\n         \"question\": RunnablePassthrough()}\n        | prompt\n        | llm\n        | StrOutputParser()\n        )\n\n\nresult = rag_chain.invoke(query)\nprint(result)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Find out how to resolve the PydanticDeprecatedSince20 warning about the deprecated `dict` method being called internally within LangChain components.\", \"key_terms\": [\"PydanticDeprecatedSince20\", \"dict\", \"model_dump\", \"DeprecationWarning\", \"WeaviateHybridSearchRetriever\", \"OpenAI\"], \"rewritten_query\": \"How to fix PydanticDeprecatedSince20 warning about deprecated dict method in LangChain when using WeaviateHybridSearchRetriever and OpenAI\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 794,
+  "completion_tokens": 115,
+  "latency_s": 2.329,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:13+00:00"
+}

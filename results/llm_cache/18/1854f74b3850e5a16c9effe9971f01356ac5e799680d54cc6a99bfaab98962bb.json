@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to do hybrid search on Redis using Langchain\n\nI'm trying to pass filters to redis retriever to do hybrid search on my embeddings (vector + metadata filtering). The following doesn't work! It fails to pass the filters and filters would always be None:\nretriever = redis.as_retriever(\n            search_type=\"similarity_distance_threshold\",\n            search_kwargs=\"{'include_metadata': True,'distance_threshold': 0.8,'k': 5}\",\n            filter=\"(@launch:{false} @menu_text:(%%chicken%%))\"\n        )\n\nI found another example and apparently filter expression should be pass as search_kwargs, but I can't figure out what should be the correct syntax. If I do it as follow:\nretriever = redis.as_retriever(\n            search_type=\"similarity_distance_threshold\",\n            \"retriever_search_kwargs\":\"{'include_metadata': True,'distance_threshold': 0.8,'k': 5, 'filter': '@menu_text:(%%chicken%%) @lunch:{true}'}\",\n}\n\nit generates this search query:\nsimilarity_search_by_vector > redis_query : (@content_vector:[VECTOR_RANGE $distance_threshold $vector] @menu_text:(%%chicken%%) @lunch:{true})=>{$yield_distance_as: distance}\nand fails with the following error:\nredis.exceptions.ResponseError: Invalid attribute yield_distance_as\nAny idea how to fix it?\nSystem Info:\nlangchain 0.0.346\nlangchain-core 0.0.10\npython 3.9.18"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Perform hybrid search with metadata filtering using the Redis retriever in LangChain by correctly passing filter expressions through search_kwargs.\",\n  \"key_terms\": [\n    \"Redis\",\n    \"as_retriever\",\n    \"search_type\",\n    \"search_kwargs\",\n    \"similarity_distance_threshold\",\n    \"RedisVectorStore\",\n    \"redis.exceptions.ResponseError\",\n    \"Invalid attribute yield_distance_as\"\n  ],\n  \"rewritten_query\": \"LangChain Redis vector store retriever hybrid search metadata filtering search_kwargs syntax similarity_distance_threshold\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 596,
+  "completion_tokens": 141,
+  "latency_s": 0.724,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:57+00:00"
+}

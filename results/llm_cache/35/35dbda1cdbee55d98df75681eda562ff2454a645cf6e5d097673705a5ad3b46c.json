@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to activate verbosity in Langchain\n\nI'm using Langchain 0.0.345. I cannot get a verbose output of what's going on under the hood using the LCEL approach to chain building.\nI have this code:\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.prompts import ChatPromptTemplate\nfrom langchain.schema.output_parser import StrOutputParser\nfrom langchain.globals import set_verbose\n\nset_verbose(True)\n\nprompt = ChatPromptTemplate.from_template(\"tell me a joke about {topic}\")\nmodel = ChatOpenAI()\noutput_parser = StrOutputParser()\n\nchain = prompt | model | output_parser\n\nchain.invoke({\"topic\": \"ice cream\"})\n\nAccording to the documentation using set_verbose is the way to have a verbose output showing intermediate steps, prompt builds etc. But the output of this script is just a string without any intermediate steps.\nActually, the module langchain.globals does not appear even mentioned in the API documentation.\nI have also tried setting the verbose=True parameter in the model creation, but it also does not work. This used to work with the former approach building with classes and so.\nHow is the recommended and current approach to have the output logged so you can understand what's going on?\nThanks!"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Enable verbose output or logging to see intermediate steps and execution details for LCEL chains in LangChain.\", \"key_terms\": [\"set_verbose\", \"ChatOpenAI\", \"langchain.globals\", \"verbose\", \"LCEL\"], \"rewritten_query\": \"How to enable verbose output and debugging for LCEL chains in LangChain to see intermediate steps and prompt builds\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 513,
+  "completion_tokens": 86,
+  "latency_s": 0.819,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:46:57+00:00"
+}

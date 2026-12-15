@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain: text splitter behavior\n\nI don't understand the following behavior of Langchain recursive text splitter. Here is my code and output.\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\nr_splitter = RecursiveCharacterTextSplitter(\n    chunk_size=10,\n    chunk_overlap=0,\n#     separators=[\"\\n\"]#, \"\\n\", \" \", \"\"]\n)\ntest = \"\"\"a\\nbcefg\\nhij\\nk\"\"\"\nprint(len(test))\ntmp = r_splitter.split_text(test)\nprint(tmp)\n\nOutput\n13\n['a\\nbcefg', 'hij\\nk']\n\nAs you can see, it outputs chunks of size 7 and 5 and only splits on one of the new line characters. I was expecting output to be ['a','bcefg','hij','k']\n\n===\n\nReference answer:\nAccord to the split_text funcion in RecursiveCharacterTextSplitter\ndef split_text(self, text: str) -> List[str]:\n    \"\"\"Split incoming text and return chunks.\"\"\"\n    final_chunks = []\n    # Get appropriate separator to use\n    separator = self._separators[-1]\n    for _s in self._separators:\n        if _s == \"\":\n            separator = _s\n            break\n        if _s in text:\n            separator = _s\n            break\n    # Now that we have the separator, split the text\n    if separator:\n        splits = text.split(separator)\n    else:\n        splits = list(text)\n    # Now go merging things, recursively splitting longer texts.\n    _good_splits = []\n    for s in splits:\n        if self._length_function(s) < self._chunk_size:\n            _good_splits.append(s)\n        else:\n            if _good_splits:\n                merged_text = self._merge_splits(_good_splits, separator)\n                final_chunks.extend(merged_text)\n                _good_splits = []\n            other_info = self.split_text(s)\n            final_chunks.extend(other_info)\n    if _good_splits:\n        merged_text = self._merge_splits(_good_splits, separator)  # Here will merge the items if the cusum is less than chunk size in your example is 10\n        final_chunks.extend(merged_text)\n    return final_chunks\n\nthis will merge the items if the cusum is less than chunk size in your example is 10\n\n===\n\nNuggets:\n1. The split_text function in RecursiveCharacterTextSplitter selects a separator from the provided list, defaulting to characters if none are found.\n2. The function merges smaller chunks if their cumulative size is less than the specified chunk size, which can result in larger chunks than expected.\n\n===\n\nCandidate answer:\nThe provided chunks do not contain enough information to explain or troubleshoot this specific `RecursiveCharacterTextSplitter` behavior or why it produced those exact splits."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate answer states that there is not enough information, completely missing all essential nuggets and failing to explain the behavior.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1000,
+  "completion_tokens": 87,
+  "latency_s": 1.082,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:34:07+00:00"
+}

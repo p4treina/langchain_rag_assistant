@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhy is my State not being passed correctly in my LangGraph workflow?\n\nI have a simple series of nodes that are chained together with conditional edges.  The first two are shown here:\ndef email_router(state: TypedDict) -> None:\n    node_results, state = get_emails(state)\n    if node_results == \"New Email\":\n        state[\"internal_state\"] = \"topics_router\"\n    else:\n        state[\"errors\"] = \"No New Mail\"\n        state[\"internal_state\"] = \"return_final_status\"\n\ndef check_internal_state(state: TypedDict) -> str:\n    logging.debug(f\"Internal State: {state[\"internal_state\"]}\")\n    return state[\"internal_state\"]\n\nIn the email router, I am setting the state value \"internal_state\" to either \"topics_router\" or \"return_final_status\" which are two other nodes.  The check_internal_state is there simply to enable the conditional edge which looks as follows:\nworkflow.add_conditional_edges(\n    \"email_router\",\n    check_internal_state,\n    {\n        \"topics_router\": \"topics_router\",\n        \"return_final_status\": \"return_final_status\",\n    },\n)\n\nThe logging debug statement in the check_internal_state keeps returning an empty string which means that I am not properly carrying the state information across and I cannot figure out what I am doing wrong.\nThe code is set in classes. the one function compiling the code and saving the output as:\nglobal mailman\nmailman = workflow.compile()\n\nI have another function, in the same python file, then invoking mailman and calling functions that all reside in another python file but that are imported.  I only bring this up as maybe separating things into multiple functions is causing the issue?  Here is the overall workflow:\nworkflow = StateGraph(GraphState)\nworkflow.add_node(\"email_router\", email_router)\nworkflow.add_node(\"topics_router\", topics_router)\nworkflow.add_node(\"status_router\", status_router)\nworkflow.add_node(\"actions_router\", actions_router)\nworkflow.add_node(\"return_final_status\", return_final_status_node)\n\nworkflow.set_entry_point(\"email_router\")\n\nworkflow.add_conditional_edges(\n    \"email_router\",\n    check_internal_state,\n    {\n        \"topics_router\": \"topics_router\",\n        \"return_final_status\": \"return_final_status\",\n    },\n)\n\nworkflow.add_conditional_edges(\n    \"topics_router\",\n    check_internal_state,\n    {\n        \"status_router\": \"status_router\",\n        \"return_final_status\": \"return_final_status\",\n    },\n)\n\nworkflow.add_conditional_edges(\n    \"status_router\",\n    check_internal_state,\n    {\n        \"actions_router\": \"actions_router\",\n        \"return_final_status\": \"return_final_status\",\n    },\n)\n\nworkflow.add_edge(\"actions_router\", \"return_final_status\")\nworkflow.add_edge(\"return_final_status\", END)\n\nDoes anybody know what I am doing wrong?  Thank you!"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug why state modifications inside a LangGraph node function are not persisting or being passed correctly to subsequent nodes and conditional edge functions.\", \"key_terms\": [\"StateGraph\", \"add_node\", \"add_conditional_edges\", \"TypedDict\", \"GraphState\", \"workflow.compile\", \"END\"], \"rewritten_query\": \"LangGraph state not updating or passing correctly between nodes and conditional edges when mutating TypedDict state inside node functions in StateGraph workflow.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 975,
+  "completion_tokens": 100,
+  "latency_s": 0.843,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:49:36+00:00"
+}

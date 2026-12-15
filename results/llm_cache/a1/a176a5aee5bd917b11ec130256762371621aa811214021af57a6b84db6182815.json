@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nMake LangChain agent ask clarifying question\n\nI'm trying to implement a langchain agent that is able to ask clarifying questions in case some information is missing. Is this at all possible? A simple example would be\nInput: \"Please give me a recipe for a cake\"\nAgent: \"Certainly. What kind of cake do you have in mind?\"\nInput: \"A chocolate cake\"\nAgent: \"Certainly, here is a recipe for a chocolate cake...\""
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Implement a LangChain agent that can ask clarifying questions when user input is ambiguous or missing required information.\",\n  \"key_terms\": [\n    \"Agent\",\n    \"AgentExecutor\",\n    \"create_openai_tools_agent\",\n    \"create_react_agent\"\n  ],\n  \"rewritten_query\": \"how to make a LangChain agent ask clarifying questions when information is missing example implementation using agent and tools\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 326,
+  "completion_tokens": 106,
+  "latency_s": 0.844,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:09+00:00"
+}

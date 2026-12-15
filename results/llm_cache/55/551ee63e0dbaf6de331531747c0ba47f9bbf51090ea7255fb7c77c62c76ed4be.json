@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nPython inheritance - Interfaces/classes\n\nfrom langchain.schema import BaseMemory\n\nclass ChatMemory(BaseMemory):\n   def __init__(self, user_id: UUID, type: str):\n    self.user_id = user_id\n    self.type = type\n\n   # implemented abstract methods\n\nclass AnotherMem(ChatMemory):\n    def __init__(self, user_id: UUID, type: str):\n        super().__init__(user_id, type)\n\nThis seems simple enough - but I get an error: ValueError: \"AnotherMem\" object has no field \"user_id\". What am I doing wrong?\nNote that BaseMemory is an interface."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve a ValueError stating that a custom subclass of BaseMemory has no field for an attribute defined in __init__.\",\n  \"key_terms\": [\n    \"BaseMemory\",\n    \"ValueError\",\n    \"object has no field\"\n  ],\n  \"rewritten_query\": \"LangChain BaseMemory custom subclass initialization raises ValueError object has no field in Python inheritance\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 376,
+  "completion_tokens": 93,
+  "latency_s": 4.676,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:12:34+00:00"
+}

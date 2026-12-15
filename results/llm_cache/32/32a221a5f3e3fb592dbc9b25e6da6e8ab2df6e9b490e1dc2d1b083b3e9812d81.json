@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nmap_reduce not working as expected using langchain\n\nI am trying to extract information about a csv using langchain and chatgpt.\nIf I just take a few lines of code and use the 'stuff' method it works perfectly. But when I use the whole csv with the map_reduce it fails in most of questions.\nMy current code is the following:\nqueries = [\"Tell me the name of every driver who is German\",\"how many german drivers are?\",  \"which driver uses the number 14?\", \"which driver has the oldest birthdate?\"]\n\nimport os\n\nfrom dotenv import load_dotenv, find_dotenv\nload_dotenv(find_dotenv()) # read local .env file\n\nfrom langchain.document_loaders import CSVLoader\nfrom langchain.callbacks import get_openai_callback\nfrom langchain.chains import RetrievalQA\nfrom langchain.llms import OpenAI\nfrom langchain.vectorstores import Chroma\n\nfiles = ['drivers.csv','drivers_full.csv']\n\nfor file in files:\n    print(\"=====================================\")\n    print(file)\n    print(\"=====================================\")\n    with get_openai_callback() as cb:\n\n        loader = CSVLoader(file_path=file,encoding='utf-8')\n        docs = loader.load()\n\n        from langchain.embeddings.openai import OpenAIEmbeddings\n\n        embeddings = OpenAIEmbeddings()\n\n        # create the vectorestore to use as the index\n        db = Chroma.from_documents(docs, embeddings)\n        # expose this index in a retriever interface\n        retriever = db.as_retriever(search_type=\"similarity\", search_kwargs={\"k\":1000, \"score_threshold\":\"0.2\"})\n\n        for query in queries:\n            qa_stuff = RetrievalQA.from_chain_type(\n                llm=OpenAI(temperature=0,batch_size=20), \n                chain_type=\"map_reduce\", \n                retriever=retriever,\n                verbose=True\n            )\n\n            print(query)\n            result = qa_stuff.run(query)\n\n            print(result)\n            \n        print(cb)\n\nIf fails in answering how many german drivers are, driver with number 14, oldest birthdate. Also the cost is huge (8$!!!!)\nYou have the code here:\nhttps://github.com/pablocastilla/langchain-embeddings/blob/main/langchain-embedding-full.ipynb"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Debug why RetrievalQA with chain_type='map_reduce' fails to correctly answer questions over a CSV loaded with CSVLoader and Chroma retriever.\",\n  \"key_terms\": [\n    \"RetrievalQA\",\n    \"chain_type\",\n    \"map_reduce\",\n    \"CSVLoader\",\n    \"Chroma\",\n    \"OpenAI\",\n    \"OpenAIEmbeddings\"\n  ],\n  \"rewritten_query\": \"LangChain RetrievalQA chain_type map_reduce failing or giving incorrect answers with CSVLoader and Chroma retriever.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 767,
+  "completion_tokens": 132,
+  "latency_s": 0.629,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:13:36+00:00"
+}

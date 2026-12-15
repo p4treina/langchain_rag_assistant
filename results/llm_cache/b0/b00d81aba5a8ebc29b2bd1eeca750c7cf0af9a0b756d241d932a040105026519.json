@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhat is sent to the llm when using a chat model?\n\nI am confused by how multiple messages are combined and sent to a large language model such as ChatOpenAI.\nfrom langchain_core.prompts import ChatPromptTemplate\n\ntemplate = ChatPromptTemplate.from_messages([\n    (\"system\", \"You are a helpful AI bot. Your name is {name}.\"),\n    (\"human\", \"Hello, how are you doing?\"),\n    (\"ai\", \"I'm doing well, thanks!\"),\n    (\"human\", \"{user_input}\"),\n])\n\nmessages = template.format_messages(\n    name=\"Bob\",\n    user_input=\"What is your name?\"\n)\n\nmessages\n\n[SystemMessage(content='You are a helpful AI bot. Your name is Bob.'),\n HumanMessage(content='Hello, how are you doing?'),\n AIMessage(content=\"I'm doing well, thanks!\"),\n HumanMessage(content='What is your name?')]\n\nIs it generating text that looks like this:\nSystem:\nHuman:\nAssistant:\nHuman:\n...\n\nHow can I print the final text sent to the llm?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Understand how LangChain chat models format and send a list of BaseMessage objects to the underlying LLM provider, and how to inspect the final payload sent to ChatOpenAI.\",\n  \"key_terms\": [\n    \"ChatOpenAI\",\n    \"ChatPromptTemplate\",\n    \"BaseMessage\",\n    \"SystemMessage\",\n    \"HumanMessage\",\n    \"AIMessage\",\n    \"format_messages\",\n    \"to_messages\",\n    \"predict_messages\"\n  ],\n  \"rewritten_query\": \"How does LangChain convert ChatPromptTemplate messages into the final payload sent to ChatOpenAI and how to inspect or print the exact prompt sent to the LLM?\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 480,
+  "completion_tokens": 161,
+  "latency_s": 2.939,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:26+00:00"
+}

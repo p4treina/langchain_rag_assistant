@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nNot getting source documents from chain in langchain and openAI embeddings\n\nI'm loading pdfs using langchain.document_loaders:\nloader = DirectoryLoader( './files/', glob='*.pdf', loader_cls=PyPDFLoader)\nthen splitted the docs, created the embeddings, stored and loaded them :\ndocsearch = Chroma.from_documents(texts, embeddings, persist_directory=persist_directory)\n\n...\n\ndocsearch = Chroma(persist_directory, embedding_function=embeddings ) \nretriever = docsearch.as_retriever( search_kwargs={\"k\": 5})\ndocs = retriever.get_relevant_documents( query )\nlen( docs)\n\nI'm getting a correct response but I'm getting 0 source documents."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug why a retriever created from a Chroma vector store returns 0 relevant source documents when using OpenAI embeddings in LangChain.\", \"key_terms\": [\"Chroma\", \"DirectoryLoader\", \"PyPDFLoader\", \"from_documents\", \"as_retriever\", \"get_relevant_documents\", \"persist_directory\"], \"rewritten_query\": \"LangChain Chroma vector store retriever returns zero relevant documents using OpenAI embeddings get_relevant_documents from_documents as_retriever PyPDFLoader\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 394,
+  "completion_tokens": 105,
+  "latency_s": 3.666,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:47+00:00"
+}

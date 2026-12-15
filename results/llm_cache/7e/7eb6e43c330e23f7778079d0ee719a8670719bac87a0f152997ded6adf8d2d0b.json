@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to ensure that the langchain generates the correct output and is not random?\n\nI am using the below code and for the same question, it return different results, is there any way to fix that?\nfrom langchain.chains import create_sql_query_chain\nfrom langchain_openai import ChatOpenAI\nfrom langchain_community.utilities import SQLDatabase\nimport os\n\ndef return_query(question)\n   db = SQLDatabase.from_uri(os.getenv(\"POSTGRES_URL\"))\n   llm = ChatOpenAI(model=\"gpt-3.5-turbo\", temperature=0)\n   chain = create_sql_query_chain(llm, db)\n   response = chain.invoke({\"question\": question})\n   return response\n\nExample my question is \"create table student\" and i get the below responses on re-trying the same code:\n\nResponse1: This table does not exist in the provided database schema.\nResponse2: SELECT * FROM information_schema.tables WHERE table_name = 'student' LIMIT 1;\nResponse3: This question cannot be answered directly using the existing tables provided in the database schema. To create a new table named \"student\", you can use the following SQL query:\n\nCREATE TABLE student (\n    id SERIAL PRIMARY KEY,\n    name TEXT NOT NULL,\n    email TEXT NOT NULL,\n    age INTEGER,\n    major TEXT\n);"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Ensure deterministic output and reduce randomness in LangChain SQL generation chains by configuring the language model parameters.\",\n  \"key_terms\": [\n    \"create_sql_query_chain\",\n    \"ChatOpenAI\",\n    \"temperature\",\n    \"SQLDatabase\",\n    \"chain.invoke\"\n  ],\n  \"rewritten_query\": \"How to make create_sql_query_chain and ChatOpenAI output deterministic and prevent random responses in LangChain by setting temperature or other parameters.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 530,
+  "completion_tokens": 119,
+  "latency_s": 0.701,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:23:02+00:00"
+}

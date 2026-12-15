@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGet chatGPT to respond with a single direct answer\n\nI am querying a text using chatGPT. But I need chatGPT to respond with single direct answers, rather than long stories or irrelevant text. Any way to achieve this?\nMy code looks like:\nfrom langchain.document_loaders import TextLoader\nfrom langchain.vectorstores import DocArrayInMemorySearch\nfrom langchain.indexes import VectorstoreIndexCreator\n\nloader = TextLoader(\"path/to/extracted_text.txt\")\nloaded_text = loader.load()\n# Save document text as vector.\nindex = VectorstoreIndexCreator(\n            vectorstore_cls=DocArrayInMemorySearch\n        ).from_loaders([loader])\n\n# Query the text\nresponse = index.query(\"At what time did john come home yesterday?\")\nprint(\"Loaded text is:\", loaded_text)\nprint(\"ChatGPT response is:\", response)\n\n\n>>> Loaded text is: \"< a really long text > + John came home last\nnight at 11:30pm + < a really long text >\"\n\n\n>>> ChatGPT response is: \"John came back yesterday at 11:30pm.\"\n\nThe problem is that I want a concise answer 11:30pm rather than a full sentence John came home last night at 11:30pm. Is there a way to achieve this without adding \"I need a short direct response\" to my query? Can I achieve a more guaranteed concise response by setting a parameter through some other means instead?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Configure LangChain vectorstore index query or ChatOpenAI prompt/parameters to enforce short, concise, direct answers instead of full sentences.\",\n  \"key_terms\": [\n    \"VectorstoreIndexCreator\",\n    \"index.query\",\n    \"ChatOpenAI\",\n    \"temperature\",\n    \"max_tokens\",\n    \"chain_type\"\n  ],\n  \"rewritten_query\": \"How to get concise direct answers using VectorstoreIndexCreator index.query in LangChain without modifying the prompt text manually\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 547,
+  "completion_tokens": 126,
+  "latency_s": 1.319,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:49+00:00"
+}

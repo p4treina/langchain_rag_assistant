@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGot ValueError while trying to track token usage in Langchain\n\nI am following this tutorial from langchain official documentation here were I try to track the number of tokens while usage. However, I wanted to use gpt-3.5-turbo instead of text-davinci-003 so I changed the LLM class used from OpenAI to ChatOpenAI but this a Value Error of unsupported message type\nHere is the code snippet:\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.callbacks import get_openai_callback\n\nos.environ['OPENAI_API_KEY'] = \"OPENAI-API-KEY\"\n\nllm = ChatOpenAI(\n  model_name='gpt-3.5-turbo-16k',\n  temperature=0.0\n)\n\nwith get_openai_callback() as cb:\n    result = llm(\"Tell me a joke\")\n    print(cb)\n\nGetting this error:\nValueError: Got unsupported message type: T\nWhy changing the class from OpenAI to ChatOpenAI gives this error? How to solve?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve ValueError about unsupported message type when tracking token usage with ChatOpenAI and get_openai_callback in LangChain.\", \"key_terms\": [\"ChatOpenAI\", \"get_openai_callback\", \"ValueError\", \"unsupported message type\"], \"rewritten_query\": \"LangChain ChatOpenAI get_openai_callback ValueError Got unsupported message type token usage tracking\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 460,
+  "completion_tokens": 85,
+  "latency_s": 7.893,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:17:07+00:00"
+}

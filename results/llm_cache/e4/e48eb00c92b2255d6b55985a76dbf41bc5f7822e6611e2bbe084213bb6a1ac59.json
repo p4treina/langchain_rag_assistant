@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGet all documents from ChromaDb using Python and langchain\n\nI'm using langchain to process a whole bunch of documents which are in an Mongo database.\nI can load all documents fine into the chromadb vector storage using langchain. Nothing fancy being done here. This is my code:\n\nfrom langchain.embeddings.openai import OpenAIEmbeddings\nembeddings = OpenAIEmbeddings()\n\nfrom langchain.vectorstores import Chroma\ndb = Chroma.from_documents(docs, embeddings, persist_directory='db')\ndb.persist()\n\n\nNow, after storing the data, I want to get a list of all the documents and embeddings WITH id's.\nThis is so I can store them back into MongoDb.\nI also want to put them through Bertopic to get the topic categories.\nQuestion 1 is: how do I get all documents I've just stored in the Chroma database? I want the documents, and all the metadata.\nMany thanks for your help!"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Retrieve all stored documents, metadata, and IDs from a Chroma vector store instance using LangChain in Python.\",\n  \"key_terms\": [\n    \"Chroma\",\n    \"langchain.vectorstores.Chroma\",\n    \"get\",\n    \"similarity_search\"\n  ],\n  \"rewritten_query\": \"How to retrieve all documents, metadata, and IDs from a Chroma vector store using LangChain in Python\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 432,
+  "completion_tokens": 106,
+  "latency_s": 9.397,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:11:11+00:00"
+}

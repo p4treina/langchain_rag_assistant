@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGetting create_sql_chain to work for gpt 4\n\nThe current code I have below works when I use gpt-3.5-turbo-instruct however when I use gpt-4 it doesn't work. I like using this framework because i care about getting only sql code back which the other agents don't do. How do I change it so that I can use other gpt models.\nfrom langchain.chains import create_sql_query_chain\nconnection_string = \"\"\ndb = SQLDatabase.from_uri(connection_string)\nllm = OpenAI(temperature=0, verbose=True, model='gpt-4')\n\nseed_prompt = \"\"\"\nGiven an input question, create a syntactically correct MySQL SQL query to run.\n\nQuestion: \"Question here\"\nSQLQuery: \"SQL Query to run\"\n\n\"\"\"\n\nrestrictions = \"\"\"\nNever use LIMIT statement, use TOP statement instead.\nFormat all numeric response ###,###,###,###.\nOnly return relevant columns to the question.\nIf a table or column does not exist, return table or column could not be found.\nQuestion: {input}\n\"\"\"\n\nprompt = seed_prompt + restrictions\nPROMPT = PromptTemplate(\n    input_variables=[\"input\"], template=prompt\n)\n\ndatabase_chain = create_sql_query_chain(llm,db, prompt=PROMPT)\nsql_query = database_chain.invoke({\"question\": x})\nprint(sql_query)\n\n===\n\nReference answer:\nJK found a resolution! Changed OpenAI to ChatOpenAI and it did the trick\n\n===\n\nNuggets:\n1. The issue with using GPT-4 is related to the use of the OpenAI class or method.\n2. Changing from OpenAI to ChatOpenAI resolves the issue and allows the use of GPT-4.\n\n===\n\nCandidate answer:\nBased on the provided context, the chunks do not contain enough information to explain why `create_sql_query_chain` fails specifically when switching from `gpt-3.5-turbo-instruct` to `gpt-4` in Python, or how to modify the code for other GPT models beyond what is shown in the examples."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate failed to provide the answer and claimed there was not enough information, missing all essential nuggets.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 795,
+  "completion_tokens": 100,
+  "latency_s": 0.689,
+  "cached": false
+ },
+ "created_at": "2026-12-15T11:01:58+00:00"
+}

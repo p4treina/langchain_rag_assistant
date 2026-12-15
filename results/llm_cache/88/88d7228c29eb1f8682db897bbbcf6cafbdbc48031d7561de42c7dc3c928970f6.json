@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain Load with String\n\nfrom langchain.document_loaders import TextLoader\n# Create the TextLoader object using the file path\nLoader = tl('data.txt')\n\nI want to use a langchain with a string instead of a txt file, is this possible?\ndef get_response(query):\n    #print(query)\n    result = index.query(query)\n    result = str(result)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Load raw string data into LangChain as a document instead of reading from a text file using TextLoader.\",\n  \"key_terms\": [\n    \"TextLoader\",\n    \"langchain.document_loaders\",\n    \"Document\",\n    \"String\"\n  ],\n  \"rewritten_query\": \"How to load a raw string into LangChain as a document instead of using TextLoader with a file path\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 320,
+  "completion_tokens": 103,
+  "latency_s": 8.505,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:16:50+00:00"
+}

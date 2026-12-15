@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nMake LangChain agent ask clarifying question\n\nI'm trying to implement a langchain agent that is able to ask clarifying questions in case some information is missing. Is this at all possible? A simple example would be\nInput: \"Please give me a recipe for a cake\"\nAgent: \"Certainly. What kind of cake do you have in mind?\"\nInput: \"A chocolate cake\"\nAgent: \"Certainly, here is a recipe for a chocolate cake...\"\n\n===\n\nReference answer:\nFound it in the docs\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.llms import OpenAI\nfrom langchain.agents import load_tools, initialize_agent\nfrom langchain.agents import AgentType\n\nllm = ChatOpenAI(temperature=0.0)\nmath_llm = OpenAI(temperature=0.0)\ntools = load_tools(\n    [\"human\", \"llm-math\"], \n    llm=math_llm,\n)\n\nagent_chain = initialize_agent(\n    tools,\n    llm,\n    agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION,\n    verbose=True,\n)\n\nagent_chain.run(\"When's my friend Eric's surname?\")\n\nwhich yields\n> Entering new AgentExecutor chain...\nI don't know Eric's surname, so I should ask a human for guidance.\nAction: Human\nAction Input: \"What is Eric's surname?\"\n\nWhat is Eric's surname?\n\n===\n\nNuggets:\n1. Use LangChain to implement an agent that can ask clarifying questions when information is missing.\n2. Import necessary modules from LangChain, including ChatOpenAI, OpenAI, load_tools, and initialize_agent.\n3. Set up language models with a specified temperature, such as ChatOpenAI and OpenAI.\n4. Load tools for the agent, such as \"human\" and \"llm-math\".\n5. Initialize the agent with the loaded tools, language model, and specify the agent type (e.g., ZERO_SHOT_REACT_DESCRIPTION).\n6. Ensure the agent can identify missing information and prompt for clarification.\n\n===\n\nCandidate answer:\n"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}, {\"n\": 3, \"verdict\": \"missing\"}, {\"n\": 4, \"verdict\": \"missing\"}, {\"n\": 5, \"verdict\": \"missing\"}, {\"n\": 6, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"No candidate answer was provided.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 793,
+  "completion_tokens": 107,
+  "latency_s": 0.841,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:53:05+00:00"
+}

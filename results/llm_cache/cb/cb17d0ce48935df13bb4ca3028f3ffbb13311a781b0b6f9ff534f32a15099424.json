@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to write custom prompt-template in llama2 model using langchain?\n\nI am using Llama2[7b model]-hugging face and lang-chain to do a simple address segregation/classification task. I want the model to find the city, state and country from the input string.I want my answer/query formatted in a particular way for a question-answering/ text-generation task.I understand that i can use FewShotPromptTemplate, where in i can show some examples to the LLM and get the output in the format i want.\nI generated a few examples to feed in as samples :\nexamples = [\n    {\"input\": \"Plot No. 7, Sector 22, Noida, Uttar Pradesh, 201301, India\",\n     \"Address\": \"Plot No. 7, Sector 22, Noida\",\n     \"City\" : \"Noida\",\n     \"State\" : \"Uttar Pradesh\",\n     \"Country\" : \"India\"},\n\n\n    {\"input\": \"Banjara Hills, Telangana, 500034, India\",\n     \"Address\": \"Banjara Hills\",\n     \"City\" : \"Not present\",\n     \"State\" : \"Telangana\",\n     \"Country\" : \"India\"},\n\n]\n\nI set the template\nexample_formatter_template = \"\"\"\ninput: {input},\nAddress : {Address},\nCity : {Address},\nState : {State},\nCountry : {Country},\n         \\n\n\"\"\"\n# prompt\nexample_prompt = PromptTemplate(\n    input_variables=[\"input\", \"Address\", \"City\", \"State\", \"Country\"],\n    template=example_formatter_template)\n\nfew_shot_prompt = FewShotPromptTemplate(\n    examples=examples,\n    example_prompt=example_prompt,\n    prefix=\"What is the address, city, state, country in the string : \",\n    suffix=\"input: {input}\\n \",\n    input_variables=[\"input\"],\n    example_separator=\"\\n\")\n\n\nchain = LLMChain(llm=llm, prompt=few_shot_prompt, verbose = True)\n\n# Run the chain only specifying the input variable.\nprint(chain.run(\"B-12, Gandhi Colony, Bhopal, Madhya Pradesh, 462016, India\"))\n\n\nHere is an example of what i want :\n    {\"input\": \"B-12, Gandhi Colony, Bhopal, Madhya Pradesh, 462016, India\",\n\n     \"Address\": \"B-12, Gandhi Colony\",\n     \"City\" : \"Bhopal\",\n     \"State\" : \"Madhya Pradesh\",\n     \"Country\" : \"India\"},\n\n\n\nI keep getting : format the expected output correctly from the model. And nothing is hence returned.\nAdditionally, I want to prevent the model from adding any extra information which\nis not present in the context/string otherwise the queries take very long to respond.\ni.e return '' or not found if city or state or country is not present in sting.\ncan someone help ?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user wants to implement a custom FewShotPromptTemplate in LangChain with a HuggingFace Llama2 model to perform structured address segregation and extraction with strict formatting constraints.\", \"key_terms\": [\"FewShotPromptTemplate\", \"PromptTemplate\", \"LLMChain\", \"HuggingFacePipeline\", \"Llama2\"], \"rewritten_query\": \"How to implement FewShotPromptTemplate and PromptTemplate in LangChain with Llama2 for structured text extraction and formatting tasks.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 901,
+  "completion_tokens": 103,
+  "latency_s": 8.199,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:19:06+00:00"
+}

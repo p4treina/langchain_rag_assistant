@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nStreaming a response with LangChain in JavaScript\n\nI am writing a little application in JavaScript using the LangChain library. I have the following snippet:\n/* LangChain Imports */\nimport { OpenAI } from \"langchain/llms/openai\";\nimport { BufferMemory } from \"langchain/memory\";\nimport { ConversationChain } from \"langchain/chains\";\n\n// ========================================================================================= //\n  // ============= Use LangChain to send request to OpenAi API =============================== //\n  // ========================================================================================= //\n\n  const openAILLMOptions = {\n    modelName: chatModel.value,\n    openAIApiKey: decryptedString,\n    temperature: parseFloat(temperatureValue.value),\n    topP: parseFloat(topP.value),\n    maxTokens: parseInt(maxTokens.value),\n    stop: stopSequences.value.length > 0 ? stopSequences.value : null,\n    streaming: true,\n};\n\n  const model = new OpenAI(openAILLMOptions);\n  const memory = new BufferMemory();\n  const chain = new ConversationChain({ llm: model, memory: memory });\n\n  try {\n    const response = await chain.call({ input: content.value, signal: signal }, undefined,\n      [\n        {\n\n          handleLLMNewToken(token) {\n            process.stdout.write(token);\n          },\n        },\n      ]\n    );\n\n// handle the response\n\n}\n\nThis does not work (I tried both using the token via TypeScript and without typing). I have scoured various forums and they are either implementing streaming with Python or their solution is not relevant to this problem. So to summarize, I can successfully pull the response from OpenAI via the LangChain ConversationChain() API call, but I can’t stream the response. Is there a solution?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user wants to know how to stream responses using a ConversationChain with OpenAI in LangChain.js via callback handlers.\", \"key_terms\": [\"OpenAI\", \"BufferMemory\", \"ConversationChain\", \"handleLLMNewToken\", \"streaming\"], \"rewritten_query\": \"LangChain JS JavaScript stream response ConversationChain OpenAI handleLLMNewToken streaming callback\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 636,
+  "completion_tokens": 79,
+  "latency_s": 1.219,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:54+00:00"
+}

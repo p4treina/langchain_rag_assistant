@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nSagemaker and LangChain: ValueError when calling InvokeEndpoint operation for Llama 2 model\n\nI am trying to deploy a Llama 2 model for text generation inference using Sagemaker and LangChain. I am writing code in Notebook instances and deploying SageMaker instances from the code.\nI followed the documentation from https://python.langchain.com/docs/integrations/llms/sagemaker. I used the following code to create a chain for question answering:\nfrom langchain.docstore.document import Document\nexample_doc_1 = \"\"\"\nPeter and Elizabeth took a taxi to attend the night party in the city. While in the party, Elizabeth collapsed and was rushed to the hospital.\nSince she was diagnosed with a brain injury, the doctor told Peter to stay besides her until she gets well.\nTherefore, Peter stayed with her at the hospital for 3 days without leaving.\n\"\"\"\n\ndocs = [\n    Document(\n        page_content=example_doc_1,\n    )\n]\n\nfrom typing import Dict\n\nfrom langchain import PromptTemplate, SagemakerEndpoint\nfrom langchain.llms.sagemaker_endpoint import LLMContentHandler\nfrom langchain.chains.question_answering import load_qa_chain\nimport json\n\nquery = \"\"\"How long was Elizabeth hospitalized?\n\"\"\"\n\nprompt_template = \"\"\"Use the following pieces of context to answer the question at the end.\n\n{context}\n\nQuestion: {question}\nAnswer:\"\"\"\nPROMPT = PromptTemplate(\n    template=prompt_template, input_variables=[\"context\", \"question\"]\n)\n\n\nclass ContentHandler(LLMContentHandler):\n    content_type = \"application/json\"\n    accepts = \"application/json\"\n\n    def transform_input(self, prompt: str, model_kwargs: Dict) -> bytes:\n        input_str = json.dumps({prompt: prompt, **model_kwargs})\n        return input_str.encode(\"utf-8\")\n\n    def transform_output(self, output: bytes) -> str:\n        response_json = json.loads(output.read().decode(\"utf-8\"))\n        return response_json[0][\"generated_text\"]\n\n\ncontent_handler = ContentHandler()\n\nchain = load_qa_chain(\n    llm=SagemakerEndpoint(\n        endpoint_name=\"XYZ\",\n        credentials_profile_name=\"XYZ\",\n        region_name=\"XYZ\",\n        model_kwargs={\"temperature\": 1e-10},\n        content_handler=content_handler,\n    ),\n    prompt=PROMPT,\n)\n\nchain({\"input_documents\": docs, \"question\": query}, return_only_outputs=True)\n\nBut I got an error\nValueError: Error raised by inference endpoint: \nAn error occurred (ModelError) when calling the InvokeEndpoint operation: \nReceived client error (422) from primary with message \n\"Failed to deserialize the JSON body into the target type: missing field `inputs` at line 1 column 966\".\n\nIn multiple tutorials there isn't any inputs field. I have no idea if they updated the documentation, which I have been referring to but can't resolve this problem.\nMy question is:\n\nWhy am I getting this error and how can I fix it?\nWhat am I missing in my code or configuration?\nAny help or guidance would be appreciated. Thanks in advance."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve a ValueError 422 error when calling a SageMaker endpoint with a Llama 2 model using LangChain's SagemakerEndpoint due to a missing inputs field in the content handler payload.\", \"key_terms\": [\"SagemakerEndpoint\", \"LLMContentHandler\", \"transform_input\", \"InvokeEndpoint\", \"ModelError\", \"ModelError: Received client error (422)\"], \"rewritten_query\": \"LangChain SagemakerEndpoint Llama 2 ValueError 422 ModelError InvokeEndpoint missing field inputs transform_input LLMContentHandler\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 969,
+  "completion_tokens": 131,
+  "latency_s": 0.718,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:17:07+00:00"
+}

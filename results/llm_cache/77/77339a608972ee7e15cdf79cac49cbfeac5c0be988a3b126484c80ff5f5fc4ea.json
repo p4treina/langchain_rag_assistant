@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nIterate on langchain document items\n\nI loaded pdf files from a directory and I need to split them to smaller chunks to make a summary. The problem is that I can't iterate on documents object in a for loop and I get an error like this: AttributeError: 'tuple' object has no attribute 'page_content'\nHow can I iterate on my document items to call the summary function for each of them?\nHere is my code:\n# Load the documents\n\nfrom langchain.document_loaders import DirectoryLoader\ndocument_directory = \"pdf_files\"\nloader = DirectoryLoader(document_directory)\ndocuments = loader.load()\n\ntext_splitter = RecursiveCharacterTextSplitter(chunk_size=4000, chunk_overlap=50)\n\n# Iterate on long pdf documents to make chunks (2 pdf files here)\nfor doc in documents:\n  \n  # it fails on this line \n  texts = text_splitter.split_documents(doc)    \n  chain = load_summarize_chain(llm, chain_type=\"map_reduce\", map_prompt=prompt, combine_prompt=prompt)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user is trying to fix an AttributeError caused by passing a tuple or single Document instead of a list to text_splitter.split_documents() when iterating over loaded DirectoryLoader documents.\", \"key_terms\": [\"DirectoryLoader\", \"RecursiveCharacterTextSplitter\", \"split_documents\", \"Document\", \"AttributeError: 'tuple' object has no attribute 'page_content'\"], \"rewritten_query\": \"LangChain DirectoryLoader load documents and RecursiveCharacterTextSplitter split_documents AttributeError tuple object has no attribute page_content iteration fix\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 474,
+  "completion_tokens": 116,
+  "latency_s": 4.841,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:19:49+00:00"
+}

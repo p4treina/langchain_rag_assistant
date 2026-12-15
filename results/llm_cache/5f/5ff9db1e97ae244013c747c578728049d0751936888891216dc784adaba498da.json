@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nUnexpected string validation error in Langchain Pydantic output parser\n\nI do not understand why the below use of the PydanticOutputParser is erroring.\nThe docs do not seem correct - If I follow this exactly (i.e. use with_structured_output exclusively, without an output parser) then the output is a dict, not Pydantic class. So I thought I modified it consistently with so SO answers e.g. this\nfrom langchain.prompts import PromptTemplate\nfrom langchain_openai import ChatOpenAI\nfrom langchain.output_parsers import PydanticOutputParser\n\nfrom uuid import uuid4\nfrom pydantic import BaseModel, Field\n\nclass TestSummary(BaseModel):\n    \"\"\"Represents a summary of the concept\"\"\"\n\n    id: str = Field(default_factory=lambda: str(uuid4()), description=\"Unique identifier\")\n    summary: str = Field(description=\"Succinct summary\")\n \nllm = ChatOpenAI(model=\"gpt-3.5-turbo\", temperature=0).with_structured_output(TestSummary)\nparser = PydanticOutputParser(pydantic_object=TestSummary)\nprompt = PromptTemplate(\n    template=\"You are an AI summarizing long texts. TEXT: {stmt}\",\n    input_variables=[\"stmt\"]\n)\nrunnable = prompt | llm | parser \nresult = runnable.invoke({\"stmt\": \"This is a really long piece of literature I'm too lazy to read\"})\n\nThe error is\nValidationError: 1 validation error for Generation\ntext\n  str type expected (type=type_error.str)\n\nAs discussed, if I omit the output parser, I get a dict:\nrunnable = prompt | llm #| parser \nresult = runnable.invoke({\"stmt\": \"This is a really long piece of literature I'm too lazy to read\"})\ntype(result)\ndict"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Debug a ValidationError when combining ChatOpenAI.with_structured_output and PydanticOutputParser in a LangChain LCEL chain.\",\n  \"key_terms\": [\n    \"PydanticOutputParser\",\n    \"with_structured_output\",\n    \"ChatOpenAI\",\n    \"ValidationError\",\n    \"PromptTemplate\"\n  ],\n  \"rewritten_query\": \"LangChain PydanticOutputParser raises ValidationError when used with ChatOpenAI with_structured_output in LCEL chain\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 638,
+  "completion_tokens": 123,
+  "latency_s": 0.679,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:49:42+00:00"
+}

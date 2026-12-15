@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nCan I not add metadata to documents loaded using Chroma.from_documents()\n\nI wanted to add additional metadata to the documents being embedded and loaded into Chroma.\nI'm unable to find a way to add metadata to documents loaded using\nChroma.from_documents(documents, embeddings)\nFor example, imagine I have a text file having details of a particular disease, I wanted to add species as a metadata that is a list of all species it affects.\nAs a round-about way I loaded it in a chromadb collection by adding required metadata and persisted it\nclient = chromadb.PersistentClient(path=\"chromaDB\")\n\ncollection = client.get_or_create_collection(name=\"test\",\n                                             embedding_function=openai_ef,\n                                             metadata={\"hnsw:space\": \"cosine\"})\n\ncollection.add(\n     documents=documents,\n     ids=ids,\n     metadatas=metadata\n)\n\nThis was the result,\ncollection.get(include=['embeddings','metadatas'])\n\nOutput:\n\n{'ids': ['id0',\n'id1',\n'embeddings': [[-0.014580891467630863,\n0.0003901976451743394,\n0.00793908629566431,\n-0.027648288756608963,\n-0.009689063765108585,\n0.010222840122878551,\n-0.00946609303355217,\n-0.002771923551335931,\n-0.04675614833831787,\n-0.02056729979813099,\n0.014364678412675858,\n...\n{'species': 'XYZ', 'source': 'Flu.txt'},\n{'species': 'ABC', 'source': 'Common_cold.txt'}],\n'documents': None,\n'uris': None,\n'data': None}\n\nNow I tried loading it from the directory persisted in the disk using Chroma.from_documents()\ndb = Chroma(persist_directory=\"chromaDB\", embedding_function=embeddings)\n\nBut I don't see anything loaded. db.get() results in this,\ndb.get(include=['metadatas'])\n\nOutput:\n\n{'ids': [],\n'embeddings': None,\n'metadatas': [],\n'documents': None,\n'uris': None,\n'data': None}\n\nPlease help. Need to load metadata to the files being loaded."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user wants to know how to include custom metadata for documents when loading and embedding them using Chroma.from_documents() in LangChain, and why loading a pre-populated persistent Chroma collection via Chroma(persist_directory=...) returns empty results.\", \"key_terms\": [\"Chroma.from_documents\", \"Chroma\", \"persist_directory\", \"metadatas\", \"Document\"], \"rewritten_query\": \"How to add metadata to documents using Chroma.from_documents in LangChain and properly load a persisted Chroma collection with metadata\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 890,
+  "completion_tokens": 121,
+  "latency_s": 3.088,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:33+00:00"
+}

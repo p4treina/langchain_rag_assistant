@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nCan't set custom OpenAI model with langchain on nodejs\n\nI am trying to set \"gpt-3.5-turbo\" model in my OpenAI instance using langchain in node.js, but below way sends my requests defaultly as text-davinci model.\nconst { OpenAI } = require(\"langchain/llms\");\nconst { ConversationChain } = require(\"langchain/chains\");\nconst { BufferMemory } = require(\"langchain/memory\");\n\nconst model = new OpenAI({ model:\"gpt-3.5-turbo\", openAIApiKey: \"###\", temperature: 0.9 });\nconst memory = new BufferMemory();\n\nconst chain = new ConversationChain({llm:model, memory: memory});\n\nasync function x(){\nconst res = await chain.call({input:\"Hello this is xyz!\"});\nconst res2 = await chain.call({input:\"Hello what was my name?\"});\nconsole.log(res);\nconsole.log(res2);\n}\n\nx();\n\nOn documentation, i found the way to setting model with python. It sets with model_name attribute on the instance. But this way doesn't work with nodejs. Is there any way to setting custom models with langchain node.js ?\n\n===\n\nReference answer:\nI looked at the codebase and it seems like modelName is the parameter that you should use.\nIt's strange that the search function in the docs give no results for modelName. I guess it is the same parameters used in python API but in camel case.\nRelationship with Python LangChain\nedit\nDocs have it here\n\n===\n\nNuggets:\n1. In Node.js, use \"modelName\" instead of \"model\" to set the OpenAI model in Langchain.\n2. The parameter naming in Node.js follows camel case conventions.\n3. The documentation may not explicitly mention \"modelName\", which could lead to confusion.\n\n===\n\nCandidate answer:\nYes, you can set a specific model name by passing `modelName` in the configuration object when instantiating the OpenAI model, or by using `ChatOpenAI` with the `model` parameter [langchainjs/langchain/src/chains/tests/conversation_chain.int.test.ts_0_501, langchainjs/examples/src/memory/convex/convex.ts_0_1429].\n\nExample using `OpenAI` with `modelName` [langchainjs/langchain/src/chains/tests/conversation_chain.int.test.ts_0_501]:\n```typescript\nimport { OpenAI } from \"@langchain/openai\";\nimport { ConversationChain } from \"../conversation.js\";\n\nconst model = new OpenAI({ modelName: \"gpt-3.5-turbo-instruct\" });\nconst chain = new ConversationChain({ llm: model });\n```\n\nExample using `ChatOpenAI` [langchainjs/examples/src/memory/convex/convex.ts_0_1429]:\n```typescript\nimport { ChatOpenAI } from \"@langchain/openai\";\nimport { ConversationChain } from \"langchain/chains\";\n\nconst model = new ChatOpenAI({\n  model: \"gpt-3.5-turbo\",\n  temperature: 0,\n});\nconst chain = new ConversationChain({ llm: model });\n```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, {\"n\": 2, \"verdict\": \"covered\"}, {\"n\": 3, \"verdict\": \"missing\"}], \"score\": 4, \"rationale\": \"The candidate correctly identifies the use of `modelName` (or `ChatOpenAI` with `model`) for Node.js, and explains the camelCase naming convention, but does not mention the documentation omission issue.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1048,
+  "completion_tokens": 106,
+  "latency_s": 8.675,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:27:16+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain OpenAIEmbeddings resource not found (404) with AzureOpenAI credentials\n\nI'm having trouble using LangChain embedding with Azure OpenAI credentials - it's showing a 404 error for resource not found.\nstack trace: Error: 404 Resource not found\n    at APIError.generate (c:\\abcproject\\node_modules\\openai\\error.js:53:20\n\nimport { OpenAIEmbeddings } from \"@langchain/openai\"\n\nexport const embeddingModel = new OpenAIEmbeddings({ \n  azureOpenAIApiKey: \"AzureOpenAI api key\",\n  azureOpenAIApiVersion: \"2023-08-01-preview\",\n  azureOpenAIApiDeploymentName: \"gpt-4-32k\",\n  azureOpenAIBasePath:\"Azure OpenAI endpoint\"\n});\n\n===\n\nReference answer:\nThe definition of your OpenAIEmbeddings class is incorrect: you should not have something related to gpt models for embeddings, but \"text-embedding-ada-002\" instead.\nTry modifying your azureOpenAIApiDeploymentName value or better use modelName (see doc)\n\n===\n\nNuggets:\n1. The OpenAIEmbeddings class should use \"text-embedding-ada-002\" as the model for embeddings.\n2. Modify the azureOpenAIApiDeploymentName to correctly reference the embedding model.\n3. Consider using modelName instead of azureOpenAIApiDeploymentName according to the documentation.\n\n===\n\nCandidate answer:\nTo use Azure OpenAI with LangChain, you should use the `AzureOpenAIEmbeddings` class from `@langchain/openai` instead of \n`OpenAIEmbeddings` [langchainjs/examples/src/models/embeddings/azure_openai-base_path.ts_0_612].\n\nExample:\n```typescript\nimport { AzureOpenAIEmbeddings } from \"@langchain/openai\";\n\nconst model = new AzureOpenAIEmbeddings({\n  azureOpenAIApiKey: \"<your_key>\",\n  azureOpenAIApiEmbeddingsDeploymentName: \"<your_embedding_deployment_name>\",\n  azureOpenAIApiVersion: \"<api_version>\",\n  azureOpenAIBasePath: \"https://westeurope.api.microsoft.com/openai/deployments\",\n});\n```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 4,\n  \"rationale\": \"The candidate provides a working solution by recommending the correct class `AzureOpenAIEmbeddings` instead of `OpenAIEmbeddings` with the base path, which implicitly fixes the 404 error caused by using a chat model deployment name for embeddings. However, it misses the specific reference points from the reference answer regarding the model name.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 841,
+  "completion_tokens": 171,
+  "latency_s": 13.624,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:47:15+00:00"
+}

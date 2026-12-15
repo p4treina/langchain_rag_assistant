@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to detect whether ConversationalRetrievalChain called the OpenAI LLM?\n\nI have the following code:\nchat_history = []\nembeddings = OpenAIEmbeddings()\ndb = FAISS.from_documents(chunks, embeddings)\nqa = ConversationalRetrievalChain.from_llm(OpenAI(temperature=0.1), db.as_retriever())\nresult = qa({\"question\": \"What is stack overflow\", \"chat_history\": chat_history})\n\nThe code creates embeddings, creates a FAISS in-memory vector db with some text that I have in chunks array, then it creates a ConversationalRetrievalChain, followed by asking a question.\nBased on what I understand from ConversationalRetrievalChain, when asked a question, it will first query the FAISS vector db, then, if it can't find anything matching, it will go to OpenAI to answer that question.  (is my understanding correct?)\nHow can I detect if it actually called OpenAI to get the answer or it was able to get it from the in-memory vector DB? The result object contains question, chat_history and answer properties and nothing else."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Determine whether ConversationalRetrievalChain invoked the OpenAI LLM or answered from the vector database, and verify how the chain handles retrieval versus generation.\",\n  \"key_terms\": [\n    \"ConversationalRetrievalChain\",\n    \"ConversationalRetrievalChain.from_llm\",\n    \"OpenAI\",\n    \"OpenAIEmbeddings\",\n    \"FAISS\"\n  ],\n  \"rewritten_query\": \"How to track or detect if ConversationalRetrievalChain called the OpenAI LLM or answered directly using the FAISS vector database.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 475,
+  "completion_tokens": 132,
+  "latency_s": 1.012,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:20+00:00"
+}

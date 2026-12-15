@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nImportError when trying to list available Language Models (LLMs) and Chat Models using langchain\n\nI'm currently working on a project that involves Language Models (LLMs) and Chat Models, and I'm using the langchain library in Python to list available models. However, I'm encountering an ImportError when running the code.\nHere's the code snippet I'm using:\nfrom langchain.chat_models import list_available_models\nmodel_names = list_available_models()\nprint(model_names)\n\nThe error message I receive is as follows:\nImportError: cannot import name 'list_available_models' from 'langchain.chat_models' (c:\\Users\\Edge\\AppData\\Local\\Programs\\Python\\Python39\\lib\\site-packages\\langchain\\chat_models\\__init__.py)\n\nI've double-checked the library and the code, but I can't seem to find a solution to this issue. Could someone please help me understand what might be causing this ImportError and how I can resolve it?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve an ImportError when trying to import 'list_available_models' from 'langchain.chat_models'.\", \"key_terms\": [\"list_available_models\", \"langchain.chat_models\", \"ImportError\"], \"rewritten_query\": \"ImportError cannot import name list_available_models from langchain.chat_models in Python langchain library\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 458,
+  "completion_tokens": 80,
+  "latency_s": 2.848,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:20:20+00:00"
+}

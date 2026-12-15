@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow do I call langchain.config.set_mood('creative') so that every chain in my app automatically answers more creatively?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Find out how to configure global settings or mood parameters in LangChain to make chains behave more creatively.\", \"key_terms\": [\"langchain.config.set_mood\"], \"rewritten_query\": \"How to set global mood or configuration parameters in LangChain like langchain.config.set_mood to make chains answer more creatively\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 258,
+  "completion_tokens": 72,
+  "latency_s": 4.821,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:56:22+00:00"
+}

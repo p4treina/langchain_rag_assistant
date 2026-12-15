@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nQuery existing Pinecone index without re-loading the context data\n\nI'm learning Langchain and vector databases.\nFollowing the original documentation I can read some docs, update the database and then make a query.\nhttps://python.langchain.com/en/harrison-docs-refactor-3-24/modules/indexes/vectorstores/examples/pinecone.html\nI want to access the same index and query it again, but without re-loading the embeddings and adding the vectors again to the ddbb.\nHow can I generate the same docsearch object without creating new vectors?\n# Load source Word doc\nloader = UnstructuredWordDocumentLoader(\"C:/Users/ELECTROPC/utilities/openai/data_test.docx\", mode=\"elements\")\ndata = loader.load()\n\n# Text splitting\ntext_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)\ntexts = text_splitter.split_documents(data)\n\n# Upsert vectors to Pinecone Index\npinecone.init(\n    api_key=PINECONE_API_KEY,  # find at app.pinecone.io\n    environment=PINECONE_API_ENV\n)\nindex_name = \"mlqai\"\nembeddings = OpenAIEmbeddings(openai_api_key=os.environ['OPENAI_API_KEY'])\n\ndocsearch = Pinecone.from_texts([t.page_content for t in texts], embeddings, index_name=index_name)\n\n\n# Query\nllm = OpenAI(temperature=0, openai_api_key=os.environ['OPENAI_API_KEY'])\nchain = load_qa_chain(llm, chain_type=\"stuff\")\n\nquery = \"que sabes de los patinetes?\"\ndocs = docsearch.similarity_search(query)\nanswer = chain.run(input_documents=docs, question=query)\nprint(answer)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Connect to an existing Pinecone vector store index in LangChain to perform queries without re-uploading or re-embedding documents.\",\n  \"key_terms\": [\n    \"Pinecone\",\n    \"Pinecone.from_texts\",\n    \"similarity_search\",\n    \"OpenAIEmbeddings\",\n    \"load_qa_chain\"\n  ],\n  \"rewritten_query\": \"How to connect to an existing Pinecone index in LangChain and perform a similarity search without re-embedding or re-uploading documents using Pinecone vectorstore.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 656,
+  "completion_tokens": 133,
+  "latency_s": 1.143,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:23+00:00"
+}

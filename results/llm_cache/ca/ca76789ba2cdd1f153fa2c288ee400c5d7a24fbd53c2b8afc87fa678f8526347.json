@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nError with LangChain ChatPromptTemplate.from_messages\n\nAs shown in LangChain Quickstart, I am trying the following Python code:\nfrom langchain.prompts.chat import ChatPromptTemplate\ntemplate = \"You are a helpful assistant that translates {input_language} to {output_language}.\"\nhuman_template = \"{text}\"\n\nchat_prompt = ChatPromptTemplate.from_messages([\n    (\"system\", template),\n    (\"human\", human_template),\n])\n\nchat_prompt.format_messages(input_language=\"English\", output_language=\"French\", text=\"I love programming.\")\n\nBut when I run the above code, I get the following error:\nTraceback (most recent call last):\n   File \"/home/yser364/Projets/SinappsIrdOpenaiQA/promptWorkout.py\", line 6, in <module>\n     chat_prompt = ChatPromptTemplate.from_messages([\n   File \"/home/yser364/.local/lib/python3.10/site-packages/langchain/prompts/chat.py\", line 220, in from_messages\n     return cls(input_variables=list(input_vars), messages=messages)\n   File \"/home/yser364/.local/lib/python3.10/site-packages/langchain/load/serializable.py\", line 64, in __init__\n     super().__init__(**kwargs)\n   File \"pydantic/main.py\", line 341, in pydantic.main.BaseModel.__init__\n pydantic.error_wrappers.ValidationError: 4 validation errors for ChatPromptTemplate\n messages -> 0\n   value is not a valid dict (type=type_error.dict)\n messages -> 0\n   value is not a valid dict (type=type_error.dict)\n messages -> 1\n   value is not a valid dict (type=type_error.dict)\n messages -> 1\n   value is not a valid dict (type=type_error.dict)\n\nI use Python 3.10.12."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve pydantic validation error when creating a ChatPromptTemplate using ChatPromptTemplate.from_messages with tuple message formats in LangChain.\", \"key_terms\": [\"ChatPromptTemplate\", \"ChatPromptTemplate.from_messages\", \"ValidationError\"], \"rewritten_query\": \"LangChain ChatPromptTemplate.from_messages ValidationError value is not a valid dict when creating chat prompt templates from tuples.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 702,
+  "completion_tokens": 86,
+  "latency_s": 0.782,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:46:05+00:00"
+}

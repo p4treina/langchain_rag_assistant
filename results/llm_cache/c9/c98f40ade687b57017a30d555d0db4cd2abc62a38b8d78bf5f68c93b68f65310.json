@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain: Reduce size of tokens being passed to OpenAI\n\nI am using LangChain to create embeddings and then ask a question to those embeddings like so:\nembeddings: OpenAIEmbeddings = OpenAIEmbeddings(disallowed_special=())\ndb = DeepLake(\n    dataset_path=deeplake_url,\n    read_only=True,\n    embedding_function=embeddings,\n)\nretriever: VectorStoreRetriever = db.as_retriever()\nmodel = ChatOpenAI(model_name=\"gpt-3.5-turbo\") \nqa = ConversationalRetrievalChain.from_llm(model, retriever=retriever)\nresult = qa({\"question\": question, \"chat_history\": chat_history})\n\nBut I am getting the following error:\nFile \"/xxxxx/openai/api_requestor.py\", line 763, in _interpret_response_line\n    raise self.handle_error_response(\nopenai.error.InvalidRequestError: This model's maximum context length is 4097 tokens. However, your messages resulted in 13918 tokens. Please reduce the length of the messages.\n\nThe chat_history is empty and the question is quite small.\nHow can I reduce the size of tokens being passed to OpenAI?\nI'm assuming the response from the embeddings is too large being passed to openai. It might be easy enough to just figure out how to truncate the data being sent to openai."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Reduce the number of tokens passed to the OpenAI LLM in a LangChain ConversationalRetrievalChain to prevent exceeding the maximum context length.\", \"key_terms\": [\"ConversationalRetrievalChain\", \"ChatOpenAI\", \"VectorStoreRetriever\", \"OpenAIEmbeddings\", \"InvalidRequestError\", \"maximum context length\"], \"rewritten_query\": \"LangChain ConversationalRetrievalChain reduce context length tokens OpenAI max tokens ChatOpenAI retriever truncate documents\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 549,
+  "completion_tokens": 99,
+  "latency_s": 11.407,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:13:35+00:00"
+}
