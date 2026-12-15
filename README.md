@@ -94,7 +94,26 @@ refusal rate on unanswerable vs false-refusal rate on dev._
 
 ### Test (held-out, run once)
 
-_TODO (Phase 8)._
+Run once on 2026-12-15 with the config frozen after dev (commit `072868f`): query cleaning on, hybrid
+(dense + BM25, RRF), no rerank, top_n = 10 chunks; generator and judge `gemini-flash-lite-latest`.
+61 test queries, no tuning after this run.
+
+| Metric | Dev (142) | Test (61) |
+|---|---|---|
+| Retrieval, hybrid: recall@10 / nDCG@10 / MRR | .182 / .217 / .398 | .157 / .211 / .437 |
+| Hybrid + rerank nDCG@10 (ablation) | .187 | .185 |
+| Answer score mean (1-5) | 1.92 | 2.16 |
+| Nugget coverage (partial = 0.5) | .226 | .294 |
+| Refused on real queries (`sufficient=false`) | 56.3% | 52.5% |
+| Refused on unanswerable set (15) | 93.3% | 93.3% |
+| Cited IDs in retrieved set | 99.2% | 98.5% |
+| Cited IDs in qrels | 44.6% | 42.4% |
+| Format errors | 0 | 0 |
+
+Test is in line with dev, so the dev choices did not overfit; the slightly higher test scores are
+within the noise of 61 queries. Commands: `uv run python -m eval.retrieval_eval --split test`, then
+`eval.answer_eval`, `eval.citation_eval`, `eval.abstention_eval` with `--split test`. Sources:
+`results/*_test.json`.
 
 ### Latency and cost per query
 
