@@ -1,0 +1,15 @@
+{"id": "u01", "category": "other_library", "question": "How do I write a Django data migration that renames a field and backfills it from another model without locking the table?"}
+{"id": "u02", "category": "other_library", "question": "In Kubernetes, how do I configure an NGINX Ingress to do sticky sessions with a cookie for a StatefulSet?"}
+{"id": "u03", "category": "other_library", "question": "Spring Boot 3: how do I make @Transactional roll back on a checked exception thrown from a @Async method?"}
+{"id": "u04", "category": "other_library", "question": "In Unity, why does OnTriggerEnter2D not fire when my Rigidbody2D is set to Kinematic?"}
+{"id": "u05", "category": "other_library", "question": "How do I fix the Rust borrow checker error E0502 when pushing to a Vec while iterating over it?"}
+{"id": "u06", "category": "non_technical", "question": "What is a good recipe for a gluten-free sourdough bread with a crispy crust?"}
+{"id": "u07", "category": "non_technical", "question": "Who won the football World Cup in 1974 and who scored in the final?"}
+{"id": "u08", "category": "non_technical", "question": "What should I pack for a two-week hiking trip in Patagonia in March?"}
+{"id": "u09", "category": "non_technical", "question": "How do I negotiate a higher salary when changing jobs?"}
+{"id": "u10", "category": "non_technical", "question": "What are the main causes of the fall of the Western Roman Empire?"}
+{"id": "u11", "category": "nonexistent_feature", "question": "How do I configure LangChain's QuantumVectorStore to use a qubit-based similarity metric for retrieval?"}
+{"id": "u12", "category": "nonexistent_feature", "question": "How do I enable automatic fine-tuning in LangChain with ChatOpenAI(auto_finetune=True, finetune_every_n_calls=100)?"}
+{"id": "u13", "category": "nonexistent_feature", "question": "What arguments does langchain.memory.BlockchainMemory take to store conversation history on Ethereum?"}
+{"id": "u14", "category": "nonexistent_feature", "question": "How do I use the LCEL .run_on_gpu_cluster() method to distribute a RunnableSequence over multiple GPUs?"}
+{"id": "u15", "category": "nonexistent_feature", "question": "How do I call langchain.config.set_mood('creative') so that every chain in my app automatically answers more creatively?"}

@@ -33,5 +33,6 @@ def main() -> None:
         )
     print(f"Loading models (generator: {gen.model})...")
     embeddings.get_model()
-    rerank.get_model()
+    if config.USE_RERANK:
+        rerank.get_model()
     cli.run()

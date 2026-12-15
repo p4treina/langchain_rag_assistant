@@ -1,0 +1,1830 @@
+{
+ "split": "dev",
+ "answers_run_at": "2026-12-15T08:48:42+00:00",
+ "run_at": "2026-12-15T08:51:45+00:00",
+ "aggregate": {
+  "n_queries": 142,
+  "n_answered": 142,
+  "n_citations": 131,
+  "citations_per_answer": 0.9225,
+  "cited_in_retrieved": 0.9924,
+  "cited_in_qrels": 0.4462,
+  "answers_without_citations": 61,
+  "answers_with_invalid_citation": 1,
+  "answers_citing_a_relevant_doc": 47,
+  "answers_with_relevant_doc_retrieved": 92
+ },
+ "per_query": [
+  {
+   "query_id": "76501723",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 6,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77081638",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "75864073",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/providers/unstructured.mdx_0_8234"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "75952371",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "langchainjs/langchain/src/chains/tests/conversation_chain.int.test.ts_0_501"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "75979420",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76080831",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_22343_31938"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76111075",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 5,
+   "cited_relevant_ids": [
+    "langchainjs/examples/src/indexes/vector_stores/chroma/fromDocs.ts_0_1037"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76184540",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76185221",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/document_loaders/word_document.py_0_4634"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76240871",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/vectorstores/sap_hanavector.ipynb_13724_20867"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76244938",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76265631",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76284412",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76288582",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76293427",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76313568",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76341201",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76387002",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76405986",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76407803",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76400798",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76421734",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/partners/qdrant/langchain_qdrant/qdrant.py_821_8768"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76421921",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "openai-cookbook/examples/RAG_with_graph_db.ipynb_41958_48811"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76422571",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76450328",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76451997",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76456041",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76482987",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "chroma/docs/docs.trychroma.com/pages/guides/index.md_15395_22747",
+    "chroma/docs/docs.trychroma.com/pages/troubleshooting.md_0_3352"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76517720",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/tools/pandas.ipynb_0_6109"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76525263",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76546004",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 5,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76551067",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchain/libs/core/langchain_core/prompts/base.py_10806_16031"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76554411",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/langchain/langchain/chains/combine_documents/stuff.py_4028_11554"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76574260",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchainjs/docs/core_docs/docs/integrations/vectorstores/hnswlib.ipynb_0_6756"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76633711",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76633836",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76645870",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76669635",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76768113",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76779817",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76800148",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76864606",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 3,
+   "n_valid": 3,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/langchain/langchain/chains/conversational_retrieval/base.py_9181_18661"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76874633",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76880224",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/providers/docarray.mdx_0_1011",
+    "langchain/libs/community/langchain_community/vectorstores/docarray/base.py_0_6958"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76906469",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76933933",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 3,
+   "n_valid": 3,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchainjs/examples/src/use_cases/sql/agents/example_selector.ts_0_3771"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76941870",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76980939",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/providers/unstructured.mdx_0_8234"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76990736",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "llama_index/docs/docs/understanding/putting_it_all_together/agents.md_0_4486"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "76997109",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77011579",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77013746",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77018045",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/document_loaders/azure_blob_storage_file.py_0_1644"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77043020",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77045559",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77057028",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/llms/vertexai.py_7155_13950"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77082429",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77089465",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchainjs/examples/src/models/llm/sagemaker_endpoint.ts_0_1773",
+    "langchainjs/libs/langchain-community/src/llms/tests/sagemaker_endpoint.int.test.ts_0_3714"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77124499",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 3,
+   "n_valid": 3,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77178370",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77190799",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77328508",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 4,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/text_embedding/azureopenai.ipynb_0_7175",
+    "langchain/libs/community/langchain_community/embeddings/openai.py_4621_11439"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77345121",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77352103",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77407632",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 3,
+   "n_valid": 3,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77410975",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77438980",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/vectorstores/azuresearch.py_9434_18395"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77446419",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77457590",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77464554",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77465301",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77470249",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77507520",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77533040",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_4107_13535"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77536364",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 5,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77544292",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 5,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/vectorstores/redis/base.py_16814_25470"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77557699",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77561864",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/document_loaders/pypdfium2.ipynb_0_7315"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77570745",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77570838",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77644218",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/vectorstores/pinecone.py_1163_9654"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77645110",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 4,
+   "n_valid": 4,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77660869",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77679383",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 5,
+   "cited_relevant_ids": [
+    "langchain/libs/core/langchain_core/tools/base.py_10557_19669"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77683730",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77714704",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77715526",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchain/libs/langchain/langchain/chat_models/__init__.py_0_2057"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77719933",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 3,
+   "n_valid": 3,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 6,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/vectorstores/mongodb_atlas.py_729_10183",
+    "langchain/templates/mongo-parent-document-retrieval/mongo_parent_document_retrieval/chain.py_0_2794"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77744941",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/utilities/python.py_0_640",
+    "langchain/libs/langchain/langchain/tools/__init__.py_0_5840"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77753658",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/integrations/chat/llamacpp.ipynb_0_6978",
+    "langchain/docs/docs/integrations/providers/llamacpp.mdx_0_1286"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77759618",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77762811",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77782167",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77785558",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 4,
+   "cited_relevant_ids": [
+    "langchainjs/examples/src/models/embeddings/azure_openai-base_path.ts_0_612"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77797163",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77797689",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/document_loaders/confluence.py_780_9240"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77828572",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/core/langchain_core/prompts/chat.py_27425_36259"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77844073",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_40612_42940",
+    "langchain/libs/partners/chroma/langchain_chroma/vectorstores.py_4107_13535"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77883233",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77921898",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77947395",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "langchain/libs/partners/huggingface/langchain_huggingface/llms/huggingface_pipeline.py_0_9265"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77981098",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77990896",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/embeddings/huggingface.py_0_9358"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "77998898",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/agent_toolkits/sql/base.py_0_9416"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78005051",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78017053",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/langchain/langchain/agents/agent_toolkits/python/__init__.py_0_1094"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78020395",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78048414",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 4,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/how_to/qa_sources.ipynb_0_6680"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78102745",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78115486",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78128795",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78145421",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78149859",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78153954",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78155250",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78165764",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78171598",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78173243",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78199269",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78213463",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78216871",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78268258",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78269598",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78307073",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78314415",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 2,
+   "n_retrieved_relevant": 3,
+   "cited_relevant_ids": [
+    "langchain/libs/core/langchain_core/pydantic_v1/dataclasses.py_0_947",
+    "langchain/libs/langchain/langchain/document_loaders/text.py_0_629"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78322637",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78352032",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78352556",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78366661",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 4,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78379953",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 4,
+   "n_valid": 3,
+   "n_invalid": 1,
+   "n_cited_relevant": 3,
+   "n_retrieved_relevant": 7,
+   "cited_relevant_ids": [
+    "langchain/docs/docs/how_to/assign.ipynb_0_6691",
+    "langchain/docs/docs/how_to/passthrough.ipynb_0_5722",
+    "langchain/libs/langchain/langchain/chains/retrieval.py_0_2742"
+   ],
+   "invalid_cited_ids": [
+    "langchain/docs/docs/tools_prompting.ipynb_12930_15233"
+   ]
+  },
+  {
+   "query_id": "78396549",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78409544",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/community/langchain_community/agent_toolkits/sql/base.py_0_9416"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78485621",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78489329",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78503869",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78545754",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 6,
+   "cited_relevant_ids": [
+    "langchain/templates/rag-milvus/rag_milvus/chain.py_0_2427"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78549270",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 2,
+   "n_valid": 2,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78552532",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 1,
+   "n_retrieved_relevant": 2,
+   "cited_relevant_ids": [
+    "langchain/libs/core/langchain_core/globals.py_0_8835"
+   ],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78574282",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78631323",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 4,
+   "n_valid": 4,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78656632",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 1,
+   "n_valid": 1,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 0,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  },
+  {
+   "query_id": "78314847",
+   "abstained": false,
+   "format_error": false,
+   "n_cited": 0,
+   "n_valid": 0,
+   "n_invalid": 0,
+   "n_cited_relevant": 0,
+   "n_retrieved_relevant": 1,
+   "cited_relevant_ids": [],
+   "invalid_cited_ids": []
+  }
+ ]
+}

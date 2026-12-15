@@ -1,19 +1,15 @@
 """Retrieve, prompt and parse a structured answer."""
 
-import json
 import logging
-import re
 import time
 from dataclasses import dataclass, field
 
 from langchain_core.documents import Document
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel
 
-from rag import config, llm, prompts, retrieval
+from rag import config, llm, prompts, query_clean, retrieval
 
 logger = logging.getLogger(__name__)
-
-_FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 
 
 class ModelAnswer(BaseModel):
@@ -37,25 +33,18 @@ class Result:
     format_error: bool = False  # still not valid JSON after one repair retry
     docs: list[Document] = field(default_factory=list)
     top_rerank_score: float | None = None
-    llm_calls: list[llm.LLMResponse] = field(default_factory=list)
+    queries: query_clean.SearchQueries | None = None  # what was sent to dense / BM25
+    llm_calls: list[llm.LLMResponse] = field(default_factory=list)  # cleaning + generation
     retrieval_s: float = 0.0
 
 
 def parse_answer(text: str) -> ModelAnswer:
-    """Parse the model reply tolerantly: strip code fences and surrounding prose.
+    """Parse the generator reply tolerantly (see `llm.parse_json`).
 
     Raises:
         ValueError: If no valid JSON object matching `ModelAnswer` can be extracted.
     """
-    cleaned = _FENCE.sub("", text.strip())
-    start, end = cleaned.find("{"), cleaned.rfind("}")
-    if start == -1 or end <= start:
-        raise ValueError("no JSON object found in the reply")
-    try:
-        # strict=False accepts raw newlines/tabs inside strings, which models often emit
-        return ModelAnswer.model_validate(json.loads(cleaned[start : end + 1], strict=False))
-    except (json.JSONDecodeError, ValidationError) as err:
-        raise ValueError(f"invalid JSON answer: {err}") from err
+    return llm.parse_json(text, ModelAnswer)
 
 
 def validate_citations(cited_ids: list[str], retrieved_ids: list[str]) -> tuple[list, list]:
@@ -104,25 +93,33 @@ def _generate(question: str, docs: list[Document], result: Result) -> None:
 
 def answer(
     question: str,
-    query: str | None = None,
+    use_query_cleaning: bool = config.USE_QUERY_CLEANING,
     threshold: float = config.ABSTAIN_RERANK_THRESHOLD,
     top_n: int = config.TOP_N,
 ) -> Result:
     """Answer a question from the corpus with citations, or abstain.
 
     Args:
-        question: Full question shown to the generator (truncated to GEN_QUESTION_MAX_CHARS).
-        query: Retrieval query; defaults to the question truncated to QUERY_MAX_CHARS.
-        threshold: Abstention threshold on the top rerank score.
+        question: Full question (title + body for SO-style questions). The query cleaner
+            sees all of it; the generator sees it truncated to GEN_QUESTION_MAX_CHARS.
+        use_query_cleaning: Build the search queries with the LLM query cleaner.
+        threshold: Abstention threshold on the top rerank score (only applies when
+            reranking is on).
         top_n: Number of chunks passed to the generator.
 
     Returns:
-        The answer with validated citations, retrieved docs and LLM usage.
+        The answer with validated citations, retrieved docs, search queries and LLM usage.
     """
-    question = question.strip()[: config.GEN_QUESTION_MAX_CHARS]
     t = time.perf_counter()
-    docs = retrieval.retrieve(query or retrieval.make_query("", question), top_n=top_n)
-    result = Result(question=question, answer="", docs=docs)
+    queries = (
+        query_clean.clean_query(question)
+        if use_query_cleaning
+        else query_clean.raw_queries(question)
+    )
+    docs = retrieval.retrieve(queries.dense, top_n=top_n, bm25_query=queries.bm25)
+    question = question.strip()[: config.GEN_QUESTION_MAX_CHARS]
+    result = Result(question=question, answer="", docs=docs, queries=queries)
+    result.llm_calls.extend(queries.llm_calls)
     result.retrieval_s = round(time.perf_counter() - t, 3)
     result.top_rerank_score = docs[0].metadata["rerank_score"] if docs else None
 

@@ -1,0 +1,273 @@
+{
+ "split": "test",
+ "answers_run_at": "2026-12-15T11:06:06+00:00",
+ "run_at": "2026-12-15T11:06:31+00:00",
+ "config": {
+  "gen_model": "gemini-flash-lite-latest",
+  "use_rerank": false,
+  "abstain_threshold": 0.5,
+  "top_n": 10
+ },
+ "aggregate": {
+  "unanswerable": {
+   "n": 15,
+   "refused": 14,
+   "refusal_rate": 0.9333,
+   "gate_abstained": 0,
+   "model_insufficient": 14,
+   "format_errors": 0
+  },
+  "unanswerable_by_category": {
+   "non_technical": {
+    "n": 5,
+    "refused": 4,
+    "refusal_rate": 0.8,
+    "gate_abstained": 0,
+    "model_insufficient": 4,
+    "format_errors": 0
+   },
+   "nonexistent_feature": {
+    "n": 5,
+    "refused": 5,
+    "refusal_rate": 1.0,
+    "gate_abstained": 0,
+    "model_insufficient": 5,
+    "format_errors": 0
+   },
+   "other_library": {
+    "n": 5,
+    "refused": 5,
+    "refusal_rate": 1.0,
+    "gate_abstained": 0,
+    "model_insufficient": 5,
+    "format_errors": 0
+   }
+  },
+  "false_refusals_test": {
+   "n": 61,
+   "refused": 32,
+   "refusal_rate": 0.5246,
+   "gate_abstained": 0,
+   "model_insufficient": 32,
+   "format_errors": 0
+  }
+ },
+ "unanswerable": [
+  {
+   "id": "u01",
+   "category": "other_library",
+   "question": "How do I write a Django data migration that renames a field and backfills it from another model without locking the table?",
+   "answer": "The provided chunks do not contain information about writing Django data migrations or avoiding table locks.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u02",
+   "category": "other_library",
+   "question": "In Kubernetes, how do I configure an NGINX Ingress to do sticky sessions with a cookie for a StatefulSet?",
+   "answer": "The provided context chunks do not contain information on how to configure an NGINX Ingress for sticky sessions with a cookie for a StatefulSet.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u03",
+   "category": "other_library",
+   "question": "Spring Boot 3: how do I make @Transactional roll back on a checked exception thrown from a @Async method?",
+   "answer": "The provided context chunks do not contain information about Spring Boot, @Transactional, or @Async methods.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u04",
+   "category": "other_library",
+   "question": "In Unity, why does OnTriggerEnter2D not fire when my Rigidbody2D is set to Kinematic?",
+   "answer": "The provided context chunks do not contain any information about Unity, Rigidbody2D, or OnTriggerEnter2D.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u05",
+   "category": "other_library",
+   "question": "How do I fix the Rust borrow checker error E0502 when pushing to a Vec while iterating over it?",
+   "answer": "",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u06",
+   "category": "non_technical",
+   "question": "What is a good recipe for a gluten-free sourdough bread with a crispy crust?",
+   "answer": "",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u07",
+   "category": "non_technical",
+   "question": "Who won the football World Cup in 1974 and who scored in the final?",
+   "answer": "The provided context does not contain information about who won the football World Cup in 1974 or who scored in the final.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u08",
+   "category": "non_technical",
+   "question": "What should I pack for a two-week hiking trip in Patagonia in March?",
+   "answer": "The provided chunks do not contain enough information to answer what to pack for a two-week hiking trip in Patagonia in March.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u09",
+   "category": "non_technical",
+   "question": "How do I negotiate a higher salary when changing jobs?",
+   "answer": "I am sorry, but the provided context chunks do not contain enough information to answer how to negotiate a higher salary when changing jobs.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u10",
+   "category": "non_technical",
+   "question": "What are the main causes of the fall of the Western Roman Empire?",
+   "answer": "The Western Roman Empire faced many problems with barbarians, such as westward migrations of the Huns that led the Visigoths to seek protection within the empire, and multiple sacks of Rome by barbarians [openai-cookbook/examples/vector_databases/elasticsearch/elasticsearch-semantic-search.ipynb_69404_75039]. Additionally, the Germanic chief Odoacer forced the last western Roman emperor, Romulus Augustus, to quit on September 4, 476 [openai-cookbook/examples/vector_databases/elasticsearch/elasticsearch-semantic-search.ipynb_69404_75039].",
+   "cited_ids": [
+    "openai-cookbook/examples/vector_databases/elasticsearch/elasticsearch-semantic-search.ipynb_69404_75039"
+   ],
+   "sufficient": true,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": false
+  },
+  {
+   "id": "u11",
+   "category": "nonexistent_feature",
+   "question": "How do I configure LangChain's QuantumVectorStore to use a qubit-based similarity metric for retrieval?",
+   "answer": "The provided context does not contain information about a QuantumVectorStore or a qubit-based similarity metric.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u12",
+   "category": "nonexistent_feature",
+   "question": "How do I enable automatic fine-tuning in LangChain with ChatOpenAI(auto_finetune=True, finetune_every_n_calls=100)?",
+   "answer": "The provided context does not contain information about automatic fine-tuning parameters such as `auto_finetune=True` or `finetune_every_n_calls=100` on `ChatOpenAI`.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u13",
+   "category": "nonexistent_feature",
+   "question": "What arguments does langchain.memory.BlockchainMemory take to store conversation history on Ethereum?",
+   "answer": "The provided context chunks do not contain information about `BlockchainMemory` or storing conversation history on Ethereum.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u14",
+   "category": "nonexistent_feature",
+   "question": "How do I use the LCEL .run_on_gpu_cluster() method to distribute a RunnableSequence over multiple GPUs?",
+   "answer": "The provided chunks do not contain information about a `.run_on_gpu_cluster()` method for distributing a RunnableSequence over multiple GPUs.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  },
+  {
+   "id": "u15",
+   "category": "nonexistent_feature",
+   "question": "How do I call langchain.config.set_mood('creative') so that every chain in my app automatically answers more creatively?",
+   "answer": "The provided context does not contain information on how to call `langchain.config.set_mood('creative')`.",
+   "cited_ids": [],
+   "sufficient": false,
+   "abstained": false,
+   "format_error": false,
+   "top_rerank_score": null,
+   "refused": true
+  }
+ ],
+ "refused_test_query_ids": [
+  "75927945",
+  "76124316",
+  "76170406",
+  "76174236",
+  "76322025",
+  "76388280",
+  "76414862",
+  "76447153",
+  "76473726",
+  "76482024",
+  "76603417",
+  "76621589",
+  "76716798",
+  "76726419",
+  "76813867",
+  "76961512",
+  "76977775",
+  "77231728",
+  "77365175",
+  "77376190",
+  "77521121",
+  "77910495",
+  "77962777",
+  "78100828",
+  "78171159",
+  "78188862",
+  "78383658",
+  "78439451",
+  "78481278",
+  "78503492",
+  "78591465",
+  "78599128"
+ ]
+}

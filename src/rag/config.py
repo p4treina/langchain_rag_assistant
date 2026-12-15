@@ -40,21 +40,41 @@ DENSE_TOP_N = 100
 BM25_TOP_N = 100
 RERANK_CANDIDATES = 30
 TOP_N = 10
-# Retrieval query = title + body truncated to this many chars (SO bodies can be very long).
+# Raw-query fallback (query cleaning off or failed): dense query = title + body truncated to this
+# many chars (bodies can be very long).
 QUERY_MAX_CHARS = 1000
 
+# Phase 6: reranking off by default; it lowered nDCG@10 on dev (0.174 -> 0.138, v1 eval).
+USE_RERANK = False
 RERANK_MODEL = "BAAI/bge-reranker-base"
 # Fallback if bge-reranker-base is too slow on CPU: "cross-encoder/ms-marco-MiniLM-L-6-v2"
 RERANK_MAX_TOKENS = 512
 RERANK_BATCH_SIZE = 16
 
+# LLM query cleaning (query_clean.py): the raw question -> intent, key terms, rewritten query.
+USE_QUERY_CLEANING = True
+QUERY_CLEAN_TEMPERATURE = 0.0
+QUERY_CLEAN_MAX_KEY_TERMS = 20
+# Retries after a failed cleaning call (API error or invalid JSON) before the raw-query fallback.
+QUERY_CLEAN_RETRIES = 1
+# Token budget (bge tokenizer) for the dense query: rewritten query + as many key terms as fit,
+# below the 512 limit minus the bge query instruction.
+DENSE_QUERY_MAX_TOKENS = 480
+
 # Abstention gate: below this top rerank score, answer "not enough information" without
-# calling the generator. PLACEHOLDER: calibrate on the dev split in Phase 6.
+# calling the generator. Only active when USE_RERANK is on; with rerank off (final config) there
+# is no rerank score, so it never fires and was not calibrated. Abstention then relies on the
+# model's `sufficient` flag alone.
 ABSTAIN_RERANK_THRESHOLD = 0.5
 ABSTAIN_MESSAGE = "Not enough information in the knowledge base to answer this question."
 
-# Question text passed to the generator (title + body); long SO bodies are truncated.
+# Question text passed to the generator (title + body); long bodies are truncated.
 GEN_QUESTION_MAX_CHARS = 4000
+
+# Answer-quality judge (eval/answer_eval.py). PLAN step 18: judge with the generator's own
+# model ("gen" role); set to "judge" to use the separate JUDGE_* model instead.
+ANSWER_JUDGE_ROLE = "gen"
+JUDGE_TEMPERATURE = 0.0
 
 # LLM calls (llm.py). Model IDs and keys come from .env; see .env.example.
 LLM_CACHE_DIR = PROJECT_ROOT / "results" / "llm_cache"
