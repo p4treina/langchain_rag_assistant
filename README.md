@@ -64,6 +64,9 @@ All LLM calls go through a disk cache keyed by (model, messages, temperature)
 [results/llm_cache/](results/llm_cache/) (pruned to the calls those runs make), so reruns reproduce the
 numbers without quota. The client still checks its config at startup, so set `GEMINI_API_KEY` to any
 non-empty value when you have no key; a cache miss then fails loudly instead of calling the API.
+One dev question (78549270) pastes a real-looking OpenAI key; it is replaced with `sk-REDACTED` in the
+stored `request` field of the affected cache entries. Lookup uses the file name (hash of the live
+prompt), so replay is unaffected.
  
 ## Approach and key decisions
  
