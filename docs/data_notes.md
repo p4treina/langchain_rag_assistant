@@ -84,6 +84,31 @@ not exist. The correct name is `freshstack/queries-oct-2024`.
 - Retrieval query (CLAUDE.md): `query_title` + truncated `query_text`; bodies are long and
   contain code and error traces.
 
+### What qrels are and how we use them
+
+*Qrels* ("query relevance judgments", a term from TREC-style IR evaluation) are the answer key for
+retrieval: for each query, the list of corpus documents judged relevant to it. Here they are binary
+(relevant / not) and at the `doc_id` level: a doc is relevant to a query if it supports at least one
+of the query's nuggets. Example: for query 78314847 (AzureOpenAI `AttributeError`), the qrels include
+the `AzureChatOpenAI` source file (`langchain/libs/community/langchain_community/chat_models/azure_openai.py_641_9733`), because it supports the nugget "use `AzureChatOpenAI` instead of
+`AzureOpenAI`".
+
+Used in (only under `eval/` and `notebooks/`, never in `src/rag/`):
+
+- `eval/retrieval_eval.py`: recall@k, nDCG@10 and MRR compare the ranked, doc-deduplicated
+  retrieval results with the qrels.
+- `eval/citation_eval.py`: share of cited doc_ids that are in the qrels (cited ∩ qrels), and how
+  many qrels docs reached the prompt (`n_retrieved_relevant`).
+- `notebooks/error_analysis.ipynb`: a low-scoring answer with no qrels doc in the prompt is a
+  *retrieval miss*; with one, a generation failure.
+
+Caveat: the qrels are **incomplete**. Only the candidates in the judged pool were labelled (the
+`relevant_corpus_ids` + `non_relevant_corpus_ids` of each nugget), so a retrieved doc outside the
+qrels is *unjudged*, not necessarily irrelevant. Retrieval scores and "cited ∩ qrels" are
+therefore lower bounds, and some "retrieval misses" may still have had useful chunks. The qrels
+can also be noisy in the other direction: some relevant-labelled docs only touch the topic (e.g.
+77013746, a llama_index Streamlit tutorial counted as relevant for a memory-release question).
+
 ### Sample (query 76501723)
 - Title: "issue parsing json file with Langchain" (langchain.js `JSONLoader` yields 13 docs instead of 3).
 - Nuggets: "The JSON file contains an array of JavaScript objects, each representing a job." /
