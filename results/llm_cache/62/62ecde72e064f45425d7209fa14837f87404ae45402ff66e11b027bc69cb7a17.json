@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to change distance function in `langchain` similarity_search\n\nI have two questions:\n\nHow could I change the distance metric directly in the function similarity_search. Because by default the function similarity_search uses euclidean distance and I want e.g. cosine. Ho could I do that?\n\nfrom eurelis_langchain_solr_vectorstore import Solr\n\nembeddings_model = OpenAIEmbeddings(model=\"bge-small-en\")\n\nvector_store = Solr(embeddings_model, core_kwargs={\n    'page_content_field': 'content',  # field containing the text content\n    'vector_field': 'content_vec',    # field containing the embeddings of the text content\n    'core_name': 'default',         # core name\n    'url_base': 'http://localhost:8983/solr' # base url to access solr\n})\n\n# here I want to use cosine distance metric\nvector_store.similarity_search(\"relevant question\", k=5)\n\n\n\nHow could I change the distance metric directly in as_retriever?\n\n# here I want to use cosine distance metric\nretriever = vector_store.as_retriever(search_kwargs={'k': 5})"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Change the distance metric (e.g., from euclidean to cosine) for similarity_search and as_retriever in LangChain vector stores or specific integrations like Solr.\",\n  \"key_terms\": [\n    \"similarity_search\",\n    \"as_retriever\",\n    \"OpenAIEmbeddings\",\n    \"search_kwargs\",\n    \"distance_metric\"\n  ],\n  \"rewritten_query\": \"How to change the distance metric or similarity function to cosine in LangChain similarity_search and as_retriever search_kwargs\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 500,
+  "completion_tokens": 132,
+  "latency_s": 1.288,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:24:47+00:00"
+}

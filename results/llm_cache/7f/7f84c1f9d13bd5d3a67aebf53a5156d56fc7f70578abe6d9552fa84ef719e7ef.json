@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to retrieve ids and metadata associated with embeddings of a particular pdf file and not just for the entire collection chromadb?\n\nI am working on a chat application in Langchain, Python. The idea is that user submits some pdf files that the chat model is trained on and then asks questions from the model regarding those documents. The embeddings are stored in Chromadb vector database. So effectively a RAG-based solution.\nNow, both the creation and storage of embeddings are working fine and also chat is working good. However, I am storing my custom metadata to the embeddings and some ids. The code for that is given as under:\ndef read_docs(pdf_file):\n    pdf_loader = PyPDFLoader(pdf_file)\n    pdf_documents = pdf_loader.load()\n\n    text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=200)\n    documents = text_splitter.split_documents(pdf_documents)\n    \n    return documents\n\ndef generate_and_store_embeddings(documents, pdf_file, user_id):\n    client = chromadb.PersistentClient(path=\"./trained_db\")\n    collection = client.get_or_create_collection(\"PDF_Embeddings\", embedding_function=embedding_functions.OpenAIEmbeddingFunction(api_key=config[\"OPENAI_API_KEY\"], model_name=configs.EMBEDDINGS_MODEL))\n    now = datetime.now()\n\n    #custom metadata and ids I want to store along with the embeddings for each pdf\n    metadata = {\"source\": pdf_file.filename, \"user\": str(user_id), 'created_at': \n                          now.strftime(\"%d/%m/%Y %H:%M:%S\")}\n    ids = [str(uuid.uuid4()) for _ in range(len(documents))]\n\n    try:\n        vectordb = Chroma.from_documents(\n                    documents,         \n                    embedding=OpenAIEmbeddings(openai_api_key=config[\"OPENAI_API_KEY\"], \n                    model=configs.EMBEDDINGS_MODEL),\n                    persist_directory='./trained_db',\n                    collection_name = collection.name, \n                    client = client,\n                    ids = ids,\n                    collection_metadata = {item: value for (item, value) in metadata.items()}\n                )\n        vectordb.persist()\n        \n    except Exception as err:\n        print(f\"An error occured: {err=}, {type(err)=}\")\n        return {\"answer\": \"An error occured while generating embeddings. Please check terminal \n                           for more details.\"}\n    return vectordb\n\nNow, what I want is to retrieve those ids and metadata associated with the pdf file rather than all the ids/metadata in the collection. This is so that when a user enters the pdf file to delete the embeddings of, I can retrieve the metadata and the ids of that pdf file only so that I can use those IDs to delete the embeddings of the pdf file from the collection.\nI know the vectordb._collection.get() function but it will return all the IDs.\nI also used this code: print(vectordb.get(where={\"source\": pdf_file.filename})) but it returns\n\n{'ids': [], 'embeddings': None, 'metadatas': [], 'documents': [], 'uris': None, 'data': None}"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user wants to retrieve specific IDs and metadata associated with a particular PDF file from a Chroma vector store collection in LangChain using metadata filtering instead of fetching the entire collection.\", \"key_terms\": [\"Chroma\", \"vectordb.get\", \"where\", \"metadata filtering\", \"get()\", \"Chroma.from_documents\", \"chromadb\"], \"rewritten_query\": \"How to retrieve IDs and metadata for a specific document or source using Chroma.get or metadata filtering in LangChain Chroma vectorstore\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 974,
+  "completion_tokens": 110,
+  "latency_s": 0.744,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:48:09+00:00"
+}

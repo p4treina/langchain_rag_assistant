@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to run async methods in langchain?\n\nI have a basic chain that classifies some text based on the Common European Framework of Reference for Languages. I'm timing the difference between normal chain.apply and chain.aapply but can't get it to work.\nWhat am I doing wrong?\nimport os\nfrom time import time\n\nimport openai\nfrom dotenv import load_dotenv, find_dotenv\nfrom langchain.chains import LLMChain\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.prompts import ChatPromptTemplate\n\n_ = load_dotenv(find_dotenv())\nopenai.api_key = os.getenv('OPENAI_API_KEY')\n\nllm = ChatOpenAI(temperature=0)\n\nprompt = ChatPromptTemplate.from_template(\n    'Classify the text based on the Common European Framework of Reference '\n    'for Languages (CEFR). Give a single value: {text}',\n)\nchain = LLMChain(llm=llm, prompt=prompt)\n\ntexts = [\n    {'text': 'Hallo, ich bin 25 Jahre alt.'},\n    {'text': 'Wie geht es dir?'},\n    {'text': 'In meiner Freizeit, spiele ich gerne Fussball.'}\n]\n\nstart = time()\nres_a = chain.apply(texts)\nprint(res_a)\nprint(f\"apply time taken: {time() - start:.2f} seconds\")\nprint()\n\nstart = time()\nres_aa = chain.aapply(texts)\nprint(res_aa)\nprint(f\"aapply time taken: {time() - start:.2f} seconds\")\n\nOutput\n[{'text': 'Based on the given text \"Hallo, ich bin 25 Jahre alt,\" it can be classified as CEFR level A1.'}, {'text': 'A2'}, {'text': 'A2'}]\napply time taken: 2.24 seconds\n\n<coroutine object LLMChain.aapply at 0x0000025EA95BE3B0>\naapply time taken: 0.00 seconds\n\nC:\\Users\\User\\AppData\\Local\\Temp\\ipykernel_13620\\1566967258.py:34: RuntimeWarning: coroutine 'LLMChain.aapply' was never awaited\n  res_aa = chain.aapply(texts)\nRuntimeWarning: Enable tracemalloc to get the object allocation traceback\n\n===\n\nReference answer:\nChanging\nres_aa = chain.aapply(texts)\n\nto\nres_aa = await chain.aapply(texts)\n\ndid the job!\nNow it works (damn these methods are much faster than doing it sequentially)\n[{'text': 'Based on the given text \"Hallo, ich bin 25 Jahre alt,\" it can be classified as CEFR level A1.'}, {'text': 'A2'}, {'text': 'A2'}]\napply time taken: 2.87 seconds\n\n[{'text': 'Based on the given text \"Hallo, ich bin 25 Jahre alt,\" it can be classified as CEFR level A1.'}, {'text': 'A2'}, {'text': 'A2'}]\naapply time taken: 1.34 seconds\n\n===\n\nNuggets:\n1. The issue with `chain.aapply` is due to not using `await` when calling the asynchronous method.\n2. To fix the issue, change `res_aa = chain.aapply(texts)` to `res_aa = await chain.aapply(texts)`.\n3. Using `await` allows the asynchronous method to execute properly and retrieve results.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain enough information to answer how to use `chain.aapply` or resolve the coroutine warning, as none of the chunks mention `aapply`."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}, {\"n\": 3, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate gave a canned refusal response instead of answering the question based on the user's prompt.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1181,
+  "completion_tokens": 82,
+  "latency_s": 0.891,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:56:20+00:00"
+}

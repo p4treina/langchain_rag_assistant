@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to use langchain RetrievalQA with asyncio?\n\nI want to parallelize RetrievalQA with asyncio but I am unable to figure out how.\nThis is how my code works serially:\nimport langchain\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain import PromptTemplate, LLMChain\nfrom langchain.chains import RetrievalQA\nfrom langchain.vectorstores import FAISS\nfrom langchain.schema.vectorstore import VectorStoreRetriever\nimport asyncio\nimport nest_asyncio\n\nretriever = VectorStoreRetriever(vectorstore=FAISS(...))\n\nchat = ChatOpenAI(model=\"gpt-3.5-turbo-16k\", temperature=0.7)\n\nqa_chain = RetrievalQA.from_llm(chat, retriever= retriever\n                                                 #,memory=memory\n                                                 , return_source_documents=True\n                                                 )\n\nqueries = ['query1', 'query2', 'query3']\ndata_to_append = []\n\nfor query in queries :\n\n    vectordbkwargs = {\"search_distance\": 0.9}\n    result = qa_chain({\"query\": query, \"vectordbkwargs\": vectordbkwargs})\n\n    data_to_append.append({\"Query\": query, \"Source_Documents\": result[\"source_documents\"], \"Generated_Text\": result[\"result\"]})\n\n\nHere was my attempt to parallelize it with asyncio but RetrievalQA doesn't seem to work async:\nimport langchain\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain import PromptTemplate, LLMChain\nfrom langchain.chains import RetrievalQA\nfrom langchain.vectorstores import FAISS\nfrom langchain.schema.vectorstore import VectorStoreRetriever\nimport asyncio\nimport nest_asyncio\n\nretriever = VectorStoreRetriever(vectorstore=FAISS(...))\n\nchat = ChatOpenAI(model=\"gpt-3.5-turbo-16k\", temperature=0.7)\n\n\nqa_chain = RetrievalQA.from_llm(chat, retriever= retriever\n                                                 , return_source_documents=True\n                                                 )\n\nqueries = ['query1', 'query2', 'query3']\ndata_to_append = []\n\n\n\nasync def process_query(query):\n\n        vectordbkwargs = {\"search_distance\": 0.9}\n        result = await qa_chain({\"query\": query, \"vectordbkwargs\": vectordbkwargs})\n        data_to_append.append({\"Query\": query, \"Source_Documents\": result[\"source_documents\"], \"Generated_Text\": result[\"result\"]})\n\n\nasync def main():\n\n    tasks = []\n\n    for query in queries: # Iterate all rows\n        task = process_query(query)\n        tasks.append(task)\n\n    await asyncio.gather(*tasks)\n\nif __name__ == \"__main__\":\n    nest_asyncio.apply()\n    asyncio.run(main())\n\nAny help would be greatly appreciated."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user wants to know how to execute LangChain RetrievalQA chains asynchronously using asyncio to parallelize multiple queries.\", \"key_terms\": [\"RetrievalQA\", \"ChatOpenAI\", \"VectorStoreRetriever\", \"asyncio\", \"ainvoke\", \"from_llm\"], \"rewritten_query\": \"How to run LangChain RetrievalQA chain asynchronously using asyncio or ainvoke method for parallel query execution\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 872,
+  "completion_tokens": 89,
+  "latency_s": 2.705,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:17:49+00:00"
+}

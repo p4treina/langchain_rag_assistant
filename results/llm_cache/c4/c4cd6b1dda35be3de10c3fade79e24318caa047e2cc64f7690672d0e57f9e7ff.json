@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nCannot import langchain.vectorstores.FAISS, only langchain_community.vectorstores.faiss\n\nI am in the process of building a RAG like the one in this Video. However, I cannot import FAISS like this.\nfrom langchain.vectorstores import FAISS\n\nLangChainDeprecationWarning: Importing vector stores from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:\n\n`from langchain_community.vectorstores import faiss`.\n\nHowever, it is possible to import faiss:\nfrom langchain_community.vectorstores import faiss\n\nBut with this it is not possible to call faiss.from_text().\nvectorstore = faiss.from_texts(text=text_chunks, embeddings=embeddings)\n\nAttributeError: module 'langchain_community.vectorstores.faiss' has no attribute 'from_texts'\n\nIs it no longer possible to call .from_text() with the current one? I didn't find anything about this in the documentation.\nPython=3.10.13\n\n===\n\nReference answer:\nThe solution was for me to importing the FAISS class directly from the langchain.vectorstores.faiss module and then using the from_documents method.\nfrom langchain_community.vectorstores.faiss import FAISS\n\nI had importing the faiss module itself, rather than the FAISS class from the langchain.vectorstores.faiss module. The from_documents method is a class method of the FAISS class, not a function of the faiss module.\n\n===\n\nNuggets:\n1. Import the `FAISS` class directly from `langchain_community.vectorstores.faiss`.\n2. Use the `from_documents` method of the `FAISS` class.\n\n===\n\nCandidate answer:\nTo import the FAISS class correctly from langchain-community and use `from_texts`, import the `FAISS` class (capitalized) rather than the module: `from langchain_community.vectorstores import FAISS` [langchain/libs/community/langchain_community/vectorstores/__init__.py_622_9074, langchain/libs/community/langchain_community/vectorstores/faiss.py_37093_45867]. \n\nExample:\n```python\nfrom langchain_community.vectorstores import FAISS\nfrom langchain_community.embeddings import OpenAIEmbeddings\n\nembeddings = OpenAIEmbeddings()\nfaiss_vectorstore = FAISS.from_texts(texts=text_chunks, embedding=embeddings)\n```\n[langchain/libs/community/langchain_community/vectorstores/faiss.py_37093_45867]"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"covered\"\n    }\n  ],\n  \"score\": 5,\n  \"rationale\": \"The candidate correctly identifies that the user imported the module instead of the capitalized FAISS class, and provides the correct import and method usage (`from_texts` or `from_documents`).\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 925,
+  "completion_tokens": 118,
+  "latency_s": 6.864,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:48:27+00:00"
+}

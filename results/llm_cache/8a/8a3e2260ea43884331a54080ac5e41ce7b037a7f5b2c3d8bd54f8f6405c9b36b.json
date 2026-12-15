@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow properly store and load own embeddings in Redis vector db\n\nHere is a simple code to use Redis and embeddings but It's not clear how can I build and load own embeddings and then pull it from Redis and use in search\nfrom langchain.embeddings import OpenAIEmbeddings\nfrom langchain.vectorstores.redis import Redis\n\nembeddings = OpenAIEmbeddings\nmetadata = [\n    {\n        \"user\": \"john\",\n        \"age\": 18,\n        \"job\": \"engineer\",\n        \"credit_score\": \"high\"\n    }\n]\ntexts = [\"foo\", \"foo\", \"foo\", \"bar\", \"bar\"]\n\nrds = Redis.from_texts(\n    texts,\n    embeddings,\n    metadata,\n    redis_url=\"redis://localhost:6379\",\n    index_name=\"users\",\n)\n\nresults = rds.similarity_search(\"foo\")\nprint(results[0].page_content)\n\nBut I want to load a text from e.g. text file, create embedings and load into Redis for later use. Something like this:\nfrom openai import OpenAI\nclient = OpenAI()\n\ndef get_embedding(text, model=\"text-embedding-ada-002\"):\n    text = text.replace(\"\\n\", \" \")\n    return client.embeddings.create(input = [text], model=model).data[0].embedding\n\nDoes anyone have good example to implement this approach? Also wondering about TTL for embedings in Redis"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Store pre-computed custom embeddings and texts into the Redis vector store using LangChain, and understand how to set a TTL on the Redis keys.\", \"key_terms\": [\"Redis\", \"Redis.from_embeddings\", \"Redis.from_texts\", \"OpenAIEmbeddings\", \"similarity_search\", \"TTL\"], \"rewritten_query\": \"LangChain Redis vector store how to store and load pre-computed custom embeddings using from_embeddings and manage TTL in Redis\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 553,
+  "completion_tokens": 101,
+  "latency_s": 4.983,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:19:11+00:00"
+}

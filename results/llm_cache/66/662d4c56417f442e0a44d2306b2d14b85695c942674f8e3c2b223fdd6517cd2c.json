@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain, call open AI\n\nI am following quick start of Langchain to call open ai for LLM.\nhttps://python.langchain.com/docs/get_started/quickstart\nWhile running the below python code I am getting error.\nfrom langchain_openai import ChatOpenAI\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\n\nllm = ChatOpenAI(openai_api_key=\"sk-REDACTED\")\n\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"You are world class technical documentation writer.\"),\n    (\"user\", \"{input}\")\n])\n\nchain = prompt | llm \nchain.invoke({\"input\": \"how can langsmith help with testing?\"})\noutput_parser = StrOutputParser()\nchain = prompt | llm | output_parser\nchain.invoke({\"input\": \"how can langsmith help with testing?\"})\n\nI am getting below error:\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Python\\Sysint_NPL2SQL\\.venv\\Lib\\site-packages\\openai\\_base_client.py\", line 902, in request\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Python\\Sysint_NPL2SQL\\.venv\\Lib\\site-packages\\openai\\_base_client.py\", line 902, in request\n    return self._request(\n           ^^^^^^^^^^^^^^\n  File \"c:\\Python\\Sysint_NPL2SQL\\.venv\\Lib\\site-packages\\openai\\_base_client.py\", line 993, in _request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.NotFoundError: Error code: 404 - {'error': {'code': '404', 'message': 'Resource not found'}}\nPS C:\\Python\\Sysint_NPL2SQL>  c:; cd 'c:\\Python\\Sysint_NPL2SQL'; & 'c:\\Python\\Sysint_NPL2SQL\\.venv\\Scripts\\python.exe' 'c:\\Users\\yatanveer.singh\\.vscode\\extensions\\ms-python.debugpy-2024.2.0-win32-x64\\bundled\\libs\\debugpy\\adapter/../..\\debugpy\\launcher' '64396' '--' 'C:\\Python\\Sysint_NPL2SQL\\langchaindemo.py'\nPS C:\\Python\\Sysint_NPL2SQL>  c:; cd 'c:\\Python\\Sysint_NPL2SQL'; & 'c:\\Python\\Sysint_NPL2SQL\\.venv\\Scripts\\python.exe' 'c:\\Users\\yatanveer.singh\\.vscode\\extensions\\ms-python.debugpy-2024.2.0-win32-x64\\bundled\\libs\\debugpy\\adapter/../..\\debugpy\\launcher' '64413' '--' 'C:\\Python\\Sysint_NPL2SQL\\langchaindemo.py'\n\nAny pointer will help.\nThanks\nYatan\n\n===\n\nReference answer:\nYour code works in my env. The error you received\nopenai.NotFoundError: Error code: 404 \n\nindicates your endpoint can't reach OpenAI's API\n\n===\n\nNuggets:\n1. The 404 NotFoundError indicates that the endpoint cannot reach OpenAI's API.\n2. The error is likely due to connectivity or endpoint configuration issues, not the code itself.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain information addressing the OpenAI 404 Not Found error or how to resolve it."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate failed to provide any help and falsely claimed that the context chunks do not contain the answer.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1175,
+  "completion_tokens": 84,
+  "latency_s": 1.019,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:44:35+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDifferences between Langchain & LlamaIndex\n\nI'm currently working on developing a chatbot powered by a Large Language Model (LLM), and I want it to provide responses based on my own documents. I understand that using a fine-tuned model on my documents might not yield direct responses, so I'm exploring the concept of Retrieval-Augmented Generation (RAG) to enhance its performance.\nIn my research, I've come across two tools, Langchain and LlamaIndex, that seem to facilitate RAG. However, I'm struggling to understand the main differences between them. I've noticed that some tutorials and resources use both tools simultaneously, and I'm curious about why one might choose to use one over the other or when it makes sense to use them together.\nCould someone please provide insights into the key distinctions between Langchain and LlamaIndex for RAG, and when it is beneficial to use one tool over the other or combine them in chatbot development?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Understand the differences between LangChain and LlamaIndex for Retrieval-Augmented Generation (RAG) and chatbot development, including when to use them individually or together.\",\n  \"key_terms\": [\n    \"LangChain\",\n    \"LlamaIndex\",\n    \"Retrieval-Augmented Generation\",\n    \"RAG\"\n  ],\n  \"rewritten_query\": \"Differences between LangChain and LlamaIndex for Retrieval-Augmented Generation (RAG) chatbot development, comparison of features, use cases, and when to combine them.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 434,
+  "completion_tokens": 130,
+  "latency_s": 1.155,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:16:04+00:00"
+}

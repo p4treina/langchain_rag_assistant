@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nSpring Boot 3: how do I make @Transactional roll back on a checked exception thrown from a @Async method?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Determine how to configure @Transactional in Spring Boot 3 to roll back when a checked exception is thrown from an @Async method.\",\n  \"key_terms\": [\n    \"@Transactional\",\n    \"@Async\",\n    \"rollbackFor\",\n    \"checked exception\"\n  ],\n  \"rewritten_query\": \"Spring Boot 3 @Transactional rollbackFor checked exception thrown from @Async method asynchronous transaction\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 256,
+  "completion_tokens": 100,
+  "latency_s": 0.696,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:53:27+00:00"
+}

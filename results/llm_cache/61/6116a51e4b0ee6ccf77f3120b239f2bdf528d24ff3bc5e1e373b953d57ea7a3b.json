@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow can I get LLM to only respond in JSON strings?\n\nThis is how I am defining the executor\nconst executor = await initializeAgentExecutorWithOptions(tools, model, {\n  agentType: 'chat-conversational-react-description',\n  verbose: false,\n});\n\nWhenever I prompt the AI I have this statement at the end.\ntype SomeObject = {\n  field1: number,\n  field2: number,\n}\n\n- It is very critical that you answer only as the above object and JSON stringify it as a single string.\n  Don't include any other verbose explanatiouns and don't include the markdown syntax anywhere.\n\nThe SomeObject is just an example. Usually it will have a proper object type.\nWhen I use the executor to get a response from the AI, half the time I get the proper JSON string, but the other half the times are the AI completely ignoring my instructions and gives me a long verbose answer in just plain English...\nHow can I make sure I always get the structured data answer I want?\nMaybe using the agentType: 'chat-conversational-react-description' isn't the right approach here?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Configure a LangChain.js agent or model to reliably output only structured JSON strings without conversational filler.\",\n  \"key_terms\": [\n    \"initializeAgentExecutorWithOptions\",\n    \"chat-conversational-react-description\",\n    \"StructuredOutputParser\",\n    \"withStructuredOutput\",\n    \"OpenAIOutputs\",\n    \"json_mode\"\n  ],\n  \"rewritten_query\": \"LangChain.js force LLM agent to output structured JSON response reliably using initializeAgentExecutorWithOptions or structured output parsers\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 482,
+  "completion_tokens": 127,
+  "latency_s": 1.209,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:17:54+00:00"
+}

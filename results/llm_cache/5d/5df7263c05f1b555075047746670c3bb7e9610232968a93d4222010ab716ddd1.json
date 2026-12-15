@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nConversationChain with context in langchain\n\nI want to create a chatbot based on langchain. In the first message of the conversation, I want to pass the initial context.\nWhat is the way to do it? I'm struggling with this, because from what I see, I can use prompt template. From their examples:\ntemplate = \"\"\"The following is a friendly conversation between a human and an AI. The AI is talkative and provides lots of specific details from its context. If the AI does not know the answer to a question, it truthfully says it does not know.\n\nCurrent conversation:\n{history}\nHuman: {input}\nAI Assistant:\"\"\"\nPROMPT = PromptTemplate(input_variables=[\"history\", \"input\"], template=template)\nconversation = ConversationChain(\n    prompt=PROMPT,\n    llm=llm,\n    verbose=True,\n    memory=ConversationBufferMemory(ai_prefix=\"AI Assistant\"),\n)\n\nBut the issue is that my usual approach to working with the models is through the use of SystemMessage, which provides context and guidance to the bot. I am unsure if this template is the recommended way for langchain to handle system messages. If not, could you please clarify the correct method?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Find the recommended way to pass initial context or a system message to a ConversationChain in LangChain instead of using a standard string PromptTemplate.\", \"key_terms\": [\"ConversationChain\", \"ConversationBufferMemory\", \"PromptTemplate\", \"SystemMessage\", \"ChatPromptTemplate\"], \"rewritten_query\": \"LangChain ConversationChain how to use SystemMessage and ChatPromptTemplate to provide initial context and system instructions instead of string prompt templates\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 491,
+  "completion_tokens": 92,
+  "latency_s": 0.64,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:26+00:00"
+}

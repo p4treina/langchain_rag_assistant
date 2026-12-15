@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain CSVLoader\n\nNot a coding question, but a documentation omission that is nowhere mentioned online at this point.   When using the Langchain CSVLoader, which column is being vectorized via the OpenAI embeddings I am using?\nI ask because viewing this code below, I vectorized a sample CSV, did searches (on Pinecone) and consistently received back DISsimilar responses.  How do know which column Langchain is actually identifying to vectorize?\nloader = CSVLoader(file_path=file, metadata_columns=['col2', 'col3', 'col4','col5'])\nlangchain_docs = loader.load()\ntext_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap=100)\ndocs = text_splitter.split_documents(langchain_docs)\nfor doc in docs:\n    doc.metadata.pop('source')\n    doc.metadata.pop('row')\nmy_index = pc_store.from_documents(docs, embeddings, index_name=PINECONE_INDEX_NAME)\n\nI am assuming the CSVLoader is then identifying col1 to vectorize.  But, searches of Pinecone are terrible, leading me to think some other column is being vectorized.\n\n===\n\nReference answer:\nYou can check docs variable, this is Document objects of list that contain content and metadata property.\nVectorized use Document's content and for a more detailed content you can refer to langchain csv_loader.py source code (line 98).\ncontent = \"\\n\".join(\n                f\"{k.strip()}: {v.strip() if v is not None else v}\"\n                for k, v in row.items()\n                if k not in self.metadata_columns\n            )\nmetadata = {\"source\": source, \"row\": i}\n\n===\n\nNuggets:\n1. The vectorization is performed on the `content` property of Document objects created by the CSVLoader.\n2. The `content` is constructed by joining key-value pairs from the CSV rows, excluding columns specified in `metadata_columns`.\n\n===\n\nCandidate answer:\nWhen the `column` (or content columns) is not specified, `CSVLoader` converts every row into key/value pairs and outputs them to new lines in the document's `page_content` [langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933, langchainjs/libs/langchain-community/src/document_loaders/fs/csv.ts_0_3778]. Any columns specified in `metadata_columns` are excluded from the `page_content` and placed into the document's `metadata` instead [langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933]. Therefore, rather than selecting a single specific column like 'col1', the `page_content` of each loaded document contains all non-metadata columns formatted as key/value pairs, which are then passed downstream to your vector store and embedded [langchain/libs/community/langchain_community/document_loaders/csv_loader.py_0_7933]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, {\"n\": 2, \"verdict\": \"covered\"}], \"score\": 5, \"rationale\": \"The candidate clearly explains that CSVLoader uses all non-metadata columns formatted as key-value pairs in the document's page_content for vectorization, directly addressing both nuggets.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1021,
+  "completion_tokens": 85,
+  "latency_s": 0.664,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:41:32+00:00"
+}

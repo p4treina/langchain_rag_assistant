@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to run LangChains getting-started examples and getting output?\n\nI'm going to learn LangChain and stumble upon their Getting Started section. Because it doesn't work and I'm curious if I am the only person where LangChain examples don't work.\nThis is their tutorial I am talking about. https://python.langchain.com/docs/get_started/quickstart/\nLet's use the very first example:\nllm = ChatOpenAI(openai_api_key=api_key)\nllm.invoke(\"how can langsmith help with testing?\")\n\nI wrote some initializing code as well to make ChatOpenAI work:\nimport os\nfrom langchain_openai import ChatOpenAI\nfrom dotenv import load_dotenv\n\nload_dotenv()\n\napi_key = os.getenv(\"OPENAI_API_KEY\")\n\nllm = ChatOpenAI(openai_api_key=api_key)\nllm.invoke(\"how can langsmith help with testing?\")\n\nThe invoke function seems to be executed as I can't see any error message. But I also can't see any further output. Nothing happens.\nThey even wrote \"We can also guide its response with a prompt template.\". However,  there is not response.\nWho can explain to me, what is happening here? And can you probably recommend me a better tutorial instead of that from LangChain?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Understand why running the LangChain quickstart ChatOpenAI invoke example produces no output or response.\", \"key_terms\": [\"ChatOpenAI\", \"invoke\", \"langchain_openai\", \"quickstart\"], \"rewritten_query\": \"LangChain quickstart ChatOpenAI invoke example produces no output response python tutorials getting started\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 530,
+  "completion_tokens": 76,
+  "latency_s": 0.99,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:25:13+00:00"
+}

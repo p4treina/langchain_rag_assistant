@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to get Retrieval QA to return the exact document that contains the answer from the retrieved top k document?\n\nI'm creating a QA bot with RAG and aiming to provide the specific documents from which the answers are extracted.\nRetrieval QA uses k documents which are semantically similar to query to generate the answer. The answer need not be in all the k documents, how can we know which documents out of the k documents the answer is extracted from?\nHow can we know which of those source documents that LLM extracted the answer from?\n\n===\n\nReference answer:\nAdding custom StuffDocumentsChain helped.\ndocument_prompt = PromptTemplate(input_variables=[\"page_content\", \"source\"],\n                                    template=\"Context:\\ncontent:{page_content}\\source:{source}\")\ndoc_chain = StuffDocumentsChain(llm_chain=llm_chain,\n                                        document_variable_name=\"context\",\n                                        document_prompt=document_prompt,\n                                        callbacks=None)\nqa_chain =  RetrievalQA(combine_documents_chain=doc_chain,\n                                retriever=retriever,\n                                return_source_documents=True,\n                                callbacks=None,\n                                verbose=False)\n\nThis post gives good explanation about this approach --> https://nakamasato.medium.com/enhancing-langchains-retrievalqa-for-real-source-links-53713c7d802a\n\n===\n\nNuggets:\n1. Implement a custom StuffDocumentsChain to process documents in the Retrieval QA system.\n2. Use a document prompt that includes both the content and the source of the document.\n3. Configure the Retrieval QA to return the source documents, allowing identification of the specific documents from which the answer is extracted.\n\n===\n\nCandidate answer:\nTo have a retrieval QA application return the source documents used, you can set the parameter `return_source_documents=True` when initializing the chain [langchain/docs/docs/integrations/document_loaders/docugami.ipynb_30270_37152]. For example:\n\n```python\nqa_chain = RetrievalQA.from_chain_type(\n    llm=OpenAI(),\n    chain_type=\"stuff\",\n    retriever=retriever,\n    return_source_documents=True,\n    verbose=True,\n)\n```\n\nAlternatively, in Q&A applications, the simplest way to show users the sources is to use the built-in `create_retrieval_chain`, which returns sources by default [langchain/docs/docs/how_to/qa_sources.ipynb_0_6680]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"covered\"\n    }\n  ],\n  \"score\": 2,\n  \"rationale\": \"The candidate points out `return_source_documents=True` (nugget 3), which returns the top-k retrieved documents. However, it misses the crucial aspect of the question: how to know which *specific* document out of the top-k the LLM actually extracted the answer from, which requires customizing the `StuffDocumentsChain` and document prompt as described in the reference answer.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 903,
+  "completion_tokens": 185,
+  "latency_s": 1.289,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:41:20+00:00"
+}

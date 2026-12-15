@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain CSVLoader\n\nNot a coding question, but a documentation omission that is nowhere mentioned online at this point.   When using the Langchain CSVLoader, which column is being vectorized via the OpenAI embeddings I am using?\nI ask because viewing this code below, I vectorized a sample CSV, did searches (on Pinecone) and consistently received back DISsimilar responses.  How do know which column Langchain is actually identifying to vectorize?\nloader = CSVLoader(file_path=file, metadata_columns=['col2', 'col3', 'col4','col5'])\nlangchain_docs = loader.load()\ntext_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap=100)\ndocs = text_splitter.split_documents(langchain_docs)\nfor doc in docs:\n    doc.metadata.pop('source')\n    doc.metadata.pop('row')\nmy_index = pc_store.from_documents(docs, embeddings, index_name=PINECONE_INDEX_NAME)\n\nI am assuming the CSVLoader is then identifying col1 to vectorize.  But, searches of Pinecone are terrible, leading me to think some other column is being vectorized."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Determine which column CSVLoader vectorizes by default and how document text content is constructed from CSV rows.\", \"key_terms\": [\"CSVLoader\", \"metadata_columns\", \"source_column\", \"load\", \"Document\"], \"rewritten_query\": \"How does LangChain CSVLoader select which column to vectorize and how are CSV rows converted into Document text content when using metadata_columns?\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 496,
+  "completion_tokens": 84,
+  "latency_s": 0.759,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:22:42+00:00"
+}

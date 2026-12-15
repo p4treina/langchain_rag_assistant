@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGetting only limited documents in Langchain CSV loader\n\nI am trying to make some queries to my CSV files using Langchain and OpenAI API. I am able to run this code, but i am not sure why the results are limited to only 4 records out of 500 rows in CSV.\nI tried to print after loading from csv_loader, It shows all the records, so i am doing something wrong in embeddings/vectors. Can anyone please suggest what can i try?\n    csv_loader = CSVLoader(csv_file_path)\n    data = csv_loader.load()\n\n\n    splitter = CharacterTextSplitter(separator = \"\\n\",\n                                chunk_size=500, \n                                chunk_overlap=0,\n                                length_function=len)\n    documents = splitter.split_documents(data)\n\n\n    embeddings = OpenAIEmbeddings()\n    vectorstore = FAISS.from_documents(documents, embeddings)\n    vectorstore.save_local(\"faiss_index_constitution\")\n    persisted_vectorstore = FAISS.load_local(\"faiss_index_constitution\", embeddings, allow_dangerous_deserialization=True)\n    query = \"What's the sum of amount of the transactions since 1 March 2024?\"\n\n    retriever = persisted_vectorstore.as_retriever()\n\n    chain = RetrievalQA.from_llm(llm=model, retriever=retriever, verbose=True)\n\n\n    chain_input = {\"query\": query, \"context\": None}\n    result = chain(chain_input)\n\n    return result"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Debug why a LangChain retriever and RetrievalQA chain only return a limited number of documents or results from a FAISS vector store loaded from a CSV file.\",\n  \"key_terms\": [\n    \"CSVLoader\",\n    \"CharacterTextSplitter\",\n    \"OpenAIEmbeddings\",\n    \"FAISS\",\n    \"FAISS.from_documents\",\n    \"FAISS.load_local\",\n    \"RetrievalQA\",\n    \"as_retriever\"\n  ],\n  \"rewritten_query\": \"LangChain CSVLoader FAISS vectorstore retriever returns limited documents records RetrievalQA chain search\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 579,
+  "completion_tokens": 146,
+  "latency_s": 0.799,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:48:02+00:00"
+}

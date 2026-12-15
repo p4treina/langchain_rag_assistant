@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to run async methods in langchain?\n\nI have a basic chain that classifies some text based on the Common European Framework of Reference for Languages. I'm timing the difference between normal chain.apply and chain.aapply but can't get it to work.\nWhat am I doing wrong?\nimport os\nfrom time import time\n\nimport openai\nfrom dotenv import load_dotenv, find_dotenv\nfrom langchain.chains import LLMChain\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.prompts import ChatPromptTemplate\n\n_ = load_dotenv(find_dotenv())\nopenai.api_key = os.getenv('OPENAI_API_KEY')\n\nllm = ChatOpenAI(temperature=0)\n\nprompt = ChatPromptTemplate.from_template(\n    'Classify the text based on the Common European Framework of Reference '\n    'for Languages (CEFR). Give a single value: {text}',\n)\nchain = LLMChain(llm=llm, prompt=prompt)\n\ntexts = [\n    {'text': 'Hallo, ich bin 25 Jahre alt.'},\n    {'text': 'Wie geht es dir?'},\n    {'text': 'In meiner Freizeit, spiele ich gerne Fussball.'}\n]\n\nstart = time()\nres_a = chain.apply(texts)\nprint(res_a)\nprint(f\"apply time taken: {time() - start:.2f} seconds\")\nprint()\n\nstart = time()\nres_aa = chain.aapply(texts)\nprint(res_aa)\nprint(f\"aapply time taken: {time() - start:.2f} seconds\")\n\nOutput\n[{'text': 'Based on the given text \"Hallo, ich bin 25 Jahre alt,\" it can be classified as CEFR level A1.'}, {'text': 'A2'}, {'text': 'A2'}]\napply time taken: 2.24 seconds\n\n<coroutine object LLMChain.aapply at 0x0000025EA95BE3B0>\naapply time taken: 0.00 seconds\n\nC:\\Users\\User\\AppData\\Local\\Temp\\ipykernel_13620\\1566967258.py:34: RuntimeWarning: coroutine 'LLMChain.aapply' was never awaited\n  res_aa = chain.aapply(texts)\nRuntimeWarning: Enable tracemalloc to get the object allocation traceback"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user wants to know how to properly invoke asynchronous methods like `aapply` on a LangChain LLMChain.\", \"key_terms\": [\"LLMChain\", \"aapply\", \"apply\", \"async\"], \"rewritten_query\": \"how to run async methods like LLMChain aapply in LangChain and properly await coroutines\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 778,
+  "completion_tokens": 75,
+  "latency_s": 0.966,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:47+00:00"
+}

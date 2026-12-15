@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nValueError: `run` not supported when there is not exactly one input key, got ['question', 'documents']\n\nGetting the error while trying to run a langchain code.\nValueError: `run` not supported when there is not exactly one input key, got ['question', 'documents'].\nTraceback:\nFile \"c:\\users\\aviparna.biswas\\appdata\\local\\programs\\python\\python37\\lib\\site-packages\\streamlit\\runtime\\scriptrunner\\script_runner.py\", line 565, in _run_script\n    exec(code, module.__dict__)\nFile \"D:\\Python Projects\\POC\\Radium\\Ana\\app.py\", line 49, in <module>\n    answer = question_chain.run(formatted_prompt)\nFile \"c:\\users\\aviparna.biswas\\appdata\\local\\programs\\python\\python37\\lib\\site-packages\\langchain\\chains\\base.py\", line 106, in run\n    f\"`run` not supported when there is not exactly one input key, got ['question', 'documents'].\"\n\nMy code is as follows.\nimport os\nfrom apikey import apikey\n\nimport streamlit as st\nfrom langchain.llms import OpenAI\nfrom langchain.prompts import PromptTemplate\nfrom langchain.chains import LLMChain, SequentialChain\n#from langchain.memory import ConversationBufferMemory\nfrom docx import Document\n\nos.environ['OPENAI_API_KEY'] = apikey\n\n# App framework\nst.title(' Colab Ana Answering Bot..')\nprompt = st.text_input('Plug in your question here')\n\n\n# Upload multiple documents\nuploaded_files = st.file_uploader(\"Choose your documents (docx files)\", accept_multiple_files=True, type=['docx'])\ndocument_text = \"\"\n\n# Read and combine Word documents\ndef read_docx(file):\n    doc = Document(file)\n    full_text = []\n    for paragraph in doc.paragraphs:\n        full_text.append(paragraph.text)\n    return '\\n'.join(full_text)\n\nfor file in uploaded_files:\n    document_text += read_docx(file) + \"\\n\\n\"\n\nwith st.expander('Contextual Prompt'):\n    st.write(document_text)\n\n# Prompt template\nquestion_template = PromptTemplate(\n    input_variables=['question', 'documents'],\n    template='Given the following documents: {documents}. Answer the question: {question}'\n)\n\n# Llms\nllm = OpenAI(temperature=0.9)\nquestion_chain = LLMChain(llm=llm, prompt=question_template, verbose=True, output_key='answer')\n\n# Show answer if there's a prompt and documents are uploaded\nif prompt and document_text:\n    formatted_prompt = question_template.format(question=prompt, documents=document_text)\n    answer = question_chain.run(formatted_prompt)\n    st.write(answer['answer'])\n\nI have gone through the documentations and even then I am getting the same error. I have already seen demos where multiple prompts are being taken by langchain."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve ValueError when using chain.run() with a LangChain LLMChain that has multiple input keys ('question', 'documents').\", \"key_terms\": [\"ValueError\", \"run not supported when there is not exactly one input key\", \"LLMChain\", \"PromptTemplate\", \"input_variables\", \"run\", \"__call__\", \"invoke\"], \"rewritten_query\": \"LangChain ValueError run not supported when there is not exactly one input key got question documents LLMChain fix\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 932,
+  "completion_tokens": 110,
+  "latency_s": 1.198,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:16+00:00"
+}

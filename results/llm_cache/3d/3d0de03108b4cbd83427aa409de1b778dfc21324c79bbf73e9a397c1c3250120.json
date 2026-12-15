@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nI get an empty array from vector serch in mongoDB with langchain\n\nI have the code:\nloader = PyPDFLoader(“https://arxiv.org/pdf/2303.08774.pdf”)\ndata = loader.load()\ndocs = text_splitter1.split_documents(data)\nvector_search_index = “vector_index”\n\nvector_search = MongoDBAtlasVectorSearch.from_documents(\n  documents=docs,\n  embedding=OpenAIEmbeddings(disallowed_special=()),\n  collection=atlas_collection,\n  index_name=vector_search_index,\n)\n\nquery = \"What were the compute requirements for training GPT 4\"\nresults = vector_search1.similarity_search(query)\nprint(\"result: \", results)\n\nAnd in results I have every time only empty array. I don't understand what I do wrong. This is the link  on the langchain documentation with examples. Information is saved normally in database, but I cannot search info in this collection."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Debug why MongoDBAtlasVectorSearch similarity_search returns an empty array when querying documents loaded from a PDF.\",\n  \"key_terms\": [\n    \"MongoDBAtlasVectorSearch\",\n    \"from_documents\",\n    \"similarity_search\",\n    \"OpenAIEmbeddings\",\n    \"PyPDFLoader\"\n  ],\n  \"rewritten_query\": \"LangChain MongoDBAtlasVectorSearch similarity_search returns empty array when querying documents loaded using PyPDFLoader and OpenAIEmbeddings\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 457,
+  "completion_tokens": 117,
+  "latency_s": 1.626,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:25:01+00:00"
+}

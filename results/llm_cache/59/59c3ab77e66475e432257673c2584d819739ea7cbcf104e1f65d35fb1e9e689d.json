@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nTypeScript LangChain add field to document metadata\n\nHow should I add a field to the metadata of Langchain's Documents?\nFor example, using the CharacterTextSplitter gives a list of Documents:\nconst splitter = new CharacterTextSplitter({\n  separator: \" \",\n  chunkSize: 7,\n  chunkOverlap: 3,\n});\nsplitter.createDocuments([text]);\n\nA document will have the following structure:\n{\n  \"pageContent\": \"blablabla\",\n  \"metadata\": {\n    \"name\": \"my-file.pdf\",\n    \"type\": \"application/pdf\",\n    \"size\": 12012,\n    \"lastModified\": 1688375715518,\n    \"loc\": { \"lines\": { \"from\": 1, \"to\": 3 } }\n  }\n}\n\nAnd I want to add a field to the metadata"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"How to add or update fields in the metadata of LangChain Document objects in TypeScript.\", \"key_terms\": [\"Document\", \"metadata\", \"CharacterTextSplitter\", \"createDocuments\", \"DocumentInterface\"], \"rewritten_query\": \"TypeScript LangChain add field to document metadata CharacterTextSplitter createDocuments\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 438,
+  "completion_tokens": 73,
+  "latency_s": 0.611,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:40+00:00"
+}

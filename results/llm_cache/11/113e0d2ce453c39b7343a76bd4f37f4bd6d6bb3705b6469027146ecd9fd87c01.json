@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nUsing GPT 4 or GPT 3.5 with SQL Database Agent throws OutputParserException: Could not parse LLM output:\n\nI am using the SQL Database Agent to query a postgres database. I want to use gpt 4 or gpt 3.5 models in the OpenAI llm passed to the agent, but it says I must use ChatOpenAI. Using ChatOpenAI throws parsing errors.\nThe reason for wanting to switch models is reduced cost, better performance and most importantly - token limit. The max token size is 4k for 'text-davinci-003' and I need at least double that.\nHere is my code\nfrom langchain.agents.agent_toolkits import SQLDatabaseToolkit\nfrom langchain.sql_database import SQLDatabase\nfrom langchain.agents import create_sql_agent\nfrom langchain.llms import OpenAI\nfrom langchain.chat_models import ChatOpenAI\nimport os\n\nos.environ[\"OPENAI_API_KEY\"] = \"\"\ndb = SQLDatabase.from_uri(\n    \"postgresql://<my-db-uri>\",\n    engine_args={\n        \"connect_args\": {\"sslmode\": \"require\"},\n    },\n)\n\nllm = ChatOpenAI(model_name=\"gpt-3.5-turbo\")\ntoolkit = SQLDatabaseToolkit(db=db, llm=llm)\n\nagent_executor = create_sql_agent(\n    llm=llm,\n    toolkit=toolkit,\n    verbose=True,\n)\n\nagent_executor.run(\"list the tables in the db. Give the answer in a table json format.\")\n\nWhen I do, it throws an error in the chain midway saying\n> Entering new AgentExecutor chain...\nTraceback (most recent call last):\n  File \"/home/ramlah/Documents/projects/langchain-test/sql.py\", line 96, in <module>\n    agent_executor.run(\"list the tables in the db. Give the answer in a table json format.\")\n  File \"/home/ramlah/Documents/projects/langchain/langchain/chains/base.py\", line 236, in run\n    return self(args[0], callbacks=callbacks)[self.output_keys[0]]\n  File \"/home/ramlah/Documents/projects/langchain/langchain/chains/base.py\", line 140, in __call__\n    raise e\n  File \"/home/ramlah/Documents/projects/langchain/langchain/chains/base.py\", line 134, in __call__\n    self._call(inputs, run_manager=run_manager)\n  File \"/home/ramlah/Documents/projects/langchain/langchain/agents/agent.py\", line 953, in _call\n    next_step_output = self._take_next_step(\n  File \"/home/ramlah/Documents/projects/langchain/langchain/agents/agent.py\", line 773, in _take_next_step\n    raise e\n  File \"/home/ramlah/Documents/projects/langchain/langchain/agents/agent.py\", line 762, in _take_next_step\n    output = self.agent.plan(\n  File \"/home/ramlah/Documents/projects/langchain/langchain/agents/agent.py\", line 444, in plan\n    return self.output_parser.parse(full_output)\n  File \"/home/ramlah/Documents/projects/langchain/langchain/agents/mrkl/output_parser.py\", line 51, in parse\n    raise OutputParserException(\nlangchain.schema.OutputParserException: Could not parse LLM output: `Action: list_tables_sql_db, ''`\n\nPlease help. Thanks!\nUpdate\nThe recent updates to langchain version 0.0.215 seem to have fixed this issue, for me at least."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug OutputParserException when using ChatOpenAI (GPT-3.5 or GPT-4) with LangChain SQL Database Agent.\", \"key_terms\": [\"OutputParserException\", \"ChatOpenAI\", \"create_sql_agent\", \"SQLDatabaseToolkit\", \"SQLDatabase\", \"Could not parse LLM output\"], \"rewritten_query\": \"LangChain SQL Database Agent throws OutputParserException Could not parse LLM output when using ChatOpenAI gpt-3.5-turbo or gpt-4 with create_sql_agent and SQLDatabaseToolkit.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1107,
+  "completion_tokens": 122,
+  "latency_s": 5.193,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:13:07+00:00"
+}

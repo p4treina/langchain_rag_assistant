@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to get Retrieval QA to return the exact document that contains the answer from the retrieved top k document?\n\nI'm creating a QA bot with RAG and aiming to provide the specific documents from which the answers are extracted.\nRetrieval QA uses k documents which are semantically similar to query to generate the answer. The answer need not be in all the k documents, how can we know which documents out of the k documents the answer is extracted from?\nHow can we know which of those source documents that LLM extracted the answer from?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Find out how to get source documents and pinpoint which specific retrieved document the LLM used to extract the answer in a Retrieval QA or RAG chain.\",\n  \"key_terms\": [\n    \"RetrievalQA\",\n    \"source_documents\",\n    \"return_source_documents\",\n    \"RetrievalQAWithSourcesChain\"\n  ],\n  \"rewritten_query\": \"How to configure RetrievalQA or RAG chains to return source documents and identify which specific document out of top k was used to extract the answer.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 343,
+  "completion_tokens": 126,
+  "latency_s": 4.02,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:22:39+00:00"
+}

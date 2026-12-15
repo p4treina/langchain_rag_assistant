@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDatabricks Dolly LLM: empty result when using LangChain with context\n\nI'm following a tutorial on HuggingFace (let's say this one though getting same result with other Dolly models). I am trying to run predictions with context but receiving empty string as an output. I tried different models and text variations.\nRegular question answering works as expected. Only breaks when using questions about the context.\nWhat could be the issue here?\ncontext = \"\"\"George Washington (February 22, 1732[b] – December 14, 1799) was an American military officer, statesman, and Founding Father who served as the first president of the United States from 1789 to 1797.\"\"\"\nllm_context_chain.predict(instruction=\"When was George Washington president?\", context=context)\nOut[5]: ''\nPS: I'm using GPU cluster on Azure Databricks if that matters\n\n===\n\nReference answer:\nturns out the model initialization is different for Langchain. I was missing return_full_text = True argument\n\nfrom transformers import pipeline\n\ngenerate_text = pipeline(model=\"databricks/dolly-v2-7b\", torch_dtype=torch.bfloat16,\n             trust_remote_code=True, device_map=\"auto\", return_full_text=True)\n\nRe-initiating the pipeline this way fixed it\n\n===\n\nNuggets:\n1. The issue is due to missing the `return_full_text=True` argument in the model initialization.\n2. Correct initialization of the pipeline should include `return_full_text=True` to ensure full text output.\n\n===\n\nCandidate answer:\nThe provided chunks do not contain enough information to explain why the Databricks Dolly LLM returns an empty result when used with context."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate failed to provide the answer and instead claimed there was not enough information in the provided chunks.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 722,
+  "completion_tokens": 84,
+  "latency_s": 0.64,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:52:52+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nUsing NextJS 13 with Langchain's recommended vectorstore giving Error: HNSWLib is not installed\n\nI'm creating an app with the help of Langchain and OpenAI.\nI'm loading my data with JSONLoader and want to store it in a vectorstore, so I can retrieve on user request to answer questions specific to my data. The Langchain docs are describing HNSWLib as a possible store for ONLY Node.js apps.\nIn my understanding is that NEXT is built up on top of Node.js so it can run SS javascript, so I should be able to use it. I should also mention that the JSONLoader also only works on NodeJS, which works perfectly, so I reckon it should be all set.\nI've created an API route in app/api/llm/route.ts following the docs of the new Route Handlers, and also installed the hnswlib-node package.\nimport { NextRequest } from 'next/server';\nimport { OpenAI } from 'langchain/llms/openai';\nimport { RetrievalQAChain } from 'langchain/chains';\nimport { JSONLoader } from 'langchain/document_loaders/fs/json';\nimport { HNSWLib } from 'langchain/vectorstores/hnswlib';\nimport { OpenAIEmbeddings } from 'langchain/embeddings/openai';\nimport path from 'path';\n\n// eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars\nexport const GET = async (req: NextRequest) => {\n  const apiKey = process.env.NEXT_PUBLIC_OPENAI_API_KEY;\n  const model = new OpenAI({ openAIApiKey: apiKey, temperature: 0.9, modelName: 'gpt-3.5-turbo' });\n  // Initialize the LLM to use to answer the question.\n  const loader = new JSONLoader(path.join(process.cwd(), '/assets/surfspots.json'));\n  const docs = await loader.load();\n\n  // Create a vector store from the documents.\n  const vectorStore = await HNSWLib.fromDocuments(docs, new OpenAIEmbeddings({ openAIApiKey: apiKey }));\n\n  // Create a chain that uses the OpenAI LLM and HNSWLib vector store.\n  const chain = RetrievalQAChain.fromLLM(model, vectorStore.asRetriever());\n  const res = await chain.call({\n    query: 'List me all of the waves I can find in Fuerteventura',\n  });\n  console.log({ res });\n};\n\nWhich I'm calling on the front-end inside of a client-side react component.\nWhen I'm trying to run this code, I get the following error:\nError: Please install hnswlib-node as a dependency with, e.g. `npm install -S hnswlib-node`\n    at HNSWLib.imports (webpack-internal:///(sc_server)/./node_modules/langchain/dist/vectorstores/hnswlib.js:184:19)\n\nI tried reinstalling the package, removed node_modules and reinstall everything again, search the web for answers, etc.\nAnybody worked with these libraries or have any direction I could consider to debug this?\nThank you in advance!"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Debug the 'HNSWLib is not installed' error when using HNSWLib vectorstore in a Next.js 13 API route with LangChain.js.\", \"key_terms\": [\"HNSWLib\", \"hnswlib-node\", \"langchain/vectorstores/hnswlib\", \"HNSWLib.fromDocuments\", \"Next.js\"], \"rewritten_query\": \"LangChain.js HNSWLib vectorstore throws HNSWLib is not installed error in Next.js 13 API route despite installing hnswlib-node\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 953,
+  "completion_tokens": 120,
+  "latency_s": 0.817,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:23+00:00"
+}

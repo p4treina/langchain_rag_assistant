@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nChromaDb add single document, only if it doesn't exist\n\nI'm working with langchain and ChromaDb using python.\nNow, I know how to use document loaders. For instance, the below loads a bunch of documents into ChromaDb:\nfrom langchain.embeddings.openai import OpenAIEmbeddings\nembeddings = OpenAIEmbeddings()\n\nfrom langchain.vectorstores import Chroma\ndb = Chroma.from_documents(docs, embeddings, persist_directory='db')\ndb.persist()\n\nBut what if I wanted to add a single document at a time? More specifically, I want to check if a document exists before I add it. This is so I don't keep adding duplicates.\nIf a document does not exist, only then do I want to get embeddings and add it.\nHow do I do this using langchain? I think I mostly understand langchain but have no idea how to do seemingly basic tasks like this."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Add a single document to a Chroma vector store via LangChain only if it does not already exist to prevent duplicates.\",\n  \"key_terms\": [\n    \"Chroma\",\n    \"add_documents\",\n    \"from_documents\",\n    \"OpenAIEmbeddings\",\n    \"langchain.vectorstores.Chroma\"\n  ],\n  \"rewritten_query\": \"langchain vectorstores Chroma add single document if not exists check duplicate before adding\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 424,
+  "completion_tokens": 113,
+  "latency_s": 6.59,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:11:48+00:00"
+}

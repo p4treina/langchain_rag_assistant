@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to retrieve source documents via LangChain's get_relevant_documents method only if the answer is from the custom knowledge base\n\nI am making a chatbot which accesses an external knowledge base docs. I want to get the relevant documents the bot accessed for its answer, but this shouldn't be the case when the user input is something like \"hello\", \"how are you\", \"what's 2+2\", or any answer that is not retrieved from the external knowledge base docs. In this case, I want\nretriever.get_relevant_documents(query) or any other line to return an empty list or something similar.\nimport os\nfrom langchain.embeddings.openai import OpenAIEmbeddings\nfrom langchain.vectorstores import FAISS\nfrom langchain.chains import ConversationalRetrievalChain \nfrom langchain.memory import ConversationBufferMemory\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.prompts import PromptTemplate\n\nos.environ['OPENAI_API_KEY'] = ''\n\ncustom_template = \"\"\"\nThis is conversation with a human. Answer the questions you get based on the knowledge you have.\nIf you don't know the answer, just say that you don't, don't try to make up an answer.\nChat History:\n{chat_history}\nFollow Up Input: {question}\n\"\"\"\nCUSTOM_QUESTION_PROMPT = PromptTemplate.from_template(custom_template)\n\nllm = ChatOpenAI(\n    model_name=\"gpt-3.5-turbo\",  # Name of the language model\n    temperature=0  # Parameter that controls the randomness of the generated responses\n)\n\nembeddings = OpenAIEmbeddings()\n\ndocs = [\n    \"Buildings are made out of brick\",\n    \"Buildings are made out of wood\",\n    \"Buildings are made out of stone\",\n    \"Buildings are made out of atoms\",\n    \"Buildings are made out of building materials\",\n    \"Cars are made out of metal\",\n    \"Cars are made out of plastic\",\n  ]\n\nvectorstore = FAISS.from_texts(docs, embeddings)\n\nretriever = vectorstore.as_retriever()\n\nmemory = ConversationBufferMemory(memory_key=\"chat_history\", return_messages=True)\n\nqa = ConversationalRetrievalChain.from_llm(\n    llm,\n    retriever,\n    condense_question_prompt=CUSTOM_QUESTION_PROMPT,\n    memory=memory\n)\n\nquery = \"what are cars made of?\"\nresult = qa({\"question\": query})\nprint(result)\nprint(retriever.get_relevant_documents(query))\n\nI tried setting a threshold for the retriever but I still get relevant documents with high similarity scores. And in other user prompts where there is a relevant document, I do not get back any relevant documents.\nretriever = vectorstore.as_retriever(search_type=\"similarity_score_threshold\", search_kwargs={\"score_threshold\": .9})"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Retrieve source documents using LangChain retriever only when the user query is relevant to the custom knowledge base, returning an empty list otherwise.\",\n  \"key_terms\": [\n    \"get_relevant_documents\",\n    \"ConversationalRetrievalChain\",\n    \"FAISS\",\n    \"as_retriever\",\n    \"search_type\",\n    \"similarity_score_threshold\",\n    \"score_threshold\"\n  ],\n  \"rewritten_query\": \"LangChain retriever get_relevant_documents conditional retrieval return empty list when query is not in custom knowledge base similarity_score_threshold ConversationalRetrievalChain\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 873,
+  "completion_tokens": 147,
+  "latency_s": 4.168,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:17:24+00:00"
+}

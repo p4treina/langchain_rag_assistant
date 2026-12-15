@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDevice not exist error in generating vectordb using langchain Chroma\n\nI am new to langchain and following a tutorial code as below\nfrom langchain.vectorstores import Chroma\nfrom langchain.embeddings.openai import OpenAIEmbeddings\npersist_directory = \"C:/Users/shang/Documents/test/\"\nembedding = OpenAIEmbeddings()\nvectordb = Chroma(persist_directory, embedding_function=embedding)\n\nit kept prompt error. Did I miss anything here? Thanks\n---------------------------------------------------------------------------\nOSError                                   Traceback (most recent call last)\ng:\\My Drive\\DataScience\\LLM\\LongChain\\all_inclusive.ipynb Cell 5 line 5\n      3 persist_directory = 'C:/Users/shang/Documents/test/'\n      4 embedding = OpenAIEmbeddings()\n----> 5 vectordb = Chroma(persist_directory, embedding_function=embedding)\n\nFile ~\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\langchain\\vectorstores\\chroma.py:81, in Chroma.__init__(self, collection_name, embedding_function, persist_directory, client_settings, collection_metadata, client, relevance_score_fn)\n     79 \"\"\"Initialize with a Chroma client.\"\"\"\n     80 try:\n---> 81     import chromadb\n     82     import chromadb.config\n     83 except ImportError:\n\nFile ~\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\chromadb\\__init__.py:3\n      1 from typing import Dict, Optional\n      2 import logging\n----> 3 from chromadb.api.client import Client as ClientCreator\n      4 from chromadb.api.client import AdminClient as AdminClientCreator\n      5 import chromadb.config\n\nFile ~\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python311\\site-packages\\chromadb\\api\\client.py:31\n     27 from chromadb.types import Database, Tenant, Where, WhereDocument\n     28 import chromadb.utils.embedding_functions as ef\n---> 31 class SharedSystemClient:\n...\n   1011     os.stat() does.\n   1012     \"\"\"\n-> 1013     return os.stat(self, follow_symlinks=follow_symlinks)\n\nOSError: [WinError 433] A device which does not exist was specified: '.env'"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve an OSError WinError 433 device does not exist error when initializing the Chroma vector store with a persist directory in LangChain.\", \"key_terms\": [\"Chroma\", \"langchain.vectorstores.Chroma\", \"persist_directory\", \"OpenAIEmbeddings\", \"OSError\", \"WinError 433\"], \"rewritten_query\": \"LangChain Chroma vector store initialization OSError WinError 433 a device which does not exist was specified with persist_directory and OpenAIEmbeddings\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 846,
+  "completion_tokens": 116,
+  "latency_s": 6.128,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:18:57+00:00"
+}

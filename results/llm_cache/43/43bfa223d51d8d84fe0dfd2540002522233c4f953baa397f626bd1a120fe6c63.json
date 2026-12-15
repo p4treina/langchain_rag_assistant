@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain, terminating a chain on specific tool output\n\nIm using a conversational agent, with some tools, one of them is a calculator tool (for the sake of example).\nAgent initializated as follows:\nconversational_agent = initialize_agent(\n        agent='chat-conversational-react-description',\n        tools=[CalculatorTool()],\n        llm=llm_gpt4,\n        verbose=True,\n        max_iterations=2,\n        early_stopping_method=\"generate\",\n        memory=memory,\n        # agent_kwargs=dict(output_parser=output_parser),\n    )\n\n\nWhen the CalculatorTool is being activated, it will return a string output, the agent takes that output and process it further to get to the \"Final Answer\" thus changing the formatting of the output from the CalculatorTool\nFor example, for input 10*10, the tool run() function will return 100, which will be propagated back to the agent, that will call self._take_next_step() and continue processing the output.\nIt will create a final output similar the result of your prompt of 10x10 is 100\nI dont want the added formatting by the LLM, just the output of 100.\nI want to break the chain when the CalculatorTool is done, and have it's output returned to the client as is.\nI also have have tools that return serialized data, for a graph chart, having that data re-processed by next iterations of the agent will make it invalid."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Terminate a LangChain agent chain immediately upon the execution of a specific tool (e.g., a calculator or serialization tool) and return its raw output without further LLM processing.\", \"key_terms\": [\"initialize_agent\", \"chat-conversational-react-description\", \"CalculatorTool\", \"early_stopping_method\", \"max_iterations\", \"AgentExecutor\", \"return_direct\"], \"rewritten_query\": \"How to configure a LangChain agent to return a tool's output directly without further LLM processing using return_direct or early stopping\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 567,
+  "completion_tokens": 125,
+  "latency_s": 0.779,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:42+00:00"
+}

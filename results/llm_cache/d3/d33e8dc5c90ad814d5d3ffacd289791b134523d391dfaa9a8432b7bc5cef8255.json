@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to supply a pre trained custom model to LangChain?\n\nI am trying to initialise a langchain with a pre-trained custom model of my own rather than use one of Google's base models. When I run the code with text-bison, it works as expected but when I run it with my own model, I get the following exception:\n_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n    status = StatusCode.INVALID_ARGUMENT\n    details = \"Request contains an invalid argument.\"\n    debug_error_string = \"UNKNOWN:Error received from peer ipv4:x.x.x.x:443 {grpc_message:\"Request contains an invalid argument.\", grpc_status:3, created_time:\"2023-09-07T06:14:11.519783678+00:00\"}\"\n\nMy custom model is supervised trained on text-bison. Here is my code:\n#llm = VertexAI(model_name=\"text-bison@001\", max_output_tokens=1024)\nllm = VertexAI(model_name=\"projects/xxx/locations/us-central1/models/xxx\", max_output_tokens=1024)\nconversation_buf = ConversationChain(\n    llm=llm,\n    memory=ConversationBufferMemory()\n)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user wants to know how to use a custom fine-tuned VertexAI model instead of a base model with LangChain's VertexAI integration.\", \"key_terms\": [\"VertexAI\", \"model_name\", \"ConversationChain\", \"ConversationBufferMemory\", \"_InactiveRpcError\"], \"rewritten_query\": \"How to supply a custom fine-tuned model path to VertexAI in LangChain instead of base models like text-bison\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 542,
+  "completion_tokens": 100,
+  "latency_s": 8.668,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:16:59+00:00"
+}

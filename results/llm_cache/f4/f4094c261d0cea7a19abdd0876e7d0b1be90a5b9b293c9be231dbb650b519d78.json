@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhy am I getting an authentication error when trying to run a LangChain tutorial on FAISS vector database with OpenAI API?\n\nI follow a YouTube LangChain tutorial where it teaches Create Your Own ChatGPT with PDF Data in 5 Minutes (LangChain Tutorial) and here is the colab notebook link provided by the author for his work below the video description. I didn't modify a lot of his codes where I just changed the OpenAPI key with my one (not free plan).\n\n\nCan I know why I got this error as shown in the diagram above when I try to run the code in the cell?\nI expect the FAISS vector database can be created."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Debug an authentication error encountered when running a LangChain tutorial involving FAISS vector store creation and the OpenAI API.\", \"key_terms\": [\"FAISS\", \"OpenAI\", \"OpenAIEmbeddings\", \"ChatOpenAI\", \"ChatGoogleGenerativeAI\", \"GoogleGenerativeAIEmbeddings\"], \"rewritten_query\": \"LangChain tutorial authentication error when creating FAISS vector database using OpenAI API key\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 366,
+  "completion_tokens": 93,
+  "latency_s": 0.559,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:35+00:00"
+}

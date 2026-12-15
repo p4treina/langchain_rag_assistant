@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nConversationalRetrievalChain raising KeyError\n\nI am implementing RAG on a Gemma-2B-it model using langchain's HuggingFaceEmbeddings and ConversationalRetrievalChain.\nWhen running:\nchat_history = []\nquestion = \"My prompt\"\nresult = qa.invoke({\"question\": question, \"chat_history\": chat_history})\n\n\nI get\n    276 \n    277                 if self.pipeline.task == \"text-generation\":\n--> 278                     text = response[\"generated_text\"]\n    279                 elif self.pipeline.task == \"text2text-generation\":\n    280                     text = response[\"generated_text\"]\n\nKeyError: 'generated_text'\n\nI don't understand why this is happening. It used to work and, today, it just stopped working. I have also tried using qa.run instead of invoke but it still raises the same exception.\nI have tried changing models, devices but nothing fixes it.\n\n===\n\nReference answer:\nIf you're using transformers.pipeline, then make sure that this return_tensors='pt' parameter is not passed.\n\n===\n\nNuggets:\n1. The KeyError occurs when trying to access the \"generated_text\" key in the response object.\n2. Ensure that the return_tensors='pt' parameter is not passed when using transformers.pipeline.\n\n===\n\nCandidate answer:\nThe chunks do not contain enough information to answer why `ConversationalRetrievalChain` is raising a `KeyError: 'generated_text'` with the provided code snippet."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate gave a generic refusal stating the chunks do not contain enough information, completely missing both nuggets and failing to provide the correct solution.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 670,
+  "completion_tokens": 76,
+  "latency_s": 1.041,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:43:43+00:00"
+}

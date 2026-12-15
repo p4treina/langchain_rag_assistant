@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nlangchain.document_loaders.ConfluenceLoader.load giving AttributeError: 'str' object has no attribute 'get' while reading all documents from space\n\nWhen I try sample code given here:\nfrom langchain.document_loaders import ConfluenceLoader\n\nloader = ConfluenceLoader(\n    url=\"<my confluence link>\", username=\"<my user name>\", \n    api_key=\"<my token>\"\n)\ndocuments = loader.load(space_key=\"<my space>\", include_attachments=True, limit=1, max_pages=1)\n\nI get an error:\nAttributeError: 'str' object has no attribute 'get'\n\nHere is the last part of the stack:\n    554     \"\"\"\n    555     Get all pages from space\n    556 \n   (...)\n    568     :return:\n    569     \"\"\"\n    570     return self.get_all_pages_from_space_raw(\n    571         space=space, start=start, limit=limit, status=status, expand=expand, content_type=content_type\n--> 572     ).get(\"results\")\n\nAny ideas? I see an issue here but it is still open.\nI have now also opened bug specifically for this issue.\nHere is the summary of the fixes required in the original code:\n\nDo not suffix the URL with /wiki/home\nsuffix the user name with @ your domain name\nuse ID of the space as in the URL and not its display name\n\nthen it works. The error handling is poor to point to these issues otherwise."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Debug AttributeError occurring when calling ConfluenceLoader.load() in LangChain due to invalid space key, URL formatting, or credentials.\",\n  \"key_terms\": [\n    \"ConfluenceLoader\",\n    \"ConfluenceLoader.load\",\n    \"AttributeError\",\n    \"get_all_pages_from_space_raw\",\n    \"langchain.document_loaders\"\n  ],\n  \"rewritten_query\": \"langchain document_loaders ConfluenceLoader load AttributeError str object has no attribute get space_key\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 583,
+  "completion_tokens": 127,
+  "latency_s": 0.737,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:18+00:00"
+}

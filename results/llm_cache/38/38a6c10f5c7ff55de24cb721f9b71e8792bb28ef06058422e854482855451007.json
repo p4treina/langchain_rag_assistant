@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nUsing locally deployed llm with langchain's openai llm wrapper\n\nI have deployed llm model locally which follows openai api schema. As it's endpoint follows openai schema, I don't want to write separate inference client.\nIs there any way we can utilize existing openai wrapper by langchain to do inference for my localhost model.\nI checked there is a openai adapter by langchain, but it seems like it require provider, which again I have to write separate client.\nOverall goal it to not write any redundant code as it's already been maintained by langchain and may change with time. We can modify our api wrt openai and it works out of the box.\nYour suggestion is appreciated."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Use LangChain's OpenAI LLM wrapper with a locally deployed LLM that follows the OpenAI API schema by configuring the base URL and endpoint.\", \"key_terms\": [\"ChatOpenAI\", \"OpenAI\", \"openai_api_base\", \"base_url\"], \"rewritten_query\": \"How to use LangChain OpenAI wrapper with a locally deployed LLM model using custom base URL and endpoint following OpenAI API schema\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 375,
+  "completion_tokens": 96,
+  "latency_s": 0.613,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:46:37+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain + local LLAMA compatible model\n\nI'm trying to setup a local chatbot demo for testing purpose. I wanted to use LangChain as the framework and LLAMA as the model. Tutorials I found all involve some registration, API key, HuggingFace, etc, which seems unnecessary for my purpose.\nIs there a way to use a local LLAMA comaptible model file just for testing purpose? And also an example code to use the model with LangChain would be appreciated. Thanks!\nUPDATE: I wrote a blog post based on the accepted answer."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user wants to find how to run a local LLAMA compatible model with LangChain without needing external API keys or registrations, and needs an example code snippet.\", \"key_terms\": [\"LLamaCpp\", \"langchain_community.llms\", \"ChatLlamaCpp\", \"Ollama\", \"langchain_community.chat_models\"], \"rewritten_query\": \"How to use a local LLAMA compatible model in LangChain without API keys using LlamaCpp or Ollama with example code\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 348,
+  "completion_tokens": 108,
+  "latency_s": 5.395,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:20:43+00:00"
+}

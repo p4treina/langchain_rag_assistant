@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nCannot import langchain.vectorstores.FAISS, only langchain_community.vectorstores.faiss\n\nI am in the process of building a RAG like the one in this Video. However, I cannot import FAISS like this.\nfrom langchain.vectorstores import FAISS\n\nLangChainDeprecationWarning: Importing vector stores from langchain is deprecated. Importing from langchain will no longer be supported as of langchain==0.2.0. Please import from langchain-community instead:\n\n`from langchain_community.vectorstores import faiss`.\n\nHowever, it is possible to import faiss:\nfrom langchain_community.vectorstores import faiss\n\nBut with this it is not possible to call faiss.from_text().\nvectorstore = faiss.from_texts(text=text_chunks, embeddings=embeddings)\n\nAttributeError: module 'langchain_community.vectorstores.faiss' has no attribute 'from_texts'\n\nIs it no longer possible to call .from_text() with the current one? I didn't find anything about this in the documentation.\nPython=3.10.13"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve the AttributeError when trying to call from_texts on the newly imported FAISS vector store from langchain_community.vectorstores.\", \"key_terms\": [\"langchain.vectorstores.FAISS\", \"langchain_community.vectorstores.faiss\", \"FAISS\", \"from_texts\", \"LangChainDeprecationWarning\"], \"rewritten_query\": \"How to import and use FAISS vector store from langchain_community with from_texts method after deprecation of langchain.vectorstores.FAISS in LangChain.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 468,
+  "completion_tokens": 119,
+  "latency_s": 3.137,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:40+00:00"
+}

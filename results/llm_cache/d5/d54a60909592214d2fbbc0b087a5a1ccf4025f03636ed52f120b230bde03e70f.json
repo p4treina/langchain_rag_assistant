@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nmilvus.py: pymilvus.exceptions.MilvusException: <MilvusException: (code=1, message=Field full_length is not in the hit entity)>\n\nI query a collection in a zilliz milvus db like this:\ndocuments = vector_store.similarity_search_with_score(query)\n\nThe query is successful but in line 777 of milvus.py the value result.full_length is retrieved, which is not available:\nfor result in res[0]:\n            data = {x: result.entity.get(x) for x in output_fields}\n            doc = self._parse_document(data)\n            pair = (doc, result.full_length)\n            ret.append(pair)\n\nwhich then leads to this exception\nFile \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/langchain_community/vectorstores/milvus.py\", line 644, in similarity_search\n    res = self.similarity_search_with_score(\n  File \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/langchain_community/vectorstores/milvus.py\", line 717, in similarity_search_with_score\n    res = self.similarity_search_with_score_by_vector(\n  File \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/langchain_community/vectorstores/milvus.py\", line 777, in similarity_search_with_score_by_vector\n    pair = (doc, result.full_length)\n  File \"/Users/tilman/LangchainCorsera/venv/lib/python3.9/site-packages/pymilvus/client/abstract.py\", line 588, in __getattr__\n    raise MilvusException(message=f\"Field {item} is not in the hit entity\")\npymilvus.exceptions.MilvusException: <MilvusException: (code=1, message=Field full_length is not in the hit entity)>\n\nAny clues?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve MilvusException caused by missing full_length field when performing similarity search with score in LangChain Milvus vector store.\", \"key_terms\": [\"MilvusException\", \"similarity_search_with_score\", \"similarity_search_with_score_by_vector\", \"full_length\", \"Milvus\", \"langchain_community.vectorstores.milvus\"], \"rewritten_query\": \"LangChain Milvus vectorstore similarity_search_with_score raises MilvusException Field full_length is not in the hit entity pymilvus\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 718,
+  "completion_tokens": 120,
+  "latency_s": 0.673,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:24:53+00:00"
+}

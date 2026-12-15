@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nModuleNotFoundError: No module named 'llama_index.embeddings.langchain'\n\nI am trying to use LangChain embeddings, using the following code in Google colab:\nThese are the installations:\npip install pypdf\npip install -q transformers einops accelerate langchain bitsandbytes\npip install install sentence_transformers\npip3 install llama-index --upgrade\npip install llama-index-llms-huggingface\nhuggingface-cli login\npip install -U llama-index-core llama-index-llms-openai llama-index-embeddings-openai\n\n\n\nThen I ran this code in the google colab:\nfrom llama_index.core import VectorStoreIndex,SimpleDirectoryReader,ServiceContext\nfrom llama_index.llms.huggingface import HuggingFaceLLM\nfrom llama_index.core.prompts.prompts import SimpleInputPrompt\n\n\n# Reading pdf\ndocuments=SimpleDirectoryReader(\"/content/sample_data/Data\").load_data()\n\n#Prompt\nquery_wrapper_prompt=SimpleInputPrompt(\"<|USER|>{query_str}<|ASSISTANT|>\")\n\nimport torch\nllm = HuggingFaceLLM(\n    context_window=4096,\n    max_new_tokens=256,\n    generate_kwargs={\"temperature\": 0.0, \"do_sample\": False},\n    system_prompt=system_prompt,\n    query_wrapper_prompt=query_wrapper_prompt,\n    tokenizer_name=\"meta-llama/Llama-2-7b-chat-hf\",\n    model_name=\"meta-llama/Llama-2-7b-chat-hf\",\n    device_map=\"auto\",\n    # uncomment this if using CUDA to reduce memory usage\n    model_kwargs={\"torch_dtype\": torch.float16 , \"load_in_8bit\":True}\n)\n\n# Embeddings\nfrom langchain.embeddings.huggingface import HuggingFaceEmbeddings\nfrom llama_index.core import ServiceContext\nfrom llama_index.embeddings.langchain import LangchainEmbedding\n\nembed_model=LangchainEmbedding(\n    HuggingFaceEmbeddings(model_name=\"sentence-transformers/all-mpnet-base-v2\"))\n\n\n\nThen I got this error:\nModuleNotFoundError: No module named 'llama_index.embeddings.langchain'\nI am using latest version of llama-index\nVersion: 0.10.26\nCan someone suggest, how to resolve this error."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve ModuleNotFoundError when trying to import LangchainEmbedding from llama_index.embeddings.langchain in LlamaIndex version 0.10+.\",\n  \"key_terms\": [\n    \"ModuleNotFoundError\",\n    \"llama_index.embeddings.langchain\",\n    \"LangchainEmbedding\",\n    \"HuggingFaceEmbeddings\"\n  ],\n  \"rewritten_query\": \"How to fix ModuleNotFoundError No module named llama_index.embeddings.langchain when using LangchainEmbedding with LlamaIndex 0.10 and newer integrations.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 775,
+  "completion_tokens": 133,
+  "latency_s": 8.979,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:48:36+00:00"
+}

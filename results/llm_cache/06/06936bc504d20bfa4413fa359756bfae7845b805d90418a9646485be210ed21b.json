@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to resolve AttributeError and BadRequestError in Python using LangChain and AzureOpenAI?\n\nI'm working on integrating LangChain with AzureOpenAI in Python and encountering a couple of issues. I've recently updated from a deprecated method to a new class implementation, but now I'm stuck with some errors I don't fully understand. Here's the relevant part of my code:\nfrom langchain_openai import AzureOpenAI as LCAzureOpenAI\n# from langchain.llms import AzureOpenAI <-- Deprecated\n\n# Create client accessing LangChain's class\nclient = LCAzureOpenAI(\n    openai_api_version=api_version,\n    azure_deployment=deployment_name,\n    azure_endpoint=azure_endpoint,\n    temperature=TEMPERATURE,\n    max_tokens=MAX_TOKENS,\n    model=model\n    #,model_kwargs={'azure_openai_api_key': api_key}\n)\n\n# Attempt to send a chat message\nclient.chat(\"Hi\")\n\nThis results in the following error:\nAttributeError: 'AzureOpenAI' object has no attribute 'chat'\n\nWhen I replace client.chat(\"Hi\") with client.invoke(\"Hi\"), I get a different error:\nBadRequestError: Error code: 400 - {'error': {'code': 'OperationNotSupported', 'message': 'The completion operation does not work with the specified model, gpt-4. Please choose different model and try again. You can learn more about which models can be used with each operation here: https://go.microsoft.com/fwlink/?linkid=2197993.'}}\n\nHow can I resolve these errors?\nAny guidance or insights into these errors and how to resolve them would be greatly appreciated!"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve AttributeError when using chat on AzureOpenAI and BadRequestError regarding completion operations with chat models like gpt-4 in LangChain.\",\n  \"key_terms\": [\n    \"AzureOpenAI\",\n    \"langchain_openai\",\n    \"AttributeError\",\n    \"BadRequestError\",\n    \"OperationNotSupported\",\n    \"client.chat\",\n    \"client.invoke\",\n    \"AzureChatOpenAI\"\n  ],\n  \"rewritten_query\": \"langchain_openai AzureOpenAI AttributeError client chat and BadRequestError OperationNotSupported with gpt-4 model AzureChatOpenAI\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 611,
+  "completion_tokens": 144,
+  "latency_s": 2.781,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:26:48+00:00"
+}

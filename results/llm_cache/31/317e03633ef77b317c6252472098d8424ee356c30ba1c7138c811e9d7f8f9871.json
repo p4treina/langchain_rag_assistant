@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHuggingface pipeline with langchain\n\nHi i am trying to do speaker diarization with open/ai whisper model.\nfrom langchain.llms import HuggingFacePipeline\nimport torch\nfrom transformers import AutoTokenizer, WhisperProcessor,AutoModelForCausalLM, pipeline, AutoModelForSeq2SeqLM\n\nmodel_id = 'openai/whisper-large-v2'\ntokenizer = AutoTokenizer.from_pretrained(model_id)\nmodel = WhisperProcessor.from_pretrained(model_id)\n\n\npipe = pipeline(\n    \"automatic-speech-recognition\",\n    model=model, \n    tokenizer=tokenizer, \n    max_length=100\n)\n\nlocal_llm = HuggingFacePipeline(pipeline=pipe)\n\nThe error i am getting is \" AttributeError: 'WhisperProcessor' object has no attribute 'config'\"\nIs there anything to change from above code?\nThanks in advance"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve the AttributeError 'WhisperProcessor' object has no attribute 'config' when passing a Whisper model and processor to HuggingFacePipeline in LangChain.\", \"key_terms\": [\"HuggingFacePipeline\", \"WhisperProcessor\", \"pipeline\", \"openai/whisper-large-v2\", \"AutoModelForSpeechSeq2Seq\", \"automatic-speech-recognition\"], \"rewritten_query\": \"HuggingFacePipeline AttributeError WhisperProcessor object has no attribute config automatic-speech-recognition openai whisper large v2 langchain transformers\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 429,
+  "completion_tokens": 118,
+  "latency_s": 4.35,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:15:05+00:00"
+}

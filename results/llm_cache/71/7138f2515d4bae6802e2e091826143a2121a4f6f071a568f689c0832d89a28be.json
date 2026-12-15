@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nis there a way to filter and exclude documents when doing similarity search in a vector db using langchain?\n\nSo far my research only shows me how to filter to a specific a specific document or page but it doesn't show how to exclude some documents from the search.\nresults_with_scores = db.similarity_search_with_score(\"foo\", filter=dict(page=1))"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Find out how to exclude specific documents or use negative filtering when performing a similarity search in a vector database using LangChain.\",\n  \"key_terms\": [\n    \"similarity_search_with_score\",\n    \"filter\",\n    \"VectorStore\",\n    \"similarity_search\"\n  ],\n  \"rewritten_query\": \"LangChain vector store similarity_search_with_score negative filtering exclude documents using filter parameter\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 313,
+  "completion_tokens": 106,
+  "latency_s": 5.645,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:26:38+00:00"
+}

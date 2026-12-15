@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nQuery existing Pinecone index without re-loading the context data\n\nI'm learning Langchain and vector databases.\nFollowing the original documentation I can read some docs, update the database and then make a query.\nhttps://python.langchain.com/en/harrison-docs-refactor-3-24/modules/indexes/vectorstores/examples/pinecone.html\nI want to access the same index and query it again, but without re-loading the embeddings and adding the vectors again to the ddbb.\nHow can I generate the same docsearch object without creating new vectors?\n# Load source Word doc\nloader = UnstructuredWordDocumentLoader(\"C:/Users/ELECTROPC/utilities/openai/data_test.docx\", mode=\"elements\")\ndata = loader.load()\n\n# Text splitting\ntext_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)\ntexts = text_splitter.split_documents(data)\n\n# Upsert vectors to Pinecone Index\npinecone.init(\n    api_key=PINECONE_API_KEY,  # find at app.pinecone.io\n    environment=PINECONE_API_ENV\n)\nindex_name = \"mlqai\"\nembeddings = OpenAIEmbeddings(openai_api_key=os.environ['OPENAI_API_KEY'])\n\ndocsearch = Pinecone.from_texts([t.page_content for t in texts], embeddings, index_name=index_name)\n\n\n# Query\nllm = OpenAI(temperature=0, openai_api_key=os.environ['OPENAI_API_KEY'])\nchain = load_qa_chain(llm, chain_type=\"stuff\")\n\nquery = \"que sabes de los patinetes?\"\ndocs = docsearch.similarity_search(query)\nanswer = chain.run(input_documents=docs, question=query)\nprint(answer)\n\n===\n\nReference answer:\nYou need to access the existing index. In order to do this, you must know the name of the index, and what embeddings were used to create it.\nindex_name = \"mlqai\"\nembeddings = OpenAIEmbeddings(openai_api_key=os.environ['OPENAI_API_KEY'])\ndocsearch = Pinecone.from_existing_index(index_name, embeddings)\n\nDocumentation.\n\n===\n\nNuggets:\n1. Access the existing Pinecone index using its name.\n2. Use the same embeddings that were used to create the index.\n3. Utilize the `Pinecone.from_existing_index` method to generate the docsearch object.\n\n===\n\nCandidate answer:\nTo load an existing Pinecone vectorstore from an index name without re-creating vectors, you can use the `from_existing_index` class method [langchain/libs/community/langchain_community/vectorstores/pinecone.py_9660_17675].\n\nExample:\n```python\nvectorstore = PineconeVectorStore.from_existing_index(\n    PINECONE_INDEX_NAME, OpenAIEmbeddings()\n)\n``` [langchain/templates/rag-pinecone-rerank/rag_pinecone_rerank/chain.py_0_2356]"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"covered\"},\n    {\"n\": 2, \"verdict\": \"covered\"},\n    {\"n\": 3, \"verdict\": \"covered\"}\n  ],\n  \"score\": 5,\n  \"rationale\": \"The candidate correctly explains how to load an existing Pinecone index using its name and embeddings with the `from_existing_index` method.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1046,
+  "completion_tokens": 107,
+  "latency_s": 0.62,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:53:44+00:00"
+}

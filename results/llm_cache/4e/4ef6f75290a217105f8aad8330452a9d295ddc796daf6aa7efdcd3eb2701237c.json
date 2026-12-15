@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to filter documents based on a list of metadata in LangChain's Chroma VectorStore?\n\nI'm working with LangChain's Chroma VectorStore, and I'm trying to filter documents based on a list of document names.\nI have a list of document names as follows:\nlst = ['doc1', 'doc2', 'doc3']\n\nI also have doc_name metadata in my VectorStore. Currently, I’m using the following code to retrieve documents:\nbase_retriever = chroma_db.as_retriever(search_kwargs={'k': 10})\n\nHowever, I’m not sure how to modify this code to filter documents based on my list of document names. Could anyone guide me on how to achieve this? Any help would be greatly appreciated!\n\n===\n\nReference answer:\nTo filter documents based on multiple lists of metadata in LangChain's Chroma VectorStore, you can use the $and or $or operators to combine multiple filter conditions. Here's an example:\nfrom langchain_community.vectorstores.chroma import Chroma\n\n# Define your lists of metadata\nname_list = ['doc1', 'doc2', 'doc3']\nauthor_list = ['Alice', 'Bob']\npublished_list = [True]\n\n# Create filter dictionaries for each list\nname_filter = {\"name\": {\"$in\": name_list}}\nauthor_filter = {\"author\": {\"$in\": author_list}}\npublished_filter = {\"published\": {\"$in\": published_list}}\n\n# Combine filters using $and or $or operators\ncombined_filter = {\n    \"$and\": [\n        name_filter,\n        author_filter,\n        published_filter\n    ]\n}\n\n# Create the retriever with the combined filter\nbase_retriever = chroma_db.as_retriever(search_kwargs={'k': 10, 'filter': combined_filter})\n\n# Perform the query\nquery = \"your search query\"\nresults = base_retriever.invoke(query)\n\n# Print the results\nfor result in results:\n    print(result)\n\n===\n\nNuggets:\n1. Use a filter dictionary with the `$in` operator to specify the list of document names for filtering.\n2. Integrate the filter into the `as_retriever` method by adding a `filter` parameter to the `search_kwargs`.\n3. Use the retriever with the specified filter to perform a query and retrieve documents.\n\n===\n\nCandidate answer:\nThe provided chunks do not contain enough information to answer how to filter documents based on a list of metadata values in LangChain's Chroma VectorStore."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"},\n    {\"n\": 3, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate answer incorrectly states that there is not enough information to answer the question, failing to provide any of the essential nuggets.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 895,
+  "completion_tokens": 104,
+  "latency_s": 0.686,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:46:51+00:00"
+}

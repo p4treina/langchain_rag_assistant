@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nImportError: cannot import name 'GPTSimpleVectorIndex' from 'llama_index'\n\nI am getting an ImportError while using GPTSimpleVectorIndex from the llama-index library. Have installed the latest version of llama-index library and trying to run it on python 3.9.\nfrom llama_index import GPTSimpleVectorIndex, SimpleDirectoryReader, LLMPredictor, PromptHelper, ServiceContext\nImportError: cannot import name 'GPTSimpleVectorIndex' from 'llama_index' (E:\\Experiments\\OpenAI\\data anaysis\\llama-index-main\\venv\\lib\\site-packages\\llama_index\\__init__.py\n\nThe source code is given below,\nimport os, streamlit as st\n\nfrom llama_index import GPTVectorStoreIndex, SimpleDirectoryReader, LLMPredictor, PromptHelper, ServiceContext\nfrom langchain.llms.openai import OpenAI"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Resolve the ImportError when trying to import GPTSimpleVectorIndex from the llama_index package in a newer version.\", \"key_terms\": [\"GPTSimpleVectorIndex\", \"GPTVectorStoreIndex\", \"llama_index\", \"ImportError\"], \"rewritten_query\": \"Fix ImportError cannot import name GPTSimpleVectorIndex from llama_index and update to the correct class name in LlamaIndex\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 426,
+  "completion_tokens": 87,
+  "latency_s": 3.619,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:45+00:00"
+}

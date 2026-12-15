@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain's SQLDatabaseSequentialChain to query database\n\nI am trying to create a chatbot with langchain and openAI that can query the database with large number of tables based on user query. I have used SQLDatabaseSequentialChain which is said to be best if you have large number of tables in the database.\nThe problem is when I run this code, it takes forever to establish the connection and at the end I get this error:\n raise self.handle_error_response(\nopenai.error.APIError: internal error {\n        \"message\": \"internal error\",\n        \"type\": \"invalid_request_error\",\n        \"param\": null,\n        \"code\": null\n    }\n}\n 500 {'error': {'message': 'internal error', 'type': 'invalid_request_error', 'param': None, 'code': None}} {'Date': 'Wed, 21 Jun 2023 14:49:42 GMT', 'Content-Type': \n'application/json; charset=utf-8', 'Content-Length': '147', 'Connection': 'keep-alive', 'vary': 'Origin', 'x-request-id': '37d9d00a37ce69e68166317740bad7da', 'strict-transport-security': 'max-age=15724800; includeSubDomains', 'CF-Cache-Status': 'DYNAMIC', 'Server': 'cloudflare', 'CF-RAY': '7dad0f24fa9c6ec5-BOM', 'alt-svc': 'h3=\":443\"; ma=86400'}\n\n\nBelow is the code I found on the internet:\nfrom langchain import OpenAI, SQLDatabase\nfrom langchain.chains import SQLDatabaseSequentialChain\nimport pyodbc\n\nserver = 'XYZ'\ndatabase = 'XYZ'\nusername = 'XYZ'\npassword = 'XYZ'\ndriver = 'ODBC Driver 17 for SQL Server'\n\nconn_str = f\"mssql+pyodbc://{username}:{password}@{server}/{database}?driver={driver}\"\n\ntry:\n    # Establish a connection to the database\n    conn = SQLDatabase.from_uri(conn_str)\n\nexcept pyodbc.Error as e:\n    # Handle any errors that occur during the connection or query execution\n    print(f\"Error connecting to Azure SQL Database: {str(e)}\")\n\nOPENAI_API_KEY = \"XYZ key\"\n\nllm = OpenAI(temperature=0, openai_api_key=OPENAI_API_KEY, model_name='text-davinci-003 ')\n\nPROMPT = \"\"\" \nGiven an input question, first create a syntactically correct SQL query to run,  \nthen look at the results of the query and return the answer.  \nThe question: {question}\n\"\"\"\n\ndb_chain = SQLDatabaseSequentialChain.from_llm(llm, conn, verbose=True, top_k=3)\n\nquestion = \"What is the property code of Ambassador, 821?\"\n\ndb_chain.run(PROMPT.format(question=question))\n\n\nI have confirmed that my openAI API key is up and running.\nPlease help me out with this.\nAlso if you have suggestions for any other method that I should consider, please let me know. I am currently doing RnD on this project but didn't found any satisfactory solution.\nThank you\nI tried to check if my openAI API key is available and yes, it is. Expected to get a response from GPT model."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve an OpenAI internal error (500 APIError) when using LangChain's SQLDatabaseSequentialChain with a large number of database tables.\",\n  \"key_terms\": [\n    \"SQLDatabaseSequentialChain\",\n    \"SQLDatabase\",\n    \"OpenAI\",\n    \"openai.error.APIError\",\n    \"internal error\"\n  ],\n  \"rewritten_query\": \"LangChain SQLDatabaseSequentialChain raises OpenAI APIError internal error 500 when querying a database with many tables.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1023,
+  "completion_tokens": 124,
+  "latency_s": 7.746,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:03+00:00"
+}

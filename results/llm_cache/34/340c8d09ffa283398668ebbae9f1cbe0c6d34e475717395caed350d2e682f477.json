@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nInitialise qdrant for langchain\n\nI want to experiment with adding my existing qdrant vector database to langchain for a chatGPT project. However, I cannot seem to find a way to initialise the Qdrant object without providing docs and embeddings, which seems weird to me, as I should be able to simply provide my database url since the docs and embeddings already exist in the database, like when I am interacting via the qdrant python client:\nQdrantClient(host=host, port=port)\n\nIn the official langchain documentation I can only find examples where I have to provide the data when loading the object, like so:\nurl = \"<---qdrant url here --->\"\nqdrant = Qdrant.from_documents(\n     docs,\n     embeddings,\n     url,\n     collection_name=\"my_documents\",\n)\n\nTheir documentation also states that:\n\nBoth Qdrant.from_texts and Qdrant.from_documents methods are great to\nstart using Qdrant with Langchain. In the previous versions the\ncollection was recreated every time you called any of them. That\nbehaviour has changed. Currently, the collection is going to be reused\nif it already exists. Setting force_recreate to True allows to remove\nthe old collection and start from scratch.\n\nWhich I find strange as the collection is being reused (as I want) but i still have to provide docs and embeddings.\nI have also checked the qdrants official documentation on the matter, and they provide a half solution where I \"only\" have to provide the embeddings:\nimport qdrant_client\n\nembeddings = HuggingFaceEmbeddings(\n    model_name=\"sentence-transformers/all-mpnet-base-v2\"\n)\n\nclient = qdrant_client.QdrantClient(\n    \"<qdrant-url>\",\n    api_key=\"<qdrant-api-key>\", # For Qdrant Cloud, None for local instance\n)\n\ndoc_store = Qdrant(\n    client=client, collection_name=\"texts\", \n    embeddings=embeddings,\n)\n\nIf anyone has a solution for this, I would be happy to receive some help."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Initialize the LangChain Qdrant vector store using an existing Qdrant collection and client without providing documents during initialization.\", \"key_terms\": [\"Qdrant\", \"QdrantClient\", \"Qdrant.from_documents\", \"from_texts\", \"embeddings\"], \"rewritten_query\": \"How to initialize LangChain Qdrant vector store with an existing Qdrant database and collection using embeddings without passing documents during initialization\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 703,
+  "completion_tokens": 95,
+  "latency_s": 0.7,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:06+00:00"
+}

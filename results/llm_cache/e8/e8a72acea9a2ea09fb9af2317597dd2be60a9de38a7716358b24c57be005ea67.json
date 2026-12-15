@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nlangchain loader with power point not working\n\nThe below def load_documents function is able to load various documents such as .docx, .txt, and .pdf into langchain.  I would also like to be able to load power point documents and found a script here: https://python.langchain.com/docs/integrations/document_loaders that I added to below function.\nHowever, the function is unable to read .pptx files because I am not able to pip install UnstructuredPowerPointLoader.  Can somebody please suggest a way to do this or to augment below function so I can load .pptx files?\nPython function follows below:\ndef load_document(file):\n    import os\n    name, extension = os.path.splitext(file)\n\n    if extension == '.pdf':\n        from langchain.document_loaders import PyPDFLoader\n        print(f'Loading {file}')\n        loader = PyPDFLoader(file)\n    elif extension == '.docx':\n        from langchain.document_loaders import Docx2txtLoader\n        print(f'Loading {file}')\n        loader = Docx2txtLoader(file)\n    elif extension == '.txt':\n        from langchain.document_loaders import TextLoader\n        print(f'Loading {file}')\n        loader = TextLoader(file)\n    elif extension == '.pptx':\n        from langchain_community.document_loaders import UnstructuredPowerPointLoader\n        print(f'Loading {file}')\n        loader = UnstructuredPowerPointLoader(file)\n    else:\n        print('Document format is not supported!')\n        return None\n\n    data = loader.load()\n    return data\n\nThe error I am getting is because !pip install unstructured is failing. I tried also tried !pip install -q unstructured[\"all-docs\"]==0.12.0 but was unsuccessful again. Appreciate any help!"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Find a way to load PowerPoint (.pptx) documents in LangChain when UnstructuredPowerPointLoader or its dependencies fail to install.\",\n  \"key_terms\": [\n    \"UnstructuredPowerPointLoader\",\n    \"langchain_community.document_loaders\",\n    \"unstructured\",\n    \"pptx\"\n  ],\n  \"rewritten_query\": \"How to load PowerPoint pptx files in LangChain using UnstructuredPowerPointLoader or alternative document loaders when pip install unstructured fails.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 640,
+  "completion_tokens": 120,
+  "latency_s": 1.067,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:47:30+00:00"
+}

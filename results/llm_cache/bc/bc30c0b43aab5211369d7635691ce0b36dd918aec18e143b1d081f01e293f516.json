@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nValidationError: 1 validation error for SQLDatabaseToolkit llm value is not a valid dict\n\nTrying to conenct postgresql with langchain.llm used - AzureOpenAI\nfrom langchain.llms import AzureOpenAI\n\nllms = AzureOpenAI( temperature=0,deployment_name=\"gpt3turbo\".......)\n\ntoolkit = SQLDatabaseToolkit(db=db,llm=llms)\n\nError:\nValidationError: 1 validation error for SQLDatabaseToolkit\nllm\n  value is not a valid dict (type=type_error.dict)\n\nTried different versions of langchain"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve a ValidationError when passing an AzureOpenAI instance to SQLDatabaseToolkit in LangChain.\",\n  \"key_terms\": [\n    \"SQLDatabaseToolkit\",\n    \"AzureOpenAI\",\n    \"ValidationError\",\n    \"llm\"\n  ],\n  \"rewritten_query\": \"LangChain SQLDatabaseToolkit llm value is not a valid dict error when using AzureOpenAI\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 357,
+  "completion_tokens": 97,
+  "latency_s": 0.658,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:46:44+00:00"
+}

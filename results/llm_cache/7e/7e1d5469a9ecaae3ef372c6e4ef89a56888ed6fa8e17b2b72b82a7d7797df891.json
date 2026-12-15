@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nCallback in LLM chain doesn't get executed\n\nThe following code do not do what it is supposed to do:\nfrom langchain.callbacks.base import BaseCallbackHandler\nfrom langchain import PromptTemplate\nfrom langchain.chains import LLMChain\nfrom langchain.llms import VertexAI\n\n\nclass MyCustomHandler(BaseCallbackHandler):\n    def on_llm_end(self, event, context):\n        print(f\"Prompt: {event.prompt}\")\n        print(f\"Response: {event.response}\")\n\n\nllm = VertexAI(\n            model_name='text-bison@001',\n            max_output_tokens=1024,\n            temperature=0.3,\n            verbose=False)\nprompt = PromptTemplate.from_template(\"1 + {number} = \")\nhandler = MyCustomHandler()\nchain = LLMChain(llm=llm, prompt=prompt, callbacks=[handler])\nresponse = chain.run(number=2)\nprint(response)\n\nBased on this documentation and this tutorial, the code should execute the custom handler callback on_llm_end but in fact it doesn't.\nCan anyone please tell me why?\n\n===\n\nReference answer:\nI did some research and found the solution.\nYou need to pass callback parameter to llm itself. In your case you need to change the code as below\ncallback_handler  = MyCustomHandler()\nllm = VertexAI(\n               model_name='text-bison@001',\n               max_output_tokens=1024,\n               temperature=0.3,\n               callbacks=[callback_handler]\n               verbose=False)\n\nSecondly change the implementation of on_llm_end as below\nclass MyCustomHandler(BaseCallbackHandler):\n    def on_llm_end(self, response, **kwargs):\n        print(f\"Response: {response}\")\n\nThis should fix the problem.\n\n===\n\nNuggets:\n1. The callback handler should be passed to the `llm` (VertexAI) instance, not the `LLMChain`.\n2. The `on_llm_end` method should accept a `response` parameter and use `**kwargs` for additional arguments.\n\n===\n\nCandidate answer:\nThe provided chunks do not contain enough information to explain why the `on_llm_end` callback is not executed in the user's specific code snippet."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate failed to provide any of the essential nuggets and stated it lacked information.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 857,
+  "completion_tokens": 80,
+  "latency_s": 0.698,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:41:16+00:00"
+}

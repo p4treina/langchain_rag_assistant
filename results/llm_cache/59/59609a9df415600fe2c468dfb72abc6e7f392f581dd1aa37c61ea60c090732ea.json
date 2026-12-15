@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain - Word Documents\n\nI am trying to query a stack of word documents using langchain, yet I get the following traceback.\nMay I ask what's the argument that's expected here?\nAlso, side question, is there a way to do such a query locally (without internet access and openai)?\nTraceback:\nTraceback (most recent call last):\n\n  File C:\\Program Files\\Spyder\\pkgs\\spyder_kernels\\py3compat.py:356 in compat_exec\n    exec(code, globals, locals)\n\n  File c:\\data\\langchain\\langchaintest.py:44\n    index = VectorstoreIndexCreator().from_loaders(loaders)\n\n  File ~\\AppData\\Roaming\\Python\\Python38\\site-packages\\langchain\\indexes\\vectorstore.py:72 in from_loaders\n    docs.extend(loader.load())\n\n  File ~\\AppData\\Roaming\\Python\\Python38\\site-packages\\langchain\\document_loaders\\text.py:17 in load\n    with open(self.file_path, encoding=self.encoding) as f:\n\nOSError: [Errno 22] Invalid argument:\n\n... where \"invalid argument: \" is followed by the raw text from the word document.\nCode:\nimport os\nos.environ[\"OPENAI_API_KEY\"] = \"xxxxxx\"\n\n\nimport os\nimport docx\nfrom langchain.document_loaders import TextLoader\n\n# Function to get text from a docx file\ndef get_text_from_docx(file_path):\n    doc = docx.Document(file_path)\n    full_text = []\n    for paragraph in doc.paragraphs:\n        full_text.append(paragraph.text)\n    \n    return '\\n'.join(full_text)\n\n# Load multiple Word documents\nfolder_path = 'C:/Data/langchain'\nword_files = [os.path.join(folder_path, file) for file in os.listdir(folder_path) if file.endswith('.docx')]\n\nloaders = []\nfor word_file in word_files:\n    text = get_text_from_docx(word_file)\n    loader = TextLoader(text)\n    loaders.append(loader)\n    \n    \nfrom langchain.indexes import VectorstoreIndexCreator\n\nindex = VectorstoreIndexCreator().from_loaders(loaders)\n\nquery = \"What are the main points discussed in the documents?\"\n\nresponses = index.query(query)\nprint(responses)\n\nresults_with_source=index.query_with_sources(query)\nprint(results_with_source)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"The user is trying to load Word (.docx) documents into LangChain using TextLoader and VectorstoreIndexCreator, but encounters an OSError due to incorrect loader usage, and wants to know how to properly load docx files and query them locally without OpenAI.\", \"key_terms\": [\"TextLoader\", \"VectorstoreIndexCreator\", \"UnstructuredWordDocumentLoader\", \"from_loaders\", \"docx\"], \"rewritten_query\": \"How to load and query Word docx documents using LangChain loaders like UnstructuredWordDocumentLoader or Docx2txtLoader, and run vector store queries locally without OpenAI.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 818,
+  "completion_tokens": 133,
+  "latency_s": 9.345,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:11:20+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain cannot create index when running inside Django server\n\nI have a simple Langchain chatbot using GPT4ALL that's being run in a singleton class within my Django server.\nHere's the simple code:\ngpt4all_path = './models/gpt4all_converted.bin'\nllama_path = './models/ggml_model_q4_0.bin'\n\nembeddings = LlamaCppEmbeddings(model_path=llama_path)\n\nprint(\"Initializing Index...\")\nvectordb = FAISS.from_documents(docs, embeddings)\nprint(\"Initialzied Index!!!\")\n\nThis code runs fine when used inside the manage.py shell separately but the class instantiation fails to create a FAISS index with the same code. It keeps printing the llama_print_timings   43000ms with the ms increasing on every print message.\nCan someone help me out?\n\n===\n\nReference answer:\nThe answer was to use Chroma instead of FAISS for some reason. I still don't understand it because it honestly doesn't make sense but it works. I'll update this answer when I can and when I really figure it out but for those who run into something similar in the future and can't find a solution, try Chroma instead of FAISS.\n\n===\n\nNuggets:\n1. The issue occurs when trying to create a FAISS index within a Django server using Langchain.\n2. Using Chroma instead of FAISS resolves the issue.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain information about running Langchain inside a Django server or resolving issues with FAISS index creation failure and increasing llama_print_timings."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate gave a standard refusal response indicating context chunks were missing, rather than answering the question using the reference knowledge.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 684,
+  "completion_tokens": 103,
+  "latency_s": 0.67,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:31:04+00:00"
+}

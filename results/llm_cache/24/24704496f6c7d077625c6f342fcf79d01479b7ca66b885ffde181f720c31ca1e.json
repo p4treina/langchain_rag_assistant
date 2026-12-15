@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nIs there a way to Use langchain FAISS without an AI?\n\nI'm working on an AI project but my current problem right now is that FAISS is taking far too long to load the documents. So Iv moved it into its own service via fastapi.\nEverything Looks ok, but when I run it I get the error of:\nid not find openai_api_key, please add an environment variable `OPENAI_API_KEY`\n\nIn my code:\nembeddings = OpenAIEmbeddings()\ndb = FAISS.from_documents(documents, embeddings)\n\nNow I am Using OpenAI but not in this service so i did not add my key.\nFrom my understanding its just taking text tokenizing it using openAI's token map, and then doing a search and finding the nearest related documents based on that query.\nThat, Technically does not actually reach out to Open AI servers does it?\nAfterwords i'm just adding the related documents to the prompt that I Send to Open AI's servers, So if its sending data to open AI twice that a tad inefficient right?\nHow can I get this to just be its own service? Or am I wasting my time here?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Use LangChain FAISS vector store without requiring an OpenAI API key or making calls to OpenAI embeddings API during document loading and search.\",\n  \"key_terms\": [\n    \"FAISS\",\n    \"OpenAIEmbeddings\",\n    \"FAISS.from_documents\",\n    \"OPENAI_API_KEY\",\n    \"Embeddings\"\n  ],\n  \"rewritten_query\": \"How to use LangChain FAISS vector store without OpenAIEmbeddings or requiring an OPENAI_API_KEY environment variable for embeddings generation\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 480,
+  "completion_tokens": 128,
+  "latency_s": 0.927,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:18:39+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nuse embeddings stored in vector db to reduce work for LLM generating response\n\nI'm trying to understand what the correct strategy is for storing and using embeddings in a vector database, to be used with an LLM.  If my goal is to reduce the amount of work the LLM has to do when generating a response, (So you can think of a RAG implementation where I've stored text, embeddings I've created using an LLM, and metadata about the text.)  I'm then trying to generate responses using say openai model from queries about the data, and I don't want to have to spend a bunch of money and time chunking up the text and creating embeddings for it every time I want to answer a query about it.\nIf I create a vector database, for example a chroma database and I use an LLM to create embeddings for a corpus I have.  I save those embeddings into the vector database, along with the text and metadata.  Would the database use those embeddings I created to find the relevant text chunks, or would it make more sense for the vector database to use it's own query process to find the relevant chunks (not using the embeddings the LLM created)?\nAlso do I want to pass the embeddings from the vector database to the LLM to generate the response, or do I pass the text that the vectore database found was most relevant to the LLM along with original text query so the LLM can then generate a response?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Understand how to implement RAG using a vector database (like Chroma) to store pre-computed text embeddings and metadata, retrieve relevant chunks for a user query, and pass them to an LLM for response generation.\", \"key_terms\": [\"Chroma\", \"embeddings\", \"vector database\", \"RAG\", \"similarity search\", \"retrieval\", \"OpenAI\"], \"rewritten_query\": \"How to implement RAG using Chroma vector database to store pre-computed embeddings and retrieve relevant text chunks for an LLM to generate a response without re-embedding the corpus.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 537,
+  "completion_tokens": 123,
+  "latency_s": 1.028,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:47:43+00:00"
+}

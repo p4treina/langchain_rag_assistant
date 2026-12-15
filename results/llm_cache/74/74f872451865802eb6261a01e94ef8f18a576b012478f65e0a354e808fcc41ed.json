@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhat does `pip install unstructured[local-inference]` do?\n\nI was following a tutorial on langchain, and after using loader.load() to load a PDF file, it gave me an error and suggested that some dependencies are missing and I should install them using pip install unstructured[local-inference]. So, I did. But it is now installing a whole lot of packages. A whole lot of it includes some packages to do with nvidia-*. Can someone please explain what this command does? It took a good couple of hours for this command to complete.\n\n===\n\nReference answer:\nIt's the command that installs 'unstructured(https://pypi.org/project/unstructured/)' package. It's for pre-processing text documents such as PDFs, HTML and Word Documents.\nSo, it might be big and have many dependancies since it processes several types of documents.\n\n===\n\nNuggets:\n1. The command installs the `unstructured` package.\n2. The `unstructured` package is used for pre-processing text documents, including PDFs, HTML, and Word Documents.\n3. The package has many dependencies because it processes several types of documents.\n\n===\n\nCandidate answer:\nBased on the provided context, there is no mention of `pip install unstructured[local-inference]` or why it installs packages related to `nvidia-*`. The available context mentions installing document-specific dependencies using extras like `pip install \"unstructured[docx]\"`, installing dependencies for all document types using `pip install \"unstructured[all-docs]\"` [langchain/docs/docs/integrations/providers/unstructured.mdx_0_8234], or installing local dependencies using `pip install \"langchain-unstructured[local]\"` [langchain/docs/docs/integrations/document_loaders/unstructured_file.ipynb_0_6645]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\"n\": 1, \"verdict\": \"missing\"},\n    {\"n\": 2, \"verdict\": \"missing\"},\n    {\"n\": 3, \"verdict\": \"missing\"}\n  ],\n  \"score\": 1,\n  \"rationale\": \"The candidate failed to answer the question, claiming the information was not in the context, and gave a generic response referencing irrelevant docs.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 726,
+  "completion_tokens": 105,
+  "latency_s": 0.819,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:52:39+00:00"
+}

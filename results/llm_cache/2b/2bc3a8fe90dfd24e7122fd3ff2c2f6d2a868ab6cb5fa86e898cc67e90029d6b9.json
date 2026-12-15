@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to supply a pre trained custom model to LangChain?\n\nI am trying to initialise a langchain with a pre-trained custom model of my own rather than use one of Google's base models. When I run the code with text-bison, it works as expected but when I run it with my own model, I get the following exception:\n_InactiveRpcError: <_InactiveRpcError of RPC that terminated with:\n    status = StatusCode.INVALID_ARGUMENT\n    details = \"Request contains an invalid argument.\"\n    debug_error_string = \"UNKNOWN:Error received from peer ipv4:x.x.x.x:443 {grpc_message:\"Request contains an invalid argument.\", grpc_status:3, created_time:\"2023-09-07T06:14:11.519783678+00:00\"}\"\n\nMy custom model is supervised trained on text-bison. Here is my code:\n#llm = VertexAI(model_name=\"text-bison@001\", max_output_tokens=1024)\nllm = VertexAI(model_name=\"projects/xxx/locations/us-central1/models/xxx\", max_output_tokens=1024)\nconversation_buf = ConversationChain(\n    llm=llm,\n    memory=ConversationBufferMemory()\n)\n\n===\n\nReference answer:\nThere is another parameter called tuned_model_name where you can put the name of the tuned model into.\nllm = VertexAI(model_name=\"text-bison@001\", \n               tuned_model_name=\"projects/903327504912/locations/us-central1/models/9053578854223839232\",\n               max_output_tokens=1024)\n\n===\n\nNuggets:\n1. Use the `tuned_model_name` parameter to specify the name of the pre-trained custom model.\n2. Ensure that the `VertexAI` initialization includes both `model_name` and `tuned_model_name` parameters.\n\n===\n\nCandidate answer:\nTo initialize the `VertexAI` model with a custom tuned model instead of a base model, use the `tuned_model_name` parameter rather than passing the full model path into `model_name` [langchain/libs/community/langchain_community/llms/vertexai.py_7155_13950]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"partial\"\n    }\n  ],\n  \"score\": 4,\n  \"rationale\": \"The candidate correctly identifies the use of the `tuned_model_name` parameter, but doesn't explicitly state that `model_name` should also be kept along with it.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 893,
+  "completion_tokens": 117,
+  "latency_s": 0.719,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:38:40+00:00"
+}

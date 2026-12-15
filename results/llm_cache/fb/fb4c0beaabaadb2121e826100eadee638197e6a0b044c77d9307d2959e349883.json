@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nValueError: could not broadcast input array from shape (1536,) into shape (2000,)\n\nI'm trying to create a Qdrant vectorsore  and add my documents.\n\nMy embeddings  are based on OpenAIEmbeddings\nthe QdrantClient is local for my case\nthe collection that I'm creating has the\nVectorParams as such: VectorParams(size=2000, distance=Distance.EUCLID)\n\nI'm getting the following error:\nValueError: could not broadcast input array from shape (1536,) into shape (2000,)\nI understand that my error is how I configure the vectorParams, but I don't undertsand how these values need to be calculated.\nhere's my complete code:\nimport os\nfrom typing import List\n\nfrom langchain.docstore.document import Document\nfrom langchain.embeddings import OpenAIEmbeddings\nfrom langchain.text_splitter import RecursiveCharacterTextSplitter\nfrom langchain.vectorstores import Qdrant, VectorStore\nfrom qdrant_client import QdrantClient\nfrom qdrant_client.models import Distance, VectorParams\n\ndef load_documents(documents: List[Document]) -> VectorStore:\n    \"\"\"Create a vectorstore from documents.\"\"\"\n    collection_name = \"my_collection\"\n    vectorstore_path = \"data/vectorstore/qdrant\"\n    embeddings = OpenAIEmbeddings(\n        model=\"text-embedding-ada-002\",\n        openai_api_key=os.getenv(\"OPENAI_API_KEY\"),\n    )\n    qdrantClient = QdrantClient(path=vectorstore_path, prefer_grpc=True)\n    qdrantClient.create_collection(\n        collection_name=collection_name,\n        vectors_config=VectorParams(size=2000, distance=Distance.EUCLID),\n    )\n    vectorstore = Qdrant(\n        client=qdrantClient,\n        collection_name=collection_name,\n        embeddings=embeddings,\n    )\n    text_splitter = RecursiveCharacterTextSplitter(\n        chunk_size=1000,\n        chunk_overlap=200,\n    )\n\n    sub_docs = text_splitter.split_documents(documents)\n    vectorstore.add_documents(sub_docs)\n\n    return vectorstore\n\nAny ideas on how I should configure the vector params properly?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve a shape mismatch ValueError when adding OpenAI embeddings to a Qdrant vector store due to incorrect VectorParams size configuration.\",\n  \"key_terms\": [\n    \"OpenAIEmbeddings\",\n    \"Qdrant\",\n    \"VectorParams\",\n    \"QdrantClient\",\n    \"text-embedding-ada-002\",\n    \"ValueError\",\n    \"could not broadcast input array\"\n  ],\n  \"rewritten_query\": \"LangChain OpenAIEmbeddings text-embedding-ada-002 Qdrant vector store configuration VectorParams size ValueError could not broadcast input array from shape 1536 into shape 2000\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 769,
+  "completion_tokens": 158,
+  "latency_s": 4.435,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:13:00+00:00"
+}

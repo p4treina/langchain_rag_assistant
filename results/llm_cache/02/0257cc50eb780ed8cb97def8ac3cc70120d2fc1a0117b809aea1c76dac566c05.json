@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain: ModuleNotFoundError: No module named 'langchain'\n\nWhen I write code in VS Code, beginning with:\nimport os\nfrom langchain.chains import RetrievalQA\nfrom langchain.llms import OpenAI\nfrom langchain.document_loaders import TextLoader\n\nI am met with the error: ModuleNotFoundError: No module named 'langchain'\nI have updated my Python to version 3.11.4, have updated pip, and reinstalled langchain. I have also checked sys.path and the folder C:\\\\Python311\\\\Lib\\\\site-packages in which the Langchain folder is, is appended.\nEDIT: Langchain import works when I run it in the Python console (functionality works too), but when I run the code from the VSCode run button it still provides the ModuleNotFoundError.\nHas anyone else run into this issue and found a solution?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Debug a ModuleNotFoundError for the 'langchain' package in VS Code when the import works in the standard Python console.\", \"key_terms\": [\"ModuleNotFoundError\", \"langchain\", \"RetrievalQA\", \"OpenAI\", \"TextLoader\"], \"rewritten_query\": \"Langchain ModuleNotFoundError No module named langchain in VS Code Python interpreter environment execution\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 415,
+  "completion_tokens": 82,
+  "latency_s": 0.86,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:45:00+00:00"
+}

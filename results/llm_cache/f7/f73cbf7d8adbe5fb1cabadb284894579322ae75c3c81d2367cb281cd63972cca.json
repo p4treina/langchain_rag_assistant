@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to create a langchain doc from an str?\n\nI've searched all over langchain documentation on their official website but I didn't find how to create a langchain doc from a str variable in python so I searched in their GitHub code and I found this :\n  doc=Document(\n                page_content=\"text\",\n                metadata={\"source\": \"local\"}\n            )\n\n\nPS: I added the metadata attribute\nthen I tried using that doc with my chain:\nMemory and Chain:\nmemory = ConversationBufferMemory(memory_key=\"chat_history\", input_key=\"human_input\")\nchain = load_qa_chain(\n    llm, chain_type=\"stuff\", memory=memory, prompt=prompt\n)\n\n\nthe call method:\n  chain({\"input_documents\": doc, \"human_input\": query})\n\nprompt template:\ntemplate = \"\"\"You are a senior financial analyst analyzing the below document and having a conversation with a human.\n{context}\n{chat_history}\nHuman: {human_input}\nsenior financial analyst:\"\"\"\n\nprompt = PromptTemplate(\n    input_variables=[\"chat_history\", \"human_input\", \"context\"], template=template\n)\n\nbut I am  getting the following error:\nAttributeError: 'tuple' object has no attribute 'page_content'\n\n\nwhen I tried to check the type and the page content of the Document object before using it with the chain I got this\nprint(type(doc))\n<class 'langchain.schema.Document'>\nprint(doc.page_content)\n\"text\""
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Create a LangChain Document object from a string and correctly pass a list of Document objects to a QA chain input_documents argument.\",\n  \"key_terms\": [\n    \"Document\",\n    \"page_content\",\n    \"metadata\",\n    \"load_qa_chain\",\n    \"input_documents\",\n    \"ConversationBufferMemory\",\n    \"langchain.schema.Document\"\n  ],\n  \"rewritten_query\": \"How to create a langchain schema Document from a string and format input_documents for load_qa_chain to avoid AttributeError tuple object has no attribute page_content.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 570,
+  "completion_tokens": 143,
+  "latency_s": 4.916,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:14+00:00"
+}

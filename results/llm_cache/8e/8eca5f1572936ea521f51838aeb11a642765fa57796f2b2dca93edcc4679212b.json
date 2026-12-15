@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nPassing in \"embedding\" as a Callable is deprecated\n\nThis piece of code seems to not work. Even though this is the way that Pinecone have stated in their documentation that it should look like.\nvectorstore = Pinecone(index, embeddings.embed_query, text_field)\nThe error/warning is\nC:\\Users\\ndira\\casetext-test-server\\Lib\\site-packages\\langchain\\vectorstores\\pinecone.py:59: UserWarning: Passing in \"embedding\" as a Callable is deprecated. Please pass in an Embeddings object instead.   warnings.warn(\nI don't know any other way of solving this. Kindly help thanks.\n\n===\n\nReference answer:\nreplace embeddings.embed_query with embeddings and the warning should clear.\nThe documentation has not been updated it seems\n\n===\n\nNuggets:\n1. The use of \"embedding\" as a Callable in Pinecone vectorstore is deprecated.\n2. Replace `embeddings.embed_query` with `embeddings` to resolve the deprecation warning.\n\n===\n\nCandidate answer:\nPassing in `embedding` as a Callable is deprecated [langchain/libs/community/langchain_community/vectorstores/pinecone.py_1163_9654]. Instead of passing a callable like `embeddings.embed_query`, you should pass an `Embeddings` object (an instance of a subclass of `Embeddings`) to the Pinecone vector store constructor [langchain/libs/community/langchain_community/vectorstores/pinecone.py_1163_9654].\n\nExample:\n```python\nfrom langchain_pinecone import PineconeVectorStore\nfrom langchain_openai import OpenAIEmbeddings\n\nembeddings = OpenAIEmbeddings()\n# Pass the embeddings object directly\nvectorstore = PineconeVectorStore(index=index, embedding=embeddings, text_key=\"text\")\n```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"covered\"\n    }\n  ],\n  \"score\": 5,\n  \"rationale\": \"The candidate correctly identifies the deprecation and clearly explains that an Embeddings object should be passed instead of the callable function, providing a concrete example.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 736,
+  "completion_tokens": 109,
+  "latency_s": 0.786,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:44:05+00:00"
+}

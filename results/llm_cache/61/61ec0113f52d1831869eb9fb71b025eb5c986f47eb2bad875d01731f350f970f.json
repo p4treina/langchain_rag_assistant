@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nWhat are my options for running LLMs locally from pretrained weights?\n\nI have a cluster, that is not connected to the internet, although has a sort of weights repository available. I need to run LLM inference on it.\nThe only option that I found until now is using combination of transformers and langchain modules, but I don't want to tweak hyperparameters of models. I ran into ollama software, but I cannot install anything on cluster, except from python libs. So, naturally I wonder, what are my options for running LLM inference? And there is some more questions.\n\nCan I just install ollama-python package and not install their linux software? Or do I need both to run my inference?\nIf I manage to install ollama on this cluster, how can I provide pretrained weights to the model? If it helps, they are stored in (sometime multiple) .bin files"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Find options for running local LLM inference in an air-gapped cluster using pretrained weights (such as .bin files) with Python libraries, without needing root/system-level daemon installation like Ollama.\",\n  \"key_terms\": [\n    \"Transformers\",\n    \"HuggingFacePipeline\",\n    \"LLamaCpp\",\n    \"AutoModelForCausalLM\",\n    \"ollama-python\",\n    \"from_pretrained\"\n  ],\n  \"rewritten_query\": \"options for running local LLM inference in air-gapped cluster using python libraries transformers or lladm-cpp with local pretrained weights bin files without system installation\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 416,
+  "completion_tokens": 154,
+  "latency_s": 1.224,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:47:24+00:00"
+}

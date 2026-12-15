@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nIn Unity, why does OnTriggerEnter2D not fire when my Rigidbody2D is set to Kinematic?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Understand why OnTriggerEnter2D does not trigger when a Rigidbody2D is set to Kinematic in Unity.\", \"key_terms\": [\"OnTriggerEnter2D\", \"Rigidbody2D\", \"Kinematic\"], \"rewritten_query\": \"Unity OnTriggerEnter2D not firing Rigidbody2D Kinematic collision trigger behavior\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 255,
+  "completion_tokens": 72,
+  "latency_s": 0.607,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:53:47+00:00"
+}

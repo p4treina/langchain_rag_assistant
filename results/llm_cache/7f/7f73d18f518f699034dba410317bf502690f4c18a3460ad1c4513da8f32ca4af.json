@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGot ValueError while trying to track token usage in Langchain\n\nI am following this tutorial from langchain official documentation here were I try to track the number of tokens while usage. However, I wanted to use gpt-3.5-turbo instead of text-davinci-003 so I changed the LLM class used from OpenAI to ChatOpenAI but this a Value Error of unsupported message type\nHere is the code snippet:\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.callbacks import get_openai_callback\n\nos.environ['OPENAI_API_KEY'] = \"OPENAI-API-KEY\"\n\nllm = ChatOpenAI(\n  model_name='gpt-3.5-turbo-16k',\n  temperature=0.0\n)\n\nwith get_openai_callback() as cb:\n    result = llm(\"Tell me a joke\")\n    print(cb)\n\nGetting this error:\nValueError: Got unsupported message type: T\nWhy changing the class from OpenAI to ChatOpenAI gives this error? How to solve?\n\n===\n\nReference answer:\nYou are getting that error because you are halfway through. If you type the question/query/prompt directly into a ChatOpenAI instance - llm in your case - you'll get an error.\nTry this, based on LangChain's example:\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain.callbacks import get_openai_callback\nfrom langchain.schema import AIMessage, HumanMessage, SystemMessage\n\n\nos.environ['OPENAI_API_KEY'] = \"OPENAI-API-KEY\"\n\nchat = ChatOpenAI(\n  model_name='gpt-3.5-turbo', #Opinion: no need to use the -16k model\n  temperature=0.0\n)\n\nwith get_openai_callback() as cb:\n    result = chat([HumanMessage(content=\"Tell me a joke.\")]\n    print(f\"\\n Total Tokens: {cb.total_tokens}\")\n    print(f\" Prompt Tokens: {cb.prompt_tokens}\")\n    print(f\" Completion Tokens: {cb.completion_tokens}\")\n    print(f\" Total Cost (USD): ${round(cb.total_cost, 2)}\")\n\nLook at LangChain's Python documentation for ChatOpenAI reference.\nPS: With temperature=0.0, you'll likely get a quite dull joke.\n\n===\n\nNuggets:\n1. The error occurs because the user is directly inputting a prompt into a ChatOpenAI instance, which is not supported.\n2. Use message objects like HumanMessage to interact with ChatOpenAI.\n3. Wrap the input prompt in a HumanMessage object when using ChatOpenAI.\n4. Consult LangChain's documentation for the correct usage of ChatOpenAI.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain enough information to explain why switching from OpenAI to ChatOpenAI results in a ValueError for unsupported message type or how to solve it."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}, {\"n\": 3, \"verdict\": \"missing\"}, {\"n\": 4, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate provided a canned refusal response instead of answering the developer's question.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 975,
+  "completion_tokens": 91,
+  "latency_s": 1.249,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:39:00+00:00"
+}

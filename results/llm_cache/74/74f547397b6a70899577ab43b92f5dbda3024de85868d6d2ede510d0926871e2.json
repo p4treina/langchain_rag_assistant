@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow does LangChain help to overcome the limited context size of ChatGPT?\n\nIt's not possible to pass long documents to ChatGPT directly due to its limited context size. So for example question answering or summarization of long documents is not possible at first sight. I've learned how ChatGPT can in principle \"know\" larger contexts -- basically by summarizing a sequence of previous contexts from the chat history -- but will this suffice to detect really long-range dependencies (bearing \"meaning\") inside really long texts?\nLangChain seems to offer an solution, making use of OpenAI's API and  vectorstores. I'm looking for a high-level description what's going on when LangChain makes accessible long documents or even corpora of long documents to ChatGPT and then makes use of ChatGPT's NLP abilities by clever automated prompting, e.g. question answering or summarization. Let's assume that the documents are already formatted as LangChain Document objects."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Understand how LangChain helps overcome ChatGPT's context window limitation for long document question answering and summarization using vectorstores and chains.\", \"key_terms\": [\"Document\", \"vectorstores\", \"load_summarize_chain\", \"RetrievalQA\", \"ConversationalRetrievalChain\", \"map_reduce\", \"refine\"], \"rewritten_query\": \"How does LangChain handle long documents and overcome context size limits for question answering and summarization using vectorstores, Document objects, and chains like map_reduce or RetrievalQA?\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 425,
+  "completion_tokens": 114,
+  "latency_s": 1.134,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:02+00:00"
+}

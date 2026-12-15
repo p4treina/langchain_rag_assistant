@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nload_tool does not recognize python_repl in langchain\n\nI am using Langchain to connect to OpenAi and some basic python calculation. below is the code i am using:\nfrom langchain.llms.fake import FakeListLLM\nfrom langchain.agents import load_tools\nfrom langchain.agents import initialize_agent\nfrom langchain.agents import AgentType\ntools = load_tools([\"python_repl\"])\nresponses=[\"Action: Python REPL\\nAction Input: print(2 + 2)\",\n\"Final Answer: 4\"\n]\nllm = FakeListLLM(responses=responses)\nagent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, \nverbose=True)\nagent.run(\"whats 2 + 2\").   \n\nI am referred to the langchain document and the code seems to be fine, there is no sysntexical error. in another code i called another library and created a new object here as:\nfrom langchain_experimental.utilities import PythonREPL\npython_repl = PythonREPL()\n\nThis code when ran on a simple instance runs:\nexample:\npython_repl.run(\"print(10+34)\")\n\nBut when i try to call python_repl from load_tool it throws error as ValueError: Got unknown tool python_repl. what is missed in the above code block."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Debug why load_tools raises a ValueError for the python_repl tool in LangChain and how to properly load it using langchain_experimental.\", \"key_terms\": [\"load_tools\", \"python_repl\", \"ValueError\", \"Got unknown tool\", \"langchain_experimental\"], \"rewritten_query\": \"LangChain load_tools throws ValueError Got unknown tool python_repl when trying to load python_repl tool, how to use PythonREPL from langchain_experimental with load_tools\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 530,
+  "completion_tokens": 110,
+  "latency_s": 2.691,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:20:34+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain RAG - ChatOpenAI doesn't make a sentence when replying\n\nI am building a very simple rag application using Langchain. The problem I'm having is that when I use ChatOpenAI and ask a question. The model doesn't make any sentences when it answers, it doesn't behave like a \"chatbot\" unlike llama2 for example (see images below). When I switch from ChatOpenAI to llama2, I don't touch anything in my code except to comment on the model.\nMy data is based on openfoodfacts, which is why I ask for specific ingredients in the question.\nWhat's the problem and what can I do to get the same result as llama2 using ChatOpenAI ?\nChatOpenAI :\n\nLlama2:\n\nCode :\nfrom fastapi import FastAPI\nfrom langchain.vectorstores import FAISS\nfrom langchain_community.embeddings import HuggingFaceEmbeddings\nfrom langserve import add_routes\nfrom langchain_community.llms import Ollama\nfrom langchain.chat_models import ChatOpenAI\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.runnables import RunnableLambda, RunnablePassthrough\nfrom langchain.embeddings import OpenAIEmbeddings\nimport os\n\nos.environ[\"OPENAI_API_KEY\"] = \"SECRET\"\n\n# model = Ollama(model=\"llama2\")\nmodel = ChatOpenAI(temperature=0.1)\n\nimport pandas as pd\nproducts = pd.read_csv('./data/products.csv')\nvectorstore = FAISS.from_texts(\n    products['text'], embedding=OpenAIEmbeddings()\n)\nretriever = vectorstore.as_retriever()\n\n\napp = FastAPI(\n    title=\"LangChain Server\",\n    version=\"1.0\",\n    description=\"Spin up a simple api server using Langchain's Runnable interfaces\",\n)\n\nANSWER_TEMPLATE = \"\"\"Answer the question based on the following context:\n{context}\n\nQuestion: {question}\n\"\"\"\n\nprompt = ChatPromptTemplate.from_template(ANSWER_TEMPLATE)\n\nchain = (\n    {\"context\": retriever, \"question\": RunnablePassthrough()}\n    | prompt\n    | model\n    | StrOutputParser()\n)\n\n# Adds routes to the app for using the retriever under:\n# /invoke\n# /batch\n# /stream\nadd_routes(app, chain)\n\nif __name__ == \"__main__\":\n    import uvicorn\n\n    uvicorn.run(app, host=\"localhost\", port=8000)\n\n===\n\nReference answer:\nChanging the temperature to 0.7 and using the default template rlm/rag-prompt resolved my issue\n\n===\n\nNuggets:\n1. Adjust the temperature setting of the ChatOpenAI model to 0.7.\n2. Use the default template rlm/rag-prompt with ChatOpenAI.\n\n===\n\nCandidate answer:\nThe provided context chunks do not contain enough information to diagnose why ChatOpenAI does not form complete sentences compared to llama2."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate completely fails to answer the question, falsely claiming the context lacks information.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1006,
+  "completion_tokens": 65,
+  "latency_s": 1.259,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:43:04+00:00"
+}

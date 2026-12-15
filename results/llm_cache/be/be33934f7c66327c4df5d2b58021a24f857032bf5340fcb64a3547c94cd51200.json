@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to pass input parameters through RunnableSequences in LangChain v0.2?\n\nI am struggeling with basic chaining and passing input parameters through RunnableSequences in LangChain v0.2.\nI have two chains: code_chain and test_chain.\n\n\nNow I want to chain them together.\n\nThis is my current code:\ncode_prompt = PromptTemplate.from_template(\"Write a very short {language} function that will {task}\");\ncode_chain = code_prompt | llm | {\"code\": StrOutputParser()};\n\ntest_prompt = PromptTemplate.from_template(\"Write a test for the following {language} code:\\n{code}\");\ntest_chain = test_prompt | llm | {\"test\": StrOutputParser()};\n\nchain = code_chain | test_chain;\n\nresult = chain.invoke({\n    \"language\": \"python\",\n    \"task\": \"reverse a string\",\n});\n\nBecause code_chain does not retain the language parameter as an output, it is missing in the test_chain:\nKeyError: \"Input to PromptTemplate is missing variables {'language'}.  Expected: ['code', 'language'] Received: ['code']\"\nHow do I pass the language input of the first chain to the language input of the second?\n\n===\n\nReference answer:\nIt turns out my question is a duplicate of How to include the inputs of the first chain to the second chain in LangChain's SequentialChain?.\nTo fully control the flow of variables through the pipeline we can use RunnableParallel objects:\nchain = RunnableParallel({\n    \"language\": RunnablePick(\"language\"),\n    \"code\": code_chain | RunnablePick(\"code\"),\n}) | RunnableParallel({\n    \"language\": RunnablePick(\"language\"),\n    \"code\": RunnablePick(\"code\"),\n    \"test\": test_chain | RunnablePick(\"test\"),\n});\n\nNow we have all variables available in our output: language, code, and test.\n\n===\n\nNuggets:\n1. The issue involves passing input parameters through RunnableSequences in LangChain v0.2, specifically retaining and passing the `language` parameter.\n2. Use `RunnableParallel` objects to manage the flow of variables through the pipeline.\n3. Ensure that all necessary variables (`language`, `code`, `test`) are explicitly picked and passed using `RunnableParallel`.\n\n===\n\nCandidate answer:\nTo pass input parameters like `language` through to later steps in a chain alongside outputs from previous steps, you can use `RunnablePassthrough.assign` or `RunnableParallel` to retain and pass data unchanged [langchain/docs/docs/how_to/passthrough.ipynb_0_5722, langchain/docs/docs/integrations/providers/dspy.ipynb_15354_22139]. \n\nFor example, you can assign the output of `code_chain` while preserving the original inputs:\n\n```python\nfrom langchain_core.runnables import RunnablePassthrough\n\ncode_chain = (\n    RunnablePassthrough.assign(code=code_prompt | llm | StrOutputParser())\n)\n\nchain = code_chain | test_prompt | llm | StrOutputParser()\n```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, {\"n\": 2, \"verdict\": \"covered\"}, {\"n\": 3, \"verdict\": \"partial\"}], \"score\": 4, \"rationale\": \"The candidate correctly identifies the core issue and provides a working solution using RunnablePassthrough.assign (which is idiomatic for LangChain v0.2), though it uses a slightly different approach than the reference answer's RunnableParallel pattern.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 1020,
+  "completion_tokens": 110,
+  "latency_s": 1.081,
+  "cached": false
+ },
+ "created_at": "2026-12-15T08:47:05+00:00"
+}

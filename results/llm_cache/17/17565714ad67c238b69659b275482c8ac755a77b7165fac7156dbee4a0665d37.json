@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nIs Per-User Retrieval supports open-source vectorstore chromadb?\n\nFrom the langchain documentation - Per-User Retrieval\n\nWhen building a retrieval app, you often have to build it with multiple users in mind. This means that you may be storing data not just for one user, but for many different users, and they should not be able to see eachother’s data. This means that you need to be able to configure your retrieval chain to only retrieve certain information.\n\nThe documentation has an example implementation using PineconeVectorStore. Does chromadb support multiple users? If yes, can anyone help with an example of how the per-user retrieval can be implemented using the open source ChromaDB?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Find out if ChromaDB supports per-user retrieval in LangChain and how to implement it with an example.\", \"key_terms\": [\"Chroma\", \"ChromaVectorStore\", \"PineconeVectorStore\", \"Per-User Retrieval\", \"chromadb\"], \"rewritten_query\": \"How to implement per-user retrieval in LangChain using ChromaDB vector store for multi-user data isolation.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 374,
+  "completion_tokens": 87,
+  "latency_s": 1.264,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:47:56+00:00"
+}

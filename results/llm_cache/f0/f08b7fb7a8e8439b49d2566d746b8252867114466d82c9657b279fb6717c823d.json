@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nOpenAI Fine-tuning API: Why would I use LlamaIndex or LangChain instead of fine-tuning a model?\n\nI'm just getting started with working with LLMs, particularly OpenAIs and other OSS models. There are a lot of guides on using LlamaIndex to create a store of all your documents and then query on them. I tried it out with a few sample documents, but discovered that each query gets super expensive quickly. I think I used a 50-page PDF document, and a summarization query cost me around 1.5USD per query. I see there's a lot of tokens being sent across, so I'm assuming it's sending the entire document for every query. Given that someone might want to use thousands of millions of records, I can't see how something like LlamaIndex can really be that useful in a cost-effective manner.\nOn the other hand, I see OpenAI allows you to train a ChatGPT model. Wouldn't that, or using other custom trained LLMs, be much cheaper and more effective to query over your own data? Why would I ever want to set up LlamaIndex?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"Understand the architectural and cost trade-offs between RAG frameworks like LlamaIndex/LangChain and model fine-tuning for proprietary or domain-specific data.\", \"key_terms\": [\"LlamaIndex\", \"LangChain\", \"fine-tuning\", \"Retrieval Augmented Generation\", \"RAG\", \"OpenAI Fine-tuning API\"], \"rewritten_query\": \"Compare LlamaIndex and LangChain RAG approaches with OpenAI fine-tuning for custom data querying, cost efficiency, token usage, and retrieval strategies.\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 479,
+  "completion_tokens": 111,
+  "latency_s": 3.152,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:14:06+00:00"
+}

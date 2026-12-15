@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGetting the source of information with Langchain\n\nI'm using langchain library to save the information of my company in a Vector Database, and when I query for information the results are great, but need a way to recover where the information are comming too - like source: \"www.site.com/about\" or at least \"document 156\". Do any of you know how to do that?\nEDIT: Currently, I'm using docsearch.similarity_search(query), what only return me the page_content, but metadata came empty\nI'm ingesting with this code, but I'm totally open to change.\ndb = ElasticVectorSearch.from_documents(\n        documents,\n        embeddings,\n        elasticsearch_url=\"http://localhost:9200\",\n        index_name=\"elastic-index\",\n    )"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Retrieve source metadata along with document content when querying an ElasticVectorSearch database in LangChain.\", \"key_terms\": [\"ElasticVectorSearch\", \"similarity_search\", \"from_documents\", \"metadata\", \"page_content\"], \"rewritten_query\": \"LangChain ElasticVectorSearch similarity_search returns empty metadata instead of source information when querying documents\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 413,
+  "completion_tokens": 81,
+  "latency_s": 0.676,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:43:48+00:00"
+}

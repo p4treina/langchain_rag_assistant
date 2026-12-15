@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to load pdf files from Azure Blob Storage with LangChain PyPDFLoader\n\nI currently trying to implement langchain functionality to talk with pdf documents.\nI have a bunch of pdf files stored in Azure Blob Storage. I am trying to use langchain PyPDFLoader to load the pdf files to the Azure ML notebook. However, I am not being able to get it done. If I have the pdf stored locally, it is no problem, but to scale up I have to connect to the blob store. I have not really found any documents on langchain website or azure website. Wondering, if any of you is having similar problem.\nThank you\nBelow is an example of code i am trying:\nfrom azureml.fsspec import AzureMachineLearningFileSystem\nfs = AzureMachineLearningFileSystem(\"<path to datastore>\")\n\nfrom langchain.document_loaders import PyPDFLoader\nwith fs.open('*/.../file.pdf', 'rb') as fd:\n    loader = PyPDFLoader(document)\n    data = loader.load()\n\nError: TypeError: expected str, bytes or os.PathLike object, not StreamInfoFileObject\n\nAnother example tried:\nfrom langchain.document_loaders import UnstructuredFileLoader\nwith fs.open('*/.../file.pdf', 'rb') as fd:\n    loader = UnstructuredFileLoader(fd)\ndocuments = loader.load() \n\nError: TypeError: expected str, bytes or os.PathLike object, not StreamInfoFileObject"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Load PDF files from Azure Blob Storage or Azure Machine Learning File System into LangChain using PyPDFLoader or UnstructuredFileLoader.\",\n  \"key_terms\": [\n    \"PyPDFLoader\",\n    \"UnstructuredFileLoader\",\n    \"AzureMachineLearningFileSystem\",\n    \"langchain.document_loaders\"\n  ],\n  \"rewritten_query\": \"How to load PDF files from Azure Blob Storage or AzureMachineLearningFileSystem using LangChain PyPDFLoader or UnstructuredFileLoader to avoid TypeError with file-like objects.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 544,
+  "completion_tokens": 127,
+  "latency_s": 0.71,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:16:29+00:00"
+}

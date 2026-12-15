@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nAccessing LangChain LCEL variables from prior steps in the chain\n\nI'm trying to hop onto the LCEL and Langserve train but I'm having a little trouble understanding a bit of the \"magic\" involved with accessing variables set in the pipeline's dictionary.\nThe variables appear to be resolvable from prompt templates. I'd like to retrieve these values in custom functions, etc. but it's not clear to me how to access them directly. Take the following contrived example which aims to return the source document as well as the answer in the response:\nclass ChatResponse(BaseModel):\n    answer: str\n    sources: List[Document]\n\nstore = FAISS.from_texts(\n    [\"harrison worked at kensho\"], embedding=OpenAIEmbeddings()\n)\nretriever = store.as_retriever()\ntemplate = \"\"\"Answer the question based only on the following context:\n{context}\n\nQuestion: {question}\n\"\"\"\nprompt = ChatPromptTemplate.from_template(template)\nllm = ChatOpenAI()\n\ndef format_response(answer):\n    sources = [] # TODO lookup source documents (key: 'context')\n    return ChatResponse(answer=answer, sources=sources)\n\nretrieval_chain = (\n        {\"context\": retriever, \"question\": RunnablePassthrough()}\n        | prompt\n        | llm\n        | StrOutputParser()\n        | RunnableLambda(format_response)\n)\napp = FastAPI()\nadd_routes(app, retrieval_chain, path=\"/chat\", input_type=str, output_type=ChatResponse)\n\nIn format_response, I've left a TODO to lookup the source documents. I'd like to retrieve the source documents from the pipeline's context key. How would I access this key that was set from the first step of the chain?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Access variables or intermediate outputs from prior steps in a LangChain LCEL chain inside a custom function or RunnableLambda.\", \"key_terms\": [\"RunnablePassthrough\", \"RunnableLambda\", \"RunnableParallel\", \"itemgetter\", \"LCEL\"], \"rewritten_query\": \"How to access intermediate variables or prior step outputs from a dictionary in a LangChain LCEL chain inside a custom RunnableLambda function\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 631,
+  "completion_tokens": 91,
+  "latency_s": 2.371,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:25:08+00:00"
+}

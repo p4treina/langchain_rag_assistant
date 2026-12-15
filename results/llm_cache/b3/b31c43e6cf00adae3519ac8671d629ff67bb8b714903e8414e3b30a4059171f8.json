@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDeeplake output of all stored files\n\nWith the\n docs = (db.similarity_search(query='some query here'))\nmethod to output single or multiple documents of the deeplake vectorstore. Is there a method to output all documents?\nBecause my documents are structured like this:\npage_content='256 128 256zM208 160c-8,836 0-16-...\n384C234.5 384 256 362.5 256 336C256 309.5 234.5 288 208' \nmetadata={'source':'chatbot/app/solid.min.js','file_name':'solid.min.js'}\n\nAnd I would genre all documents whose metadata.file_name corresponds to a particular file. Unfortunately I can't find any recordings for this and that's why I'm asking here for experience.\n\n===\n\nReference answer:\nyou can query and apply filter on your metadata\n       def query_datalake(db, query, subject):\n\n        filter={\"metadata\": {\"source\": f\"output\\\\{subject}.txt\"}}  \n        #Distance function L2 for Euclidean, L1 for Nuclear, Max l-infinity distance, cos for cosine similarity, dot for dot product\n        docs = db.similarity_search(query, filter=filter, distance_metric=\"cos\", k=10)\n\n        return docs\n\n===\n\nNuggets:\n1. Use a method to query the Deeplake vectorstore.\n2. Apply a filter on the metadata to retrieve documents that match specific criteria, such as a particular file_name.\n3. Use a similarity search with the filter to retrieve the documents.\n\n===\n\nCandidate answer:\nBased on the provided context, there is no explicit method mentioned to retrieve all documents directly. However, Deep Lake supports Tensor Query Language (TQL) for production use cases [langchain/libs/community/langchain_community/vectorstores/deeplake.py_0_9665], and similarity search queries can utilize `tql_query` parameters to filter results (e.g., using `SELECT * WHERE ...`) [langchain/libs/community/tests/integration_tests/vectorstores/test_deeplake.py_0_7576]."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"partial\"\n    }\n  ],\n  \"score\": 3,\n  \"rationale\": \"The candidate mentions querying and filtering via TQL, but doesn't fully explain how to perform the similarity search with the filter as shown in the reference answer.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 853,
+  "completion_tokens": 135,
+  "latency_s": 0.85,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:58:30+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangchain, call open AI\n\nI am following quick start of Langchain to call open ai for LLM.\nhttps://python.langchain.com/docs/get_started/quickstart\nWhile running the below python code I am getting error.\nfrom langchain_openai import ChatOpenAI\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\n\nllm = ChatOpenAI(openai_api_key=\"sk-REDACTED\")\n\nprompt = ChatPromptTemplate.from_messages([\n    (\"system\", \"You are world class technical documentation writer.\"),\n    (\"user\", \"{input}\")\n])\n\nchain = prompt | llm \nchain.invoke({\"input\": \"how can langsmith help with testing?\"})\noutput_parser = StrOutputParser()\nchain = prompt | llm | output_parser\nchain.invoke({\"input\": \"how can langsmith help with testing?\"})\n\nI am getting below error:\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Python\\Sysint_NPL2SQL\\.venv\\Lib\\site-packages\\openai\\_base_client.py\", line 902, in request\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"c:\\Python\\Sysint_NPL2SQL\\.venv\\Lib\\site-packages\\openai\\_base_client.py\", line 902, in request\n    return self._request(\n           ^^^^^^^^^^^^^^\n  File \"c:\\Python\\Sysint_NPL2SQL\\.venv\\Lib\\site-packages\\openai\\_base_client.py\", line 993, in _request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.NotFoundError: Error code: 404 - {'error': {'code': '404', 'message': 'Resource not found'}}\nPS C:\\Python\\Sysint_NPL2SQL>  c:; cd 'c:\\Python\\Sysint_NPL2SQL'; & 'c:\\Python\\Sysint_NPL2SQL\\.venv\\Scripts\\python.exe' 'c:\\Users\\yatanveer.singh\\.vscode\\extensions\\ms-python.debugpy-2024.2.0-win32-x64\\bundled\\libs\\debugpy\\adapter/../..\\debugpy\\launcher' '64396' '--' 'C:\\Python\\Sysint_NPL2SQL\\langchaindemo.py'\nPS C:\\Python\\Sysint_NPL2SQL>  c:; cd 'c:\\Python\\Sysint_NPL2SQL'; & 'c:\\Python\\Sysint_NPL2SQL\\.venv\\Scripts\\python.exe' 'c:\\Users\\yatanveer.singh\\.vscode\\extensions\\ms-python.debugpy-2024.2.0-win32-x64\\bundled\\libs\\debugpy\\adapter/../..\\debugpy\\launcher' '64413' '--' 'C:\\Python\\Sysint_NPL2SQL\\langchaindemo.py'\n\nAny pointer will help.\nThanks\nYatan"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve an openai.NotFoundError 404 Resource not found error when calling ChatOpenAI from langchain_openai in LangChain.\",\n  \"key_terms\": [\n    \"ChatOpenAI\",\n    \"langchain_openai\",\n    \"openai.NotFoundError\",\n    \"ChatPromptTemplate\",\n    \"StrOutputParser\"\n  ],\n  \"rewritten_query\": \"langchain_openai ChatOpenAI openai.NotFoundError 404 Resource not found error during chain invocation\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 957,
+  "completion_tokens": 118,
+  "latency_s": 2.39,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:24:22+00:00"
+}

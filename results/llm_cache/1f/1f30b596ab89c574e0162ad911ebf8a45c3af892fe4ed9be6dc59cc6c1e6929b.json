@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nImportError: cannot import name 'SQLDatabaseChain' from 'langchain'\n\nAfter installing pip install langchain-experimental I have tried:\nfrom langchain_experimental.sql_database import SQLDatabase\n\nBut it does not work. The code is as follows:\n# 1. Load db with  langchain\nfrom langchain.sql_database import SQLDatabase\ndb = SQLDatabase.from_uri(\"sqlite:////python/chatopenai/ecommerce.db\")\n\n# 2. Import APIs\nimport a_env_vars\nimport os\nos.environ[\"OPENAI_API_KEY\"] = a_env_vars.OPENAI_API_KEY\n\n# 3. Create LLM\nfrom langchain.chat_models import ChatOpenAI\nllm = ChatOpenAI(temperature=0,model_name='gpt-3.5-turbo')\n\n# 4. Create chain\nfrom langchain import SQLDatabaseChain\ncadena = SQLDatabaseChain(llm = llm, database = db, verbose=False)\n\nAnd the error is:\nImportError: cannot import name 'SQLDatabaseChain' from 'langchain' (C:\\Users\\jcarr\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\langchain\\__init__.py) Traceback: File \"C:\\Users\\jcarr\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\streamlit\\runtime\\scriptrunner\\script_runner.py\", line 534, in _run_script\n    exec(code, module.__dict__) File \"C:\\python\\chatOpenAI\\c_front_end.py\", line 3, in <module>\n    import b_backend File \"C:\\python\\chatOpenAI\\b_backend.py\", line 15, in <module>\n    from langchain import SQLDatabaseChain\n\nThis is after doing the same with \"langchain.sql_database\".\n\n===\n\nReference answer:\nCan use this code:\nfrom langchain.llms import OpenAI\nfrom langchain.sql_database import SQLDatabase\nfrom langchain_experimental.sql import SQLDatabaseChain\n\ndb = SQLDatabase.from_uri(\"sqlite:///Chinook.db\")\ndb_chain = SQLDatabaseChain.from_llm(OpenAI(), db)\n\n===\n\nNuggets:\n1. 'SQLDatabaseChain' should be imported from 'langchain_experimental.sql'.\n2. Use 'SQLDatabase.from_uri' to create a database instance.\n3. Use 'SQLDatabaseChain.from_llm' with an LLM instance and the database instance to create the chain.\n\n===\n\nCandidate answer:\nTo import `SQLDatabaseChain`, you should import it from `langchain_experimental.sql` rather than `langchain` [langchain/cookbook/sql_db_qa.mdx_0_5328].\n\nExample:\n```python\nfrom langchain_experimental.sql import SQLDatabaseChain\n```"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"nuggets\": [\n    {\n      \"n\": 1,\n      \"verdict\": \"covered\"\n    },\n    {\n      \"n\": 2,\n      \"verdict\": \"missing\"\n    },\n    {\n      \"n\": 3,\n      \"verdict\": \"missing\"\n    }\n  ],\n  \"score\": 3,\n  \"rationale\": \"The candidate correctly identifies how to import SQLDatabaseChain from langchain_experimental.sql, but misses providing the complete solution for creating the database and chain instances.\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 972,
+  "completion_tokens": 134,
+  "latency_s": 0.865,
+  "cached": false
+ },
+ "created_at": "2026-12-15T11:00:34+00:00"
+}

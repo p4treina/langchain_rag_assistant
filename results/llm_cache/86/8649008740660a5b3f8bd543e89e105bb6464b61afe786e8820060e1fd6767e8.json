@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nVector Stores storage in LangChain\n\nI am working with LangChain for the first time. Due to data security, I want to be sure about the storage of  langchain's vector store storage. I am using HNSWLib vector store, which mentions it is an in-memory store. What does it mean? Does Langchain/vector stores store any data in its servers?\nhttps://js.langchain.com/docs/modules/indexes/vector_stores/integrations/hnswlib\nhttps://github.com/nmslib/hnswlib"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Understand how LangChain's HNSWLib vector store handles data storage and whether any data is sent to external servers.\",\n  \"key_terms\": [\n    \"HNSWLib\",\n    \"VectorStore\",\n    \"in-memory\",\n    \"save\",\n    \"load\"\n  ],\n  \"rewritten_query\": \"LangChain HNSWLib vector store storage mechanism data persistence local in-memory storage and external server data transmission\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 349,
+  "completion_tokens": 110,
+  "latency_s": 0.671,
+  "cached": false
+ },
+ "created_at": "2026-12-15T10:44:08+00:00"
+}

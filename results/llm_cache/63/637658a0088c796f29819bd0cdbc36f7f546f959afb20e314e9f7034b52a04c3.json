@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a strict grader of answers to developer questions about LangChain and its ecosystem. You get a question, a reference answer written by an expert, a numbered list of nuggets (the essential points of a good answer) and a candidate answer. Ignore citation markers like [some/doc_id] in the candidate. Judge content only, not style or length.\n\nFor EACH nugget, choose exactly one verdict:\n- \"covered\": the candidate states this fact or gives an equivalent instruction, specific enough to act on.\n- \"partial\": the candidate touches the point but is vague, incomplete, or only implies it.\n- \"missing\": the candidate does not address it.\n- \"contradicted\": the candidate asserts something that directly conflicts with the nugget.\nMentioning the topic is NOT enough for \"covered\".\n\nThen give an overall score from 1 to 5, using the reference answer for correctness:\n5: all essential points covered, no contradictions; a user could solve the problem with this answer.\n4: correct, with minor omissions or vagueness.\n3: partly correct; some essential points covered, others missing or vague.\n2: mostly missing or wrong, with some relevant content.\n1: wrong, contradicts the reference, off-topic, or no real attempt.\n\nReply with ONE JSON object and nothing else, with one entry per nugget number:\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"covered\"}, ...], \"score\": 4, \"rationale\": \"<one or two sentences>\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to re-use embedded documents for Few-Shot LLM queries in Langchain4j?\n\nI have an LLM Chat model with token limitation.\nI am trying to pass Sample User Messages and Expected AI Message Responses to the LLM to train it how to provide a response based on text extracted from a document.\nI am loading the document with System Loader\n Document document = loadDocument(toPath(\"file:///filepath\\\\filename.pdf\"));\n\nI am using regex splitter to help the LLM understand a pattern\n   DocumentByRegexSplitter splitter=new DocumentByRegexSplitter(regex,joiner,maxCharLimit,maxOverlap,subSplitter);\n\nAfter embedding the document (In-Memory embedding store and getting the relevant vectors), I join it into an information string which I can feed into a prompt template to generate a User Message\nPromptTemplate promptTemplate = PromptTemplate.from(\n            \"Answer the following question to the best of your ability\"\n                    + \"Question:\\n\"\n                    + \"{{question}}\\n\"\n                    + \"\\n\"\n                    + \"Base your answer on the following information:\\n\"\n                    + \"{{information}}\");\n\nString information = relevantEmbeddings.stream()\n        .map(match -> match.embedded().text())\n        .collect(joining(\"\\n\\n\"));\n\nMap<String, Object> variables = new HashMap<>();\nvariables.put(\"question\", trainingQuestion);\nvariables.put(\"information\", information);\nPrompt prompt = promptTemplate.apply(variables);\n\n\nList<ChatMessage> chatMessages=new ArrayList<>();\nchatMessages.add(prompt .toUserMessage());\nchatMessages.add(new AiMessage(\"Expected Response\"));\n\n    variables.put(\"question\", actualQuestion);\n    variables.put(\"information\", information);\n    prompt = promptTemplate.apply(variables);\nchatMessages.add(prompt .toUserMessage());\n\nI will add the traning messages to a List as required by the Java Langchain framework\nAiMessage response=chatModel.generate(chatMessages);\n\nTo make a long story short, I am facing the token constraint because of embedding the same document information for all the Few Shot messages.\nIs there a way to make the LLM use the same document as a reference for the Few-Shot training and the actual query so I can avoid consuming tokens for the document multiple times?\n\n===\n\nReference answer:\nI got a suggestion from a colleague to ad the document to SystemMessage so it won't have be passed multiple times for the training and actual User Messages.\nWill try this and update\n\n===\n\nNuggets:\n1. The problem involves token constraints from embedding the same document multiple times in Few-Shot messages.\n2. Adding the document to a SystemMessage can help avoid passing it multiple times, thus conserving tokens.\n\n===\n\nCandidate answer:\nThe provided chunks do not contain information regarding Langchain4j or how to re-use embedded documents for Few-Shot LLM queries to avoid token constraints."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"nuggets\": [{\"n\": 1, \"verdict\": \"missing\"}, {\"n\": 2, \"verdict\": \"missing\"}], \"score\": 1, \"rationale\": \"The candidate gave a boilerplate response stating the provided chunks do not contain information, failing to evaluate the question against the reference answer and nuggets.\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 960,
+  "completion_tokens": 76,
+  "latency_s": 0.651,
+  "cached": false
+ },
+ "created_at": "2026-12-14T20:44:31+00:00"
+}

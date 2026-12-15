@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nHow to use Langchain text splitter to reduce tokens in my text\n\nI am using Langchain with OpenAI API for getting the summary of PDF Files. Some of my PDFs have many pages (more than the max token allowed in ChatGPT). Im trying two approaches to reduce the tokens so that I can input longer texts, but is still not working for a 300 inch- PDF.\n\nRetrieval augmented generation: more specifically the text splitter\n\ntext_splitter = RecursiveCharacterTextSplitter(chunk_size = 1000, chunk_overlap = 50)\n    all_splits = text_splitter.split_documents(data)\n\n\nText summarisation: using stuff documents chain\n\n stuff_chain = StuffDocumentsChain(llm_chain=llm_chain, document_variable_name=\"text\")\n\nI would like to understand what is the text splitter doing because is not helping me to input longer text in the prompt. How can do this?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Understand how to use LangChain text splitters and document chains like StuffDocumentsChain to handle PDF files exceeding LLM token limits.\",\n  \"key_terms\": [\n    \"RecursiveCharacterTextSplitter\",\n    \"split_documents\",\n    \"StuffDocumentsChain\",\n    \"chunk_size\",\n    \"chunk_overlap\"\n  ],\n  \"rewritten_query\": \"How to use RecursiveCharacterTextSplitter and document chains in LangChain to handle long PDFs exceeding LLM token limits for summarization and RAG\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 432,
+  "completion_tokens": 127,
+  "latency_s": 5.206,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:18:04+00:00"
+}

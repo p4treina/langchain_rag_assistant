@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nDo LOWER results from Chroma's similarity_with_score mean HIGHER Accuracy?\n\nI have a quick question: I'm using the Chroma vector store with LangChain.\nAnd I brought up a simple docsearch with Chroma.from_texts.   I was initially very confused because i thought the similarity_score_with_score would be higher for queries that are close to answers, but it seems from my testing the opposite is true.   Is this becasue it's returning the 'distance' between the two vectors when it searches? I was looking at docs but it only says \"List of Documents most similar to the query and score for each\" but doesnt explain what 'score' is\nDoc reference https://python.langchain.com/en/latest/reference/modules/vectorstores.html?highlight=similarity_search#langchain.vectorstores.Annoy.similarity_search_with_score Can also give more info on the (small to start) dataset im using and queries i tested with."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Understand whether lower scores returned by Chroma similarity_search_with_score in LangChain represent higher distance or higher similarity.\",\n  \"key_terms\": [\n    \"Chroma\",\n    \"similarity_search_with_score\",\n    \"similarity_score_with_score\",\n    \"Chroma.from_texts\",\n    \"VectorStore\"\n  ],\n  \"rewritten_query\": \"Chroma similarity_search_with_score LangChain distance vs similarity lower score meaning vectorstore score\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 444,
+  "completion_tokens": 123,
+  "latency_s": 0.78,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:10:49+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nIs there any way to load an index created through VectorstoreIndexCreator in langchain? How does it work?\n\nI am experimenting with langchains and its applications, but as a newbie, I could not understand how the embeddings and indexing really work together here. I know what these two are, but I can't figure out a way to use the index that I created and saved using persist_directory.\nI succesfully saved the object created by VectorstoreIndexCreator using the following code:\nindex = VectorstoreIndexCreator(vectorstore_kwargs={\"persist_directory\":\"./custom_save_dir_path\"}).from_loaders([loader])\n\nbut I cannot find a way to use the .pkl files created. How can I use these files in my chain to retrieve data?\nAlso, how does the billing in openAI work? If I cannot use any saved embeddings or index, will it re-embed all the data every time I run the code?\nAs a beginner, I am still learning my way around and any assistance would be greatly appreciated.\nHere is the full code:\nfrom langchain.document_loaders import CSVLoader\nfrom langchain.indexes import VectorstoreIndexCreator\nfrom langchain.chains import RetrievalQA\nfrom langchain.llms import OpenAI\nimport os\nos.environ[\"OPENAI_API_KEY\"] = \"sk-xxx\"\n# Load the documents\nloader = CSVLoader(file_path='data/data.csv')\n\n#creates an object with vectorstoreindexcreator\nindex = VectorstoreIndexCreator(vectorstore_kwargs={\"persist_directory\":\"./custom_save_dir_path\"}).from_loaders([loader])\n\n# Create a question-answering chain using the index\nchain = RetrievalQA.from_chain_type(llm=OpenAI(), chain_type=\"stuff\", retriever=index.vectorstore.as_retriever(), input_key=\"question\")\n\n# Pass a query to the chain\nwhile True:\n    query = input(\"query: \")\n    response = chain({\"question\": query})\n    print(response['result'])"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "{\"intent\": \"The user wants to know how to load a previously persisted vector store index created with VectorstoreIndexCreator in LangChain and how to reuse saved embeddings to avoid re-embedding and incurring OpenAI billing charges.\", \"key_terms\": [\"VectorstoreIndexCreator\", \"persist_directory\", \"RetrievalQA\", \"Chroma\", \"vectorstore_kwargs\", \"from_loaders\"], \"rewritten_query\": \"How to load a persisted vector store index created with VectorstoreIndexCreator in LangChain using persist_directory and reuse embeddings for RetrievalQA\"}",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 670,
+  "completion_tokens": 115,
+  "latency_s": 3.453,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:36:05+00:00"
+}

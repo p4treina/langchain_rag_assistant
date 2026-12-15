@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nGetting create_sql_chain to work for gpt 4\n\nThe current code I have below works when I use gpt-3.5-turbo-instruct however when I use gpt-4 it doesn't work. I like using this framework because i care about getting only sql code back which the other agents don't do. How do I change it so that I can use other gpt models.\nfrom langchain.chains import create_sql_query_chain\nconnection_string = \"\"\ndb = SQLDatabase.from_uri(connection_string)\nllm = OpenAI(temperature=0, verbose=True, model='gpt-4')\n\nseed_prompt = \"\"\"\nGiven an input question, create a syntactically correct MySQL SQL query to run.\n\nQuestion: \"Question here\"\nSQLQuery: \"SQL Query to run\"\n\n\"\"\"\n\nrestrictions = \"\"\"\nNever use LIMIT statement, use TOP statement instead.\nFormat all numeric response ###,###,###,###.\nOnly return relevant columns to the question.\nIf a table or column does not exist, return table or column could not be found.\nQuestion: {input}\n\"\"\"\n\nprompt = seed_prompt + restrictions\nPROMPT = PromptTemplate(\n    input_variables=[\"input\"], template=prompt\n)\n\ndatabase_chain = create_sql_query_chain(llm,db, prompt=PROMPT)\nsql_query = database_chain.invoke({\"question\": x})\nprint(sql_query)"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Use create_sql_query_chain with chat models like gpt-4 instead of completion models like gpt-3.5-turbo-instruct in LangChain.\",\n  \"key_terms\": [\n    \"create_sql_query_chain\",\n    \"SQLDatabase.from_uri\",\n    \"ChatOpenAI\",\n    \"OpenAI\",\n    \"prompt\"\n  ],\n  \"rewritten_query\": \"LangChain create_sql_query_chain with chat models like gpt-4 instead of OpenAI completion models like gpt-3.5-turbo-instruct\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 551,
+  "completion_tokens": 142,
+  "latency_s": 1.214,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:35:43+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nLangChain + Hugging Face -> HuggingFacePIpeline Error\n\nI'm trying to do the following simple code:\nfrom transformers import pipeline\nimport langchain\nfrom langchain.llms import HuggingFacePipeline\n\nmodel_name = \"bert-base-uncased\"\ntask = \"question-answering\"\n\nhf_pipeline = pipeline(task, model=model_name)\n\nlangchain_pipeline = HuggingFacePipeline(hf_pipeline)\n\nI get the following error:\n\nERROR: TypeError: Serializable.__init__() takes 1 positional argument but 2 were given\nLINE: langchain_pipeline = HuggingFacePipeline(hf_pipeline)\n\n\nHaven't found anything online that actually helped me here\n\n\nI'm using Databricks with the following cluster:\n\nRuntime: 12.2 LTS ML (includes Apache Spark 3.3.2, Scala 2.12)\nNode type: Standard_DS5_v2   56 GB Memory, 16 Cores\nLibraries:"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\n  \"intent\": \"Resolve a TypeError when initializing HuggingFacePipeline in LangChain with a transformers pipeline object.\",\n  \"key_terms\": [\n    \"HuggingFacePipeline\",\n    \"langchain.llms.HuggingFacePipeline\",\n    \"Serializable.__init__\",\n    \"pipeline\"\n  ],\n  \"rewritten_query\": \"LangChain HuggingFacePipeline initialization TypeError Serializable.__init__ takes 1 positional argument but 2 were given\"\n}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 449,
+  "completion_tokens": 110,
+  "latency_s": 4.574,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:21:54+00:00"
+}

@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\ndefine an output schema for a nested json in langchain\n\nWhats the recommended way to define an output schema for a nested json, the method I use doesn't feel ideal.\n# adding to planner -> from langchain.experimental.plan_and_execute import load_chat_planner\n\nrefinement_response_schemas = [\n        ResponseSchema(name=\"plan\", description=\"\"\"{'1': {'step': '','tools': [],'data_sources': [],'sub_steps_needed': bool},\n '2': {'step': '','tools': [<empty list>],'data_sources': [<>], 'sub_steps_needed': bool},}\"\"\"),] #define json schema in description, works but doesn't feel proper\n    \nrefinement_output_parser = StructuredOutputParser.from_response_schemas(refinement_response_schemas)\nrefinement_format_instructions = refinement_output_parser.get_format_instructions()\n\nrefinement_output_parser.parse(output)\n\ngives:\n{'plan': {'1': {'step': 'Identify the top 5 strikers in La Liga',\n   'tools': [],\n   'data_sources': ['sports websites', 'official league statistics'],\n   'sub_steps_needed': False},\n  '2': {'step': 'Identify the top 5 strikers in the Premier League',\n   'tools': [],\n   'data_sources': ['sports websites', 'official league statistics'],\n   'sub_steps_needed': False},\n    ...\n  '6': {'step': 'Given the above steps taken, please respond to the users original question',\n   'tools': [],\n   'data_sources': [],\n   'sub_steps_needed': False}}}\n\nit works but I want to know if theres a better way to go about this."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Find the recommended and proper way to define a nested JSON output schema and parser in LangChain instead of using description strings with StructuredOutputParser.\", \"key_terms\": [\"StructuredOutputParser\", \"ResponseSchema\", \"with_structured_output\", \"PydanticOutputParser\", \"Pydantic\"], \"rewritten_query\": \"LangChain recommended way to define nested JSON output schema using StructuredOutputParser PydanticOutputParser with_structured_output\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 623,
+  "completion_tokens": 102,
+  "latency_s": 6.073,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:12:49+00:00"
+}

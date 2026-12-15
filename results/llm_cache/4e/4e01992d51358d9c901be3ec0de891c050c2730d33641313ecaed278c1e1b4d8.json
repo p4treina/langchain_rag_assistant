@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nNumber of tokens exceeded maximum limit\n\nI am using the llama2 quantized model from Huggingface and loading it using ctransformers from langchain. When I run the query, I got the below warning\nNumber of tokens (512) exceeded maximum context length (512)\nBelow is my code:\nfrom langchain.llms import CTransformers\nllm = CTransformers(model='models_k/llama-2-7b-chat.ggmlv3.q2_K.bin',\n                      model_type='llama',\n                      config={'max_new_tokens': 512,\n                              'temperature': 0.01}\n                      )\n\nB_INST, E_INST = \"[INST]\", \"[/INST]\"\nB_SYS, E_SYS = \"<<SYS>>\\n\", \"\\n<</SYS>>\\n\\n\"\n\nDEFAULT_SYSTEM_PROMPT=\"\"\"\\\nYou are a helpful, respectful and honest assistant. Always answer as helpfully as possible. \nPlease ensure that your responses are socially unbiased and positive in nature.\n\nIf a question does not make any sense, or is not factually coherent, explain why instead of answering something not correct. \nIf you don't know the answer to a question, please don't share false information.\"\"\"\n\ninstruction = db_schema + \" Based on the database schema provided to you \\n Convert the following text from natural language to sql query: \\n\\n {text} \\n only display the sql query\"\n\nSYSTEM_PROMPT = B_SYS + DEFAULT_SYSTEM_PROMPT + E_SYS\n\ntemplate = B_INST + SYSTEM_PROMPT + instruction + E_INST\n\nprompt = PromptTemplate(template=template, input_variables=[\"text\"])\nLLM_Chain=LLMChain(prompt=prompt, llm=llm)\nprint(LLM_Chain.run(\"List the names and prices of electronic products that cost less than $500.\"))\n\nCan anyone tell me why am i getting this error? Do I have to change the settings?"
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve the maximum context length token limit error when using CTransformers with a Llama2 model in LangChain.\", \"key_terms\": [\"CTransformers\", \"max_new_tokens\", \"config\", \"PromptTemplate\", \"LLMChain\", \"llama2\"], \"rewritten_query\": \"How to configure context length and max tokens in LangChain CTransformers for Llama2 model to prevent token limit exceeded error\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 673,
+  "completion_tokens": 96,
+  "latency_s": 3.274,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:19:35+00:00"
+}

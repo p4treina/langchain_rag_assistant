@@ -1,0 +1,25 @@
+{
+ "request": {
+  "model": "gemini-flash-lite-latest",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You prepare search queries for a search engine over LangChain-ecosystem documentation and source code (LangChain, LangChain.js, LlamaIndex, Chroma, OpenAI SDK, Transformers). Do NOT answer the question.\n\nFrom the developer question below (it may contain stack traces, logs and code), extract:\n- \"intent\": one sentence describing what the user is trying to achieve or debug.\n- \"key_terms\": the exact API symbols, class/function/method names, module paths, config keys, and exact exception types or error messages that matter for finding the answer. Preserve exact casing and snake_case/camelCase. At most 20; no generic words.\n- \"rewritten_query\": a concise, self-contained search query of 15-40 words combining the intent and the key terms. Leave out stack frames, raw dumps, file paths of the user's own project, and boilerplate.\n\nReply with ONE JSON object and nothing else:\n{\"intent\": \"...\", \"key_terms\": [\"...\"], \"rewritten_query\": \"...\"}"
+   },
+   {
+    "role": "user",
+    "content": "Question:\nError \"'tuple' object has no attribute 'page_content'\" when using Weaviate.add_documents\n\nI have the following piece of code:\nif file.filename.lower().endswith('.pdf'):\n                        pdf = ep.PDFLoad(file_path)  # this is the loader from langchain\n                        doc = pdf.load()\n                        archivo = crear_archivo(doc, file)\n\nInside crear_archivo function I am splitting the document and sending it to the Weaviate.add_documents:\n   cliente = db.NewVect()  # This one creates the weaviate.client\n    text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)\n    docs = text_splitter.split_documents(document)\n\n    embeddings = OpenAIEmbeddings()\n    return Weaviate.add_documents(docs, embeddings, client=client, weaviate_url=EnvVect.Host, by_text=False,      index_name=\"LangChain\") \n# using this instead of from_documents since I don't want to initialize a new vectorstore         \n\n# Some more logic to save the doc to another database\n\nWhenever I try to run the code it breaks during the Weaviate.add_documents() function prompting the following error:\n'tuple' object has no attribute 'page_content'.\nI tried to check the type of docs, but that doesn't seem wrong since it returns a List[Document] which is the same type the function accepts.\nHow can I make it work? I kind of followed this approach but the difference is I am loading files such as PDF, txt etc."
+   }
+  ],
+  "temperature": 0.0
+ },
+ "response": {
+  "text": "```json\n{\"intent\": \"Resolve the 'tuple' object has no attribute 'page_content' error when calling Weaviate.add_documents in LangChain.\", \"key_terms\": [\"Weaviate.add_documents\", \"page_content\", \"CharacterTextSplitter.split_documents\", \"Weaviate\"], \"rewritten_query\": \"LangChain Weaviate add_documents error tuple object has no attribute page_content split_documents\"}\n```",
+  "model": "gemini-flash-lite-latest",
+  "prompt_tokens": 591,
+  "completion_tokens": 99,
+  "latency_s": 3.521,
+  "cached": false
+ },
+ "created_at": "2026-12-14T18:16:19+00:00"
+}
