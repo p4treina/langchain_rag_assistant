@@ -4,198 +4,244 @@ theme: default
 paginate: true
 size: 16:9
 style: |
-  section { font-size: 24px; }
-  table { font-size: 19px; }
-  pre, code { font-size: 17px; }
-  h1 { color: #1f3864; }
-  h2 { color: #1f3864; }
+  section { font-size: 28px; padding: 50px 70px; }
+  h1 { color: #1f3864; font-size: 52px; }
+  h2 { color: #1f3864; font-size: 38px; margin-bottom: 18px; }
+  strong { color: #1f3864; }
+  table { font-size: 23px; }
+  th { background: #1f3864; color: white; }
+  pre, code { font-size: 22px; }
+  blockquote {
+    background: #eef3fb;
+    border-left: 8px solid #1f3864;
+    margin: 18px 0 0 0;
+    padding: 10px 22px;
+    font-size: 26px;
+  }
+  blockquote p { margin: 4px 0; }
+  section.lead { text-align: center; justify-content: center; }
+  section.lead h1 { font-size: 60px; }
 ---
-
+ 
+<!-- _class: lead -->
 <!-- _paginate: false -->
-
+ 
 # Technical Knowledge Assistant
-
-A RAG assistant for LangChain questions, with citations, abstention and a reproducible evaluation
-
+ 
+A RAG assistant for LangChain questions, with **citations**, **abstention** and a **reproducible evaluation**
+ 
 AI Engineer take-home · December 2026
-
+ 
 ---
-
+ 
 ## The assignment
-
-Build a **RAG assistant** that answers technical LangChain questions.
-
-- **Corpus** (the only knowledge source): `freshstack/corpus-oct-2024`, subset `langchain`.
-  Docs and source code chunks, each with a document ID.
-- **Queries** (evaluation only): `freshstack/queries-oct-2024`, subset `langchain`.
-  Stack Overflow questions with reference answers, nuggets and qrels.
-
-**It must:** load and search the corpus · answer from retrieved chunks and **cite doc IDs** ·
-**say when the corpus is not enough** · offer an **interactive CLI** · **evaluate** retrieval,
-answer quality and citation support, on a dev/test split.
-
-**Assessed on:** working and reproducible · useful answers with correct citations ·
-meaningful, honest evaluation · clear decisions and limitations.
-*"A more complex architecture does not earn extra credit by itself."*
-
+ 
+Answer technical **LangChain** questions using **only** a given corpus, and show the evidence.
+ 
+| It must | |
+|---|---|
+| **Answer** from retrieved text | and **cite doc IDs** |
+| **Say "not enough information"** | instead of guessing |
+| **Offer a CLI** | to ask new questions |
+| **Evaluate** it honestly | retrieval, answers, citations; dev/test split |
+ 
+> Assessed on: works and reproduces · useful, correctly cited answers · honest evaluation · clear decisions and limitations
+ 
+ 
 ---
-
+ 
+## What I built
+ 
+```
+question
+  → LLM cleans the question
+  → dense search + keyword search (BM25)
+  → fuse the two rankings (RRF) → top 10
+  → LLM writes a cited answer   (or says "not enough info")
+  → code checks the citations
+```
+ 
+> Free tier LLM, local CPU embeddings, everything cached. Runs with `task chat`.
+ 
+---
+ 
 ## Constraints that shaped the design
-
-- **No API credits**, so only free tiers: Gemini Flash-Lite (Google AI Studio) through one
-  OpenAI-compatible client. Ollama works by changing env vars only.
-- **CPU only**, so a small local embedder (`bge-small-en-v1.5`), and every expensive step is cached.
-- **Corpus**: 49,505 chunks, 70% longer than the embedder's 512-token limit
-  → split into **220,381 sub-chunks** (`<doc_id>#<n>`). Metrics and citations stay at `doc_id` level.
-- **Queries**: 203 real Stack Overflow questions, long and noisy (median body 1.2k chars, stack traces).
-  Split once (seed 42) into **dev 142 / test 61**.
-- **Hard rule**: the app (`src/rag/`) never reads the queries, references, nuggets or qrels.
-
+ 
+| Constraint | What I did |
+|---|---|
+| **No API credits** | Gemini Flash-Lite (free tier) through one client; Ollama works by changing env vars |
+| **CPU only** | Small local embedder (`bge-small`); every expensive step cached on disk |
+| **Long docs** (70% exceed the embedder's 512 tokens) | Split into **220,381 chunks** (from 49,505 docs); metrics and citations stay at doc level |
+| **Noisy questions** (Stack Overflow, stack traces) | LLM **query cleaning** before search |
+| **Evaluation integrity** | The app never reads queries, references or qrels |
+ 
 ---
-
-## Architecture: components
-
-| Component | Choice | Why |
+ 
+## The decisions that mattered
+ 
+1. **Hybrid search**: dense for meaning, BM25 for exact identifiers and error strings
+2. **Code-aware BM25 tokenizer**: splits `camelCase` and `snake_case`, keeps the full identifier
+3. **Query cleaning**: one clean query per retriever
+4. **Rank fusion (RRF)**: no score calibration between the two
+5. **Reranker removed**: measured, and it made results worse
+ 
+> Each choice was tested on dev, not assumed.
+ 
+---
+ 
+## How I evaluated
+ 
+| What | How | Metrics |
 |---|---|---|
-| Chunks | LangChain `Document` (core only) | Standard container; no chains or agents |
-| Dense index | `bge-small-en-v1.5` + **Chroma** (persistent) | Free, local, cached embeddings |
-| Lexical index | **bm25s** + code-aware tokenizer | Identifiers and error strings |
-| Fusion | **RRF** (k = 60), written from scratch | No score calibration needed |
-| Reranker | `bge-reranker-base` | **Off**: it lowered nDCG on dev |
-| Query cleaning | LLM → `{intent, key_terms, rewritten_query}` | Noisy questions |
-| LLM client | `openai` SDK, rate limiter, backoff, **disk cache** | Free tiers, reproducibility |
-| Generator | JSON `{answer, cited_ids, sufficient}` | Works on any provider |
-| CLI | `task chat` | Shows cited IDs and snippets |
-
+| **Retrieval** | Find the relevant docs? | Recall@k, nDCG@10, MRR |
+| **Answers** | LLM judge vs reference answer | Score 1-5, nugget coverage |
+| **Citations** | Code checks | Cited ⊆ retrieved, cited ∩ qrels |
+| **Abstention** | 15 unanswerable questions | Correct refusals, false refusals |
+ 
+**203 real questions → dev 142 / test 61.** Tune on dev. Run test **once**, config frozen.
+ 
 ---
-
-## Architecture: flow
-
-```
- question
-    │
-    ▼
- LLM query cleaning ──(fails)──► raw-query fallback
-    │  dense query: rewritten + key terms (≤ 480 tokens)
-    │  BM25 query:  full question + key terms
-    ▼
- ┌─ dense (Chroma, top 100) ─┐
- │                           ├─► RRF fusion ─► top 10 chunks (one per doc_id)
- └─ BM25  (bm25s, top 100) ──┘                     │
-                                                    ▼
-                         [score gate: only with rerank on]
-                                                    │
-                                                    ▼
-                  generator: chunks labelled by doc_id → JSON
-                                                    │
-                                                    ▼
-          parse (strip fences) → pydantic → 1 repair retry → citation validation
-                                                    │
-                                                    ▼
-                    answer with [doc_id] markers  /  "not enough information"
-```
-
+ 
+## The metrics in plain words
+ 
+| Metric | Question it answers |
+|---|---|
+| **Recall@10** | Of all relevant docs, how many are in my top 10? |
+| **MRR** | How high is the *first* relevant doc? (1 = first, ½ = second…) |
+| **nDCG@10** | Are relevant docs ranked *near the top*? (1.0 = ideal order) |
+| **Nugget coverage** | How many of the reference answer's key facts does my answer contain? |
+| **Qrels** | The list of docs known to be relevant per question (incomplete) |
+ 
+> Low recall + high MRR = it finds *one* good doc fast, but not all the evidence.
+ 
 ---
-
-## Evaluation design
-
-- **Split**: dev 142 / test 61, fixed seed. Tune on dev only; run test **once** with a frozen config.
-- **Retrieval**: recall@5/10/50, nDCG@10, MRR against qrels at `doc_id` level. Four ablations:
-  dense, BM25, hybrid, hybrid + rerank.
-- **Answers**: an LLM judge grades each nugget (covered / partial / missing / contradicted) and gives
-  a 1-5 score, using the reference answer. One call per query.
-- **Citations**: code checks (cited ⊆ retrieved, cited ∩ qrels).
-- **Abstention**: 15 handmade unanswerable questions (other libraries, non-technical, nonexistent
-  features) vs the false-refusal rate on real questions.
-- **Reproducible**: every LLM call is cached on disk, and the cache is committed, so reruns are free.
-
----
-
-## Results: retrieval
-
-| Config (nDCG@10 / MRR) | Dev v1 raw query | Dev v2 query cleaning | **Test** |
+ 
+## Retrieval results (nDCG@10 / MRR)
+ 
+| Config | Dev, raw query | Dev, cleaned | **Test** |
 |---|---|---|---|
 | dense | .162 / .317 | .177 / .338 | .152 / .382 |
 | BM25 | .151 / .308 | .180 / .346 | .187 / .330 |
 | **hybrid (final)** | .174 / .324 | **.217 / .398** | **.211 / .437** |
 | hybrid + rerank | .138 / .279 | .187 / .335 | .185 / .407 |
-
-- Hybrid is the best configuration in every run. **Query cleaning: +25% nDCG@10** on dev.
-- The **reranker hurt** in all three runs and costs about 2.2 s/query on CPU, so it is off.
-- Absolute recall is low: a query has a median of 10 relevant docs among 49.5k, and the qrels are
-  incomplete, so these numbers are lower bounds.
-
+ 
+- **Query cleaning: +25% nDCG@10.** Hybrid is best on nDCG and MRR in every run.
+- Test ≈ dev (.211 vs .217): **no overfitting.**
+ 
+<!-- Note: BM25 has slightly higher R@10 on test (.163 vs .157), within noise at 61 queries. Hybrid was chosen on dev. -->
+ 
 ---
-
-## Results: answers, citations, abstention
-
-| Metric | Dev (142) | Test (61) |
+ 
+## Surprise: the reranker made it worse
+ 
+| Hybrid nDCG@10 | Without | With `bge-reranker-base` |
 |---|---|---|
-| Answer score mean (1-5) | 1.92 | 2.16 |
-| … when the model answered | **3.05** (n=62) | **3.41** (n=29) |
-| … when the model refused | 1.04 (n=80) | 1.03 (n=32) |
-| Nugget coverage (partial = 0.5) | .226 | .294 |
-| Cited IDs in retrieved set | 99.2% | 98.5% |
-| Cited IDs in qrels (lower bound) | 44.6% | 42.4% |
-| Refused: real questions / unanswerable set | 56% / **93%** | 52% / **93%** |
-| Format errors | 0 | 0 |
-
-The low mean comes from refusals: the judge scores every refusal as 1.
-Test is close to dev, so there is no sign of overfitting.
-
+| Dev v1 | .174 | .138 |
+| Dev v2 | .217 | .187 |
+| Test | .211 | .185 |
+ 
+- Worse in **all three runs**, and **+2.2 s per query** on CPU, so it is off.
+- Cause **not investigated**. I suspect this specific model, not reranking in general.
+- Next: try an **LLM reranker**.
+ 
 ---
-
-## Where it fails (dev error analysis)
-
-| Bucket | Share | |
+ 
+## Answer results: refusals drive the score
+ 
+| | Dev | Test |
+|---|---|---|
+| Mean score (1-5) | 1.92 | 2.16 |
+| **When it answers** | **3.05** | **3.41** |
+| Refuses real questions | 56% | 52% |
+| **Refuses unanswerable questions** | **93%** | **93%** |
+| Cited IDs that were really retrieved | 99% | 98% |
+ 
+> The judge scores every refusal as 1, so refusing a lot pulls the mean down. When the model answers, quality is decent (about 3.4 / 5).
+ 
+---
+ 
+## Where it fails (dev, 142 questions)
+ 
+| Bucket | Share | Meaning |
 |---|---|---|
 | ok (score ≥ 3) | 28% | |
-| **retrieval miss** | 33% | no qrels doc reached the prompt; refusing is correct here |
-| **over-refusal** | 29% | a relevant doc was in the prompt, the model still refused |
-| wrong answer | 10% | adjacent question, other library, or a fix that is not in the corpus |
-
-Examples:
-- ✅ *"Query existing Pinecone index"*: `from_existing_index`, citing a qrels doc. Score 5.
-- ❌ *"What does `unstructured[local-inference]` do?"*: the right docs were cited and the model still refused.
-- ❌ *"ChatBedrock with_structured_output workaround"*: the 2024 corpus says the feature now exists,
-  so the answer is grounded but contradicts the reference.
-
+| **Retrieval miss** | 33% | Right docs never reached the prompt; refusing is correct |
+| **Over-refusal** | 29% | Right doc was in the prompt, model refused anyway |
+| Wrong answer | 10% | Other library, wrong language, or fix not in the corpus |
+ 
+> **Over-refusal is the main weakness** (about 45% of questions that had a relevant doc in the prompt). Cause not yet investigated.
+ 
 ---
-
+ 
+## Examples
+ 
+**✅ Good (score 5):** *"Query existing Pinecone index without reloading data"*
+→ `from_existing_index`, both citations hold the method.
+ 
+**❌ Over-refusal (score 1):** *"What does `unstructured[local-inference]` do?"*
+→ Right docs retrieved and cited, but the exact extra name was missing, so it refused.
+ 
+**❌ Corpus newer than question (score 1):** *"ChatBedrock `with_structured_output` workaround"*
+→ The Oct 2024 corpus says the feature exists. Grounded answer, but it contradicts the reference.
+ 
+**❌ Wrong language (judge gave 5!):** a Python question answered with TypeScript.
+→ Neither generator nor judge checks the language.
+ 
+---
+ 
 ## Limitations
-
-- **Free-tier quota**: the dev eval hit HTTP 429 after ~240 calls a day. `*-latest` aliases drift,
-  and the API does not report the resolved version.
-- **Judge = generator model** (Flash-Lite): self-preference bias, lenient on partial answers, blind to
-  Python vs TypeScript. A 10-sample check agreed on 8/10 scores and 83% of nugget verdicts.
-- **Over-refusal**: 46% refusals even when a relevant doc is in the prompt.
-- **Abstention gate inactive**: it needs reranker scores, and reranking is off. Only the prompt layer refuses.
-- **Qrels incomplete**: retrieval metrics and cited-in-qrels are lower bounds.
-- **Corpus vs question dates**: Oct 2024 snapshot vs 2023-24 questions, mixed ecosystems
-  (langchain, langchainjs, llama_index).
-- **CPU only**: slow initial embedding (cached); reranker about 2.2 s/query.
-- **No claim-level citation judge**: citation checks are done in code only.
-
+ 
+- **Over-refusal**: the largest fixable loss, not yet investigated
+- **Citation support not judged**: we check that cited docs were retrieved, not that they support the claim
+- **Judge = generator model**: self-preference bias, lenient on partial answers (chosen for simple setup)
+- **Free-tier quota** and drifting `*-latest` model aliases
+- **Incomplete qrels** and a **small test set (61)**: numbers are lower bounds and noisy
+- **Corpus vs question dates**: Oct 2024 snapshot, 2023-24 questions
+ 
 ---
-
-## Possible improvements
-
-1. **Relax the refusal rule** in the prompt: answer with what the chunks support, name what is
-   missing, and refuse only when nothing is relevant. Re-check the unanswerable set afterwards.
-2. **Use a judge from a different model family** (e.g. Mistral; this is one config change), have a
-   human label ~30 judgments, and report agreement (kappa).
-3. **Add a claim-level citation-support judge**: does each cited chunk support its sentence?
-4. **Calibrate an abstention signal without the reranker** (e.g. RRF or dense top score) on dev.
-5. **Retrieval**: language/repo awareness (Python vs JS), a larger embedder or code-tuned model on GPU,
-   chunking at function boundaries, and score the answer separately from refusals.
-6. **Pin model versions** where providers allow it, and log the resolved version.
-
+ 
+## How I built this
+ 
+- I used an **AI coding agent** (Claude Code).
+- **I** defined the approach, architecture and evaluation plan, and directed the work.
+- The **agent** implemented most of the code and analysis scaffolding.
+- Cache and resumable runs were the **agent's suggestion**, which I kept.
+- A decision log and plan in the repo record *why* each choice was made.
+ 
+> The agent is fast. The quality of the result depends on the instructions.
+ 
 ---
-
+ 
+## Lessons learned
+ 
+1. **No single recipe**: what helps on one dataset (reranker, chunk size, prompt) can hurt on another. Measure.
+2. **Code is not plain text**: identifiers and stack traces need code-aware tokenizing, query cleaning and chunking.
+3. **Fix the query before adding stages**: cleaning beat the reranker.
+4. **One average hides the story**: splitting answered vs refused showed refusals, not wrong answers, cause the low scores.
+5. **Caching and resumable runs are required** with free-tier LLMs.
+6. **AI agents are as good as your instructions**: judgement and critical thinking stay essential, and **decision logs matter more**.
+ 
+---
+ 
+## Next steps
+ 
+1. **Investigate the high refusal rate**
+2. **Relax the prompt**: answer from partial evidence, then re-check the unanswerable set
+3. **Try other chunking** (e.g. at function boundaries)
+4. **Try an LLM as reranker**
+5. **Use a different model as judge**
+6. **Add a judge-based citation check**
+ 
+> Items 1-2 first: they target the biggest loss.
+ 
+---
+ 
+<!-- _class: lead -->
 <!-- _paginate: false -->
-
+ 
 # Thank you
-
+ 
 `task setup` · `task index` · `task chat` · `task eval-retrieval` · `task eval-answers` · `task report`
-
+ 
 The README has the full results, examples and decisions.
+ 
