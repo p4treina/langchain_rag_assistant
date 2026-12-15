@@ -90,8 +90,12 @@ Then give an overall score from 1 to 5:
 20. `eval/abstention_eval.py`: write `eval/unanswerable.jsonl` (~15 questions: other libraries, non-technical, LangChain features that don't exist). Report refusal rate vs false refusals on dev.
    - Check: `task eval-retrieval` and `task eval-answers` run from a clean checkout and write to `results/`.
 
-## Phase 8 — Fine Tuning
-21. Using DEV only: try some changes (top-n passed to the LLM, prompt wording). Record every change and its effect.
+## Phase 8 — Error analysis and Finetuning
+21. Use the eval results and the cached llm calls to run error analysis:
+   - Select 10 query-answer pair for scores 1-2 (10 pairs each)
+   - Use the query_id to get the query_text and title from the Queries 
+   - Add retrieved docs id as well as nuggets (text and relevant docs ids)
+   - Assess main failure cause: retrieval quality, lost of context due to clean query, inference model 
 22. Freeze config. Run the held-out TEST split once. Save `results/*_test.json`. Clean up
 
 ## Phase 9 — Report (reserve ≥2-3 h; do not skip)
