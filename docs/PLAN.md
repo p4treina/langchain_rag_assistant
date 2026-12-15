@@ -98,12 +98,14 @@ Then give an overall score from 1 to 5:
    - Assess main failure cause: retrieval quality, lost of context due to clean query, inference model 
 22. Freeze config. Run the held-out TEST split once. Save `results/*_test.json`. Clean up
 
-## Phase 9 — Report (reserve ≥2-3 h; do not skip)
+## Phase 9 — Report
 23. `eval/report.py` builds `results/report.md` tables. README sections: setup/run, approach and key decisions (why local embeddings, Chroma, hybrid, removing rerank, structured output, abstention design), results with measured numbers, 2-3 good and 2-3 poor example answers with failure analysis, latency/cost per query, limitations (free-tier rate limits and model drift, noisy small-model judge with hand-checked agreement on ~10 samples, CPU speed, qrels incomplete, chunk truncation, abstention threshold fragility), lessons learned. Pin and report exact model IDs and run date.
 24. Commit `results/llm_cache/` from the final runs so the reported numbers reproduce without keys. Fresh-clone test: clone, `task setup`, `task chat`, `task eval-retrieval`, and an eval rerun served from cache. Fix anything that breaks.
 
-## Cut list if time runs short (in this order)
-1. Claim-level citation judge -> keep only the code-based citation checks.
-2. Reranker ablation detail -> keep hybrid vs hybrid + rerank only.
-3. Test split size -> evaluate a smaller documented subset.
-Never cut: abstention, citation validation, held-out evaluation, README results.
+## Phase 10 - Presentation
+25. Use marp to create a presentation that states:
+- Assignment: Can be taken from here https://c.smartrecruiters.com/sr-company-attachments-prod-aws-dc5/66605ef6da241f6109baf564/15781b00-f2f8-11f1-97a6-61121301ff25?r=s3-eu-central-1
+- Architecture: components, flow
+- Eval results
+- Limitations
+- Possible improvements
